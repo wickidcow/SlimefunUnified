@@ -43,7 +43,7 @@ class PlatformMatrixTest(unittest.TestCase):
 
     def test_pass_requires_evidence(self):
         matrix, manifest = fixture()
-        matrix["modules"][0]["targets"]["folia-1.21.11"]["state"] = "PASSED"
+        matrix["modules"][0]["targets"]["folia-26.3+"]["state"] = "PASSED"
         with self.assertRaises(ValueError):
             verify(matrix, manifest, "a" * 40)
 
