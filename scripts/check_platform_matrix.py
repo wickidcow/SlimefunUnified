@@ -5,9 +5,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TARGETS = (
-    "paper-1.21.11", "paper-26.3+",
-    "purpur-1.21.11", "purpur-26.3+",
-    "folia-1.21.11", "folia-26.3+",
+    "paper-26.3+",
+    "purpur-26.3+",
+    "folia-26.3+",
 )
 STATES = {"UNTESTED", "FAILED", "PASSED", "BLOCKED"}
 
