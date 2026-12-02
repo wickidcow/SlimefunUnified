@@ -32,6 +32,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
+          cache: gradle
+          cache-dependency-path: |
+            upstream/*.sha
+            overlay/**/*.gradle.kts
+            licenses/**/compile-api-inputs.json
       - name: Test source staging and namespace isolation
         run: python3 -m unittest discover -s tests -p test_ie2_compile_probe.py -v
       - name: Compile pinned core and IE2 Java/Kotlin together (no artifact)

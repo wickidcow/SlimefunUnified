@@ -96,3 +96,21 @@ revision; publication still requires fresh hosted source compilation.
 The isolated CLI/package-import regression fixture now includes both evidence
 helper modules. It continues to require failure when MobDrops native proof is
 absent, while the FastMachines compiler proof is independently present.
+
+## Current-head hosted compilation and storage-gate reconciliation
+
+Published source PR #86 at `f0c0d91e43cf6898b1ecc20693441197ac4f3274`
+passed both genuine FastMachines compiler jobs: pull-request run `46967927447`
+and push run `46967912535`. The first hosted compiler receipt artifact is
+`15654776636`, ZIP SHA-256
+`285939bf1d253a616fb69c946b64d3e5cc0abd08116a805a724076c54295203f`.
+Those results remain attached to that exact earlier head.
+
+Networks storage PR #85 then merged as
+`b86224331f0270d7cd691193877ae02075440e2e` after all 16 checks passed,
+including both actual populated-storage runs. This source candidate now
+incorporates that main, including the new same-artifact native storage gate and
+compiler dependency caches. No FastMachines implementation or historical proof
+changed in this reconciliation. The new head must pass its own checks before
+merge; an older green source job is not evidence for the new head. Counts stay
+six experimental integrations, zero fully runtime-qualified and 37 pending.
