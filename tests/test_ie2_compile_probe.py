@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from prepare_ie2_compile import DORMANT_KOTLIN, IE2_PACKAGE, adapt_runtime_identity, stage
+from prepare_ie2_compile import DORMANT_KOTLIN, IE2_PACKAGE, adapt_bootstrap, adapt_runtime_identity, stage
 
 
 class MixedSourceTest(unittest.TestCase):
@@ -111,6 +111,35 @@ dependencies {
         with self.assertRaises(ValueError):
             adapt_runtime_identity(IE2_PACKAGE + "implementation/tasks/InfinityMatrixTask.kt",
                                    original.replace("mutableSetOf<UUID>()", "changed()"))
+
+    def test_standalone_bootstrap_is_removed_without_touching_module_enable(self):
+        original = (
+            "import net.byteflux.libby.Library\n"
+            "import net.guizhanss.guizhanlib.libraries.BukkitLibraryManager\n"
+            "import org.bstats.bukkit.Metrics\n"
+            "import org.bstats.charts.SimplePie\n"
+            "    override fun load() {\n"
+            '        manager.loadLibrary("kotlin-reflect")\n'
+            "    }\n\n"
+            "    override fun enable() {\n"
+            "        IEItems\n"
+            "        // Metrics setup\n"
+            "        setupMetrics()\n"
+            "    }\n\n"
+            "    private fun setupMetrics() {\n"
+            "        val metrics = Metrics(this, 23025)\n\n"
+            '        metrics.addCustomChart(SimplePie("autoUpdate") { configService.autoUpdate.value.toString() })\n'
+            "    }\n\n"
+            "    companion object {\n"
+        )
+        adapted = adapt_bootstrap(original)
+        self.assertIn("IEItems", adapted)
+        self.assertIn("override fun enable()", adapted)
+        self.assertNotIn("loadLibrary", adapted)
+        self.assertNotIn("Metrics", adapted)
+        self.assertNotIn("centralRepository", adapted)
+        with self.assertRaises(ValueError):
+            adapt_bootstrap(original.replace("kotlin-reflect", "unknown-library"))
 
     def test_matrix_task_handle_is_closed_by_lifecycle(self):
         original = (

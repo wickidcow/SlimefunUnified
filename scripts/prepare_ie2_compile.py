@@ -107,6 +107,39 @@ internal object UnifiedAssets {
 '''
 
 
+def adapt_bootstrap(code):
+    """Remove standalone-only bootstrap from the staged implementation.
+
+    The shared artifact resolves libraries at build time. Do not download
+    Kotlin on server startup or start independent bStats telemetry.
+    Keep the lifecycle entrypoint unregistered until the host adapter is ready.
+    """
+    for imp in (
+        "net.byteflux.libby.Library",
+        "net.guizhanss.guizhanlib.libraries.BukkitLibraryManager",
+        "org.bstats.bukkit.Metrics",
+        "org.bstats.charts.SimplePie",
+    ):
+        code = replace_once(code, f"import {imp}\n", "")
+    start = "    override fun load() {\n"
+    end = "\n    override fun enable() {"
+    if code.count(start) != 1 or code.count(end) != 1:
+        raise ValueError("Pinned IE2 load lifecycle drift")
+    old = code[code.index(start):code.index(end)]
+    if "manager.loadLibrary(" not in old or '"kotlin-reflect"' not in old:
+        raise ValueError("Pinned IE2 library bootstrap drift")
+    code = replace_once(code, old, "    override fun load() {\n        // Unified supplies Kotlin and reviewed dependencies at build time.\n    }\n")
+    code = replace_once(code, "\n        // Metrics setup\n        setupMetrics()\n", "\n")
+    code = replace_once(code, """    private fun setupMetrics() {
+        val metrics = Metrics(this, 23025)
+
+        metrics.addCustomChart(SimplePie("autoUpdate") { configService.autoUpdate.value.toString() })
+    }
+
+""", "")
+    return code
+
+
 def adapt_runtime_identity(relative, code):
     """Keep historical keys and route resources to IE2, not the shared core."""
     if relative == IE2_PACKAGE + "utils/bukkitext/NamespacedKeyExt.kt":
@@ -334,7 +367,10 @@ repositories {
                     "private val Block.position: BlockPosition get() = BlockPosition(this)\n"
                     "private val BlockMenu.position: BlockPosition get() = BlockPosition(location)\n"
                 )
-            code = adapt_runtime_identity(target.relative_to(core).as_posix(), code)
+            relative = target.relative_to(core).as_posix()
+            if relative == IE2_PACKAGE + "InfinityExpansion2.kt":
+                code = adapt_bootstrap(code)
+            code = adapt_runtime_identity(relative, code)
             target.write_text(code, encoding="utf-8")
         else:
             shutil.copyfile(source, target)
