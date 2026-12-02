@@ -3,8 +3,8 @@
 
 Run after prepare_ie2_compile.py in a disposable pinned core checkout. The
 standalone Networks entrypoint is compiled, never instantiated or registered.
-Only released-core library imports are adapted; upstream headers, gameplay
-logic, persistent keys and resource bytes remain intact.
+Released-core library imports and two shared-host ownership boundaries are
+adapted; upstream headers, gameplay logic and resource bytes remain intact.
 """
 import argparse
 import hashlib
@@ -127,6 +127,60 @@ def adapt_imports(data):
     return pattern.sub(replace, text).encode("utf-8"), counts
 
 
+
+DOCTOR_PATH = "src/main/java/io/github/sefiraat/networks/diagnostics/LegacyDoctorBridge.java"
+KEYS_PATH = "src/main/java/io/github/sefiraat/networks/utils/Keys.java"
+
+
+def replace_once(text, old, new):
+    if text.count(old) != 1:
+        raise ValueError("Networks ownership anchor drift: " + old)
+    return text.replace(old, new, 1)
+
+
+def adapt_shared_host_boundary(path, data):
+    """Make scoped provider cleanup and primary key identity independent of host."""
+    if path not in (DOCTOR_PATH, KEYS_PATH):
+        return data
+    text = data.decode("utf-8")
+    if path == DOCTOR_PATH:
+        text = replace_once(text, "import java.util.List;",
+            "import java.util.ArrayList;\nimport java.util.IdentityHashMap;\n"
+            "import java.util.List;\nimport java.util.Map;")
+        text = replace_once(text, "    private LegacyDoctorBridge() {",
+            "    // Unified: a host plugin can own services for multiple modules.\n"
+            "    private static final Map<Networks, List<Object>> OWNED_PROVIDERS = new IdentityHashMap<>();\n\n"
+            "    private LegacyDoctorBridge() {")
+        text = replace_once(text,
+            "public static void register(@NotNull Networks plugin) {",
+            "public static synchronized void register(@NotNull Networks plugin) {\n"
+            "        if (OWNED_PROVIDERS.containsKey(plugin)) {\n"
+            "            return;\n"
+            "        }")
+        text = replace_once(text,
+            "public static void unregister(@NotNull Networks plugin) {\n"
+            "        Bukkit.getServicesManager().unregisterAll(plugin);",
+            "public static synchronized void unregister(@NotNull Networks plugin) {\n"
+            "        List<Object> providers = OWNED_PROVIDERS.get(plugin);\n"
+            "        if (providers == null) {\n"
+            "            return;\n"
+            "        }\n"
+            "        for (Object provider : providers) {\n"
+            "            Bukkit.getServicesManager().unregister(provider);\n"
+            "        }\n"
+            "        OWNED_PROVIDERS.remove(plugin);")
+        text = replace_once(text,
+            "services.register(service, provider, plugin, ServicePriority.Normal);",
+            "services.register(service, provider, plugin.getJavaPlugin(), ServicePriority.Normal);\n"
+            "        OWNED_PROVIDERS.computeIfAbsent(plugin, ignored -> new ArrayList<>()).add(provider);")
+    else:
+        text = replace_once(text,
+            "return new NamespacedKey(Networks.getInstance(), key);",
+            "// Unified: preserve the historical Networks namespace, not the host name.\n"
+            "        return new NamespacedKey(NETWORKS_ID, key);")
+    return text.encode("utf-8")
+
+
 def stage(core, addon, project=PROJECT):
     core, addon, project = Path(core), Path(addon), Path(project)
     if core.is_symlink() or addon.is_symlink():
@@ -187,6 +241,7 @@ def stage(core, addon, project=PROJECT):
             if relative.casefold() in existing:
                 raise ValueError(f"Networks/core Java source collision: {relative}")
             adapted, changes = adapt_imports(data)
+            adapted = adapt_shared_host_boundary(path, adapted)
             for prefix, count in changes.items():
                 counts[prefix] += count
             java_count += 1
@@ -204,6 +259,8 @@ def stage(core, addon, project=PROJECT):
             "upstream_path": path, "git_blob": blob, "upstream_sha256": sha256(data),
             "staged_path": target, "staged_sha256": sha256(adapted),
         })
+    if not {DOCTOR_PATH, KEYS_PATH}.issubset(entries):
+        raise ValueError("Missing reviewed Networks shared-host ownership sources")
     if java_count != networks["java_files"] or sorted(resources) != sorted(networks["resources"]):
         raise ValueError("Networks source/resource inventory drift")
     if counts != networks["adapted_import_counts"]:
@@ -223,6 +280,7 @@ def stage(core, addon, project=PROJECT):
         "schema": 1, "module": "networksexp", "addon_name": "Networks", "commit": pin,
         "source_tree": networks["tree"], "java_files": java_count, "adapted_import_counts": counts,
         "resources": sorted(resources), "runtime_registered": False, "artifact_built": False,
+        "shared_host_adaptations": [DOCTOR_PATH, KEYS_PATH],
         "compile_status": "not-run", "files": source_records,
         "shared_root_build_sha256": sha256(build.encode("utf-8")),
         "staged_files": [{"path": relative, "sha256": sha256(data)} for relative, data in planned],

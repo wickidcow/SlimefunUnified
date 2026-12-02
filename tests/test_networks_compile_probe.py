@@ -31,6 +31,32 @@ class NetworksSourceBoundaryTest(unittest.TestCase):
             'class Networks { String key = "networks:stored"; }\n'
         ).encode()
         self.write(self.addon / self.source_path, self.original)
+
+        self.doctor = b"""package io.github.sefiraat.networks.diagnostics;
+import java.util.List;
+public final class LegacyDoctorBridge {
+    private LegacyDoctorBridge() {
+    }
+    public static void register(@NotNull Networks plugin) {
+    }
+    public static void unregister(@NotNull Networks plugin) {
+        Bukkit.getServicesManager().unregisterAll(plugin);
+    }
+    private static void registerRaw(ServicesManager services, Class service, Object provider, Networks plugin) {
+        services.register(service, provider, plugin, ServicePriority.Normal);
+    }
+}
+"""
+        self.keys = b"""package io.github.sefiraat.networks.utils;
+public class Keys {
+    public static final String NETWORKS_ID = "networks";
+    public static NamespacedKey newKey(String key) {
+        return new NamespacedKey(Networks.getInstance(), key);
+    }
+}
+"""
+        self.write(self.addon / probe.DOCTOR_PATH, self.doctor)
+        self.write(self.addon / probe.KEYS_PATH, self.keys)
         self.write(self.addon / "src/main/java/com/balugaq/netex/Example.java", b"package com.balugaq.netex;\n")
         self.write(self.addon / "src/main/java/com/ytdd9527/networksexpansion/Example.java", b"package com.ytdd9527.networksexpansion;\n")
         resources = {
@@ -68,7 +94,7 @@ implementation("com.jeff-media:MorePersistentDataTypes:2.4.0")
 
         review = {"networks": {
             "repository": "wickidcow/SF_NetworksExp", "commit": self.addon_pin,
-            "tree": tree, "java_files": 3, "resources": sorted(resources),
+            "tree": tree, "java_files": 5, "resources": sorted(resources),
             "adapted_import_counts": {"dough": 1, "paperlib": 1},
             "license_git_blob": probe.git_blob(self.license),
         }}
@@ -128,6 +154,33 @@ implementation("com.jeff-media:MorePersistentDataTypes:2.4.0")
         self.assertEqual(receipt["compile_status"], "not-run")
         for item in receipt["files"]:
             self.assertEqual(hashlib.sha256((child / item["staged_path"]).read_bytes()).hexdigest(), item["staged_sha256"])
+
+    def test_module_provider_cleanup_and_key_namespace_are_scoped(self):
+        probe.stage(self.core, self.addon, self.project)
+        child = self.core / probe.CHILD_DIR
+        doctor = (child / probe.DOCTOR_PATH).read_text()
+        keys = (child / probe.KEYS_PATH).read_text()
+        self.assertNotIn("unregisterAll", doctor)
+        self.assertIn("unregister(provider)", doctor)
+        self.assertIn("plugin.getJavaPlugin(), ServicePriority.Normal", doctor)
+        self.assertIn("new IdentityHashMap<>()", doctor)
+        self.assertIn("OWNED_PROVIDERS.computeIfAbsent(plugin", doctor)
+        self.assertIn("new NamespacedKey(NETWORKS_ID, key)", keys)
+        self.assertNotIn("NamespacedKey(Networks.getInstance()", keys)
+        self.assertEqual((self.addon / probe.DOCTOR_PATH).read_bytes(), self.doctor)
+        self.assertEqual((self.addon / probe.KEYS_PATH).read_bytes(), self.keys)
+        receipt = json.loads((child / "source-receipt.json").read_bytes())
+        self.assertEqual(receipt["shared_host_adaptations"], [probe.DOCTOR_PATH, probe.KEYS_PATH])
+        verify_stage(child)
+
+    def test_ownership_anchor_drift_fails_closed(self):
+        for path, original, old in (
+            (probe.DOCTOR_PATH, self.doctor, b"unregisterAll(plugin)"),
+            (probe.KEYS_PATH, self.keys, b"Networks.getInstance()"),
+        ):
+            with self.subTest(path=path):
+                with self.assertRaisesRegex(ValueError, "ownership anchor drift"):
+                    probe.adapt_shared_host_boundary(path, original.replace(old, b"unexpected"))
 
     def test_wrong_head_rejects_before_target_changes(self):
         self.write(self.addon / "README.md", b"A different source commit.\n")
