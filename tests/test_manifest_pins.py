@@ -127,7 +127,8 @@ class ManifestPinsTest(unittest.TestCase):
 
     def test_networks_compile_cannot_claim_integration(self):
         self.mutate(lambda d: next(a for a in d["addons"] if a["slug"] == "networksexp").update(
-            status="integrated-compile-verified", integrated_source_sha="9757e25a9e7f63588c7d94813dd02323bf3054d9"))
+            status="integrated-compile-verified", integrated_source_sha="9757e25a9e7f63588c7d94813dd02323bf3054d9",
+            experimental_stage="source-compile-verified-not-registered"))
         self.assertTrue(any("Networks:" in e and "pending" in e for e in validate(self.root)))
 
     def test_networks_source_review_mismatch_rejected(self):

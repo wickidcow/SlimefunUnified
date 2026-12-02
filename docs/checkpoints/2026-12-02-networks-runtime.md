@@ -9,14 +9,18 @@ boot registered **287 Networks items**, with 287 enabled, four of four
 sentinels, no duplicate IDs and no registry identity conflicts. The same boot
 retained IE2's 248 items and 88 mob-card recipes.
 
-The strict native harness nevertheless failed on PaperVersionFetcher's
-external version-list HTTP/proxy error. It produced **no passing native
-receipt**. This checkpoint does not promote the manifest, replace a native
-receipt or establish clean restart, player-policy restart, gameplay,
-forced-crash durability, Purpur or Folia qualification. Counts remain
-**4 experimental integrations / 43 eligible, 0 fully runtime-validated,
-39 pending integrations** until the combined candidate passes the independent
-registration/evidence gate. Normal artifacts retain `folia-supported: false`.
+The initial local strict native harness failed on PaperVersionFetcher's external
+HTTP/proxy error and produced no passing receipt. That failed attempt remains
+failed. A later **exact-head hosted Paper 26.3 boot/restart passed** at
+`b9cabfd19f99a44109cd04e79847975ec07a6260`, with all 12 candidate checks green.
+Its actual receipt is retained under
+`integration/evidence/networks-paper-26.3-bootstrap.json`.
+
+The manifest now records **5 experimental integrations / 43 eligible,
+0 fully runtime-validated, 38 pending integrations**. Real saved-item/machine
+round-trips, player-policy behavior, anti-dupe, forced-crash recovery, Purpur and
+Folia qualification remain pending. Normal artifacts retain
+`folia-supported: false`.
 
 | Source input | Exact pin |
 | --- | --- |
@@ -141,8 +145,8 @@ and [English language resource](https://github.com/wickidcow/SF_NetworksExp/blob
 
 The native observation also showed three loaded world identities, core
 `READY`/`RUNNING`, and healthy IE2 ownership and recipes. The external Paper
-version-fetch error still prevents treating this boot as a passing harness
-run or a clean-restart evidence receipt.
+version-fetch error prevents treating that local boot as a passing harness run.
+The later successful hosted receipt below is separate evidence.
 
 ## Verification
 
@@ -193,3 +197,29 @@ in the source-only staging layer. This runtime already handles those paths,
 including historical Locale.ROOT key normalization. The two anchored
 transformation layers must not be combined without explicit reconciliation;
 #81's branch is not edited by this implementation worker.
+
+## First successful combined hosted receipt
+
+All 12 checks passed on exact head
+`b9cabfd19f99a44109cd04e79847975ec07a6260`, including source compilation,
+shared-JAR assembly, ledger/policy checks and both native suites. Push
+[run 46951987401](https://github.com/wickidcow/SlimefunUnified/actions/runs/46951987401)
+produced the tested JAR SHA-256
+`d1af07dc3ea5209222b0ee332d6b3c8c18f041d5f8b09f1fa87953154ffe1a67`.
+The JAR artifact is `15643218876`; native evidence is `15645546271`. Both ZIP
+digests were verified before their receipts were retained. Source and compiled
+Networks receipt hashes match the actual locally reviewed runtime source.
+
+The two native phases had identical 287-item Networks and 248-item IE2 census
+digests, 88 mob-card recipes, four sentinels for each facade, no identity
+conflicts and the same three loaded world UUIDs. Both modules' access-policy
+flags were false on restart without unloading either module. SQLite quick_check
+returned `ok`; schema, row counts, database bytes and historical config bytes
+were unchanged. Storage tables were empty apart from two Environment rows, so
+this is **not** a populated drawer, machine or migration round-trip claim.
+
+The existing source-only milestone is retained separately in the module's
+`source_compile_milestone` field. Platform qualification remains UNTESTED for
+full gameplay on Paper/Purpur/Folia, with `runtime_qualified: false` and no
+stable-release authorization. Further commits require their own exact-head
+checks; this first-passing receipt must not be relabeled as a later revision.

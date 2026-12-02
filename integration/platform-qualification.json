@@ -103,6 +103,28 @@
         "integration/evidence/ie2-paper-26.3-bootstrap.json"
       ],
       "qualification_limit": "Paper boot/registration/restart only; full gameplay qualification targets remain UNTESTED."
+    },
+    {
+      "slug": "networksexp",
+      "source_sha": "9757e25a9e7f63588c7d94813dd02323bf3054d9",
+      "targets": {
+        "paper-26.3+": {
+          "state": "UNTESTED",
+          "evidence": []
+        },
+        "purpur-26.3+": {
+          "state": "UNTESTED",
+          "evidence": []
+        },
+        "folia-26.3+": {
+          "state": "UNTESTED",
+          "evidence": []
+        }
+      },
+      "bootstrap_evidence": [
+        "integration/evidence/networks-paper-26.3-bootstrap.json"
+      ],
+      "qualification_limit": "Actual Paper boot/registration/restart, loaded-world UUIDs and empty SQLite/config preservation only; full gameplay qualification targets remain UNTESTED."
     }
   ],
   "experimental_candidates": [],
