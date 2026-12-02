@@ -131,6 +131,20 @@ printf '%s\n' "$IE2_PIN" > "$WORK/src/main/resources/unified/addons/infinityexpa
 mkdir -p "$WORK/src/main/resources/unified/licenses"
 cp -R "$ROOT/licenses/ie2" "$WORK/src/main/resources/unified/licenses/ie2"
 python3 "$ROOT/scripts/apply_overlay.py" --source "$WORK" --unified "$ROOT"
+# Keep Networks' optional API graph in its source child; only compiled output
+# and the original checksum-pinned SefiLib enter the single shared artifact.
+NETWORKS_PIN="$(tr -d '[:space:]' < "$ROOT/upstream/networksexp.sha")"
+[[ "$NETWORKS_PIN" =~ ^[0-9a-f]{40}$ ]] || { echo "Invalid Networks pin" >&2; exit 1; }
+NETWORKS_WORK="$ROOT/build/upstream/SF_NetworksExp"
+if [[ ! -d "$NETWORKS_WORK/.git" ]]; then
+  git clone --filter=blob:none --no-checkout https://github.com/wickidcow/SF_NetworksExp.git "$NETWORKS_WORK"
+fi
+git -C "$NETWORKS_WORK" fetch --no-tags --depth=1 origin "$NETWORKS_PIN"
+git -C "$NETWORKS_WORK" checkout --force --detach "$NETWORKS_PIN"
+git -C "$NETWORKS_WORK" clean -ffdx
+[[ "$(git -C "$NETWORKS_WORK" rev-parse HEAD)" == "$NETWORKS_PIN" ]] || exit 1
+python3 "$ROOT/scripts/prepare_networks_runtime.py" "$WORK" "$NETWORKS_WORK"
+python3 "$ROOT/scripts/test_networks_runtime_sources.py" "$WORK"
 # Fail before compilation if an excluded module path entered the assembled tree.
 python3 "$ROOT/scripts/check_excluded_source.py" "$WORK"
 # Preserve source attribution and the pinned SHA in an internal build receipt.
@@ -140,10 +154,11 @@ cp "$ROOT/LICENSE" "$WORK/src/main/resources/unified/COPYING"
 COMMIT_DATE="$(git -C "$WORK" show -s --format=%ct HEAD)"
 (
   cd "$WORK"
+  GRADLE="${UNIFIED_GRADLE_BIN:-./gradlew}"
   SOURCE_COMMIT="$PIN" SOURCE_DATE_EPOCH="$COMMIT_DATE" \
-    ./gradlew --no-daemon -PprojectVersion=Unified-0.5.0-experimental -PpaperApiVersion=26.3.build.+ spotlessApply shadowJar
+    "$GRADLE" --no-daemon -PprojectVersion=Unified-0.6.0-experimental -PpaperApiVersion=26.3.build.+ spotlessApply shadowJar
 )
-JAR="$WORK/build/libs/Slimefun-Unified-0.5.0-experimental.jar"
+JAR="$WORK/build/libs/Slimefun-Unified-0.6.0-experimental.jar"
 if [[ ! -f "$JAR" ]]; then
   echo "Expected pinned-source build output not found" >&2
   ls -lh "$WORK/build/libs" >&2 || true
@@ -156,6 +171,8 @@ trap 'rm -f "$STAGED"' EXIT
 cp "$JAR" "$STAGED"
 python3 "$ROOT/scripts/verify_unified_jar.py" "$STAGED" "$PIN" "$EXTRA_PIN" "$SOUL_PIN" "$TAPS_PIN" "$IE2_PIN"
 python3 "$ROOT/scripts/test_ie2_jar_mutations.py" "$STAGED" "$IE2_PIN"
+python3 "$ROOT/scripts/verify_networks_jar.py" "$STAGED" "$NETWORKS_PIN"
+python3 "$ROOT/scripts/test_networks_jar_mutations.py" "$STAGED" "$NETWORKS_PIN"
 python3 "$ROOT/scripts/check_owner_exclusion.py" "$STAGED"
 mv -f "$STAGED" "$OUTPUT"
 trap - EXIT

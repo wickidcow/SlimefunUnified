@@ -118,6 +118,87 @@ class ManifestPinsTest(unittest.TestCase):
         path.write_text(json.dumps(review))
         self.assertTrue(any("Networks:" in e and "disagree" in e for e in validate(self.root)))
 
+    def networks_proof_fixture(self):
+        # Synthetic receipt shape is used only inside this temporary test root.
+        # It is never written as actual native evidence or an integration claim.
+        original = json.loads((self.root / "integration/evidence/ie2-paper-26.3-bootstrap.json").read_text())
+        source = (self.root / "upstream/networksexp.sha").read_text().strip()
+        proof = {"source_sha": source,
+                 "core_source_sha": (self.root / "upstream/legacy-core.sha").read_text().strip(),
+                 "ie2_source_sha": (self.root / "upstream/infinityexpansion2.sha").read_text().strip(),
+                 "receipt": {"revision": "a" * 40, "unified_sha256": "b" * 64,
+                             "state": "BOOT_RESTART_REGISTRATION_PASSED", "runtime_qualified": False,
+                             "server": {"platform": "paper", "minecraft": "26.3", "java": 25},
+                             "policy_ids": {"networksexp": "networks", "infinityexpansion2": "infinityexpansion2"}}}
+        for phase, flag in (("boot", "true"), ("restart", "false")):
+            proof["receipt"][phase] = {
+                "modules": {"infinityexpansion2": original["receipt"][phase], "networksexp": {
+                    "registered": 300, "enabled": 300, "duplicate-ids": 0, "identity-mismatches": 0,
+                    "sentinels": "4/4", "closed": "false", "bound": "true", "guide-visible": flag,
+                    "player-crafting": flag, "ids-sha256": "c" * 64, "world-count": 3,
+                    "world-ids-sha256": "d" * 64}},
+                "database": {"path": "plugins/Networks/CargoStorageUnits.db", "quick_check": "ok",
+                             "schema_sha256": "e" * 64, "table_rows": {"drawer": 0},
+                             "database_sha256": "f" * 64, "config_path": "plugins/Networks/config.yml",
+                             "config_sha256": "0" * 64}}
+        relative = "integration/evidence/networks-paper-26.3-bootstrap.json"
+        self.mutate(lambda d: next(a for a in d["addons"] if a["slug"] == "networksexp").update(
+            status="integrated-compile-verified", integrated_source_sha=source,
+            experimental_stage="integrated-experimental-paper-bootstrap-passed", native_registration_evidence=relative))
+        path = self.root / relative
+        path.write_text(json.dumps(proof))
+        return path, proof
+
+    def test_networks_native_evidence_is_required_for_promotion(self):
+        path, _ = self.networks_proof_fixture()
+        self.assertEqual(validate(self.root), [])
+        path.unlink()
+        self.assertTrue(any("Networks:" in e and "invalid" in e for e in validate(self.root)))
+
+    def test_networks_promotion_rejects_wrong_source_platform_or_policy_identity(self):
+        path, original = self.networks_proof_fixture()
+        changes = (
+            lambda p: p.update(source_sha="f" * 40),
+            lambda p: p.update(core_source_sha="f" * 40),
+            lambda p: p.update(ie2_source_sha="f" * 40),
+            lambda p: p["receipt"].update(state="FAILED"),
+            lambda p: p["receipt"].update(runtime_qualified=True),
+            lambda p: p["receipt"]["server"].update(minecraft="1.21.11"),
+            lambda p: p["receipt"]["policy_ids"].update(networksexp="networksexp"),
+        )
+        for index, change in enumerate(changes):
+            with self.subTest(index=index):
+                proof = json.loads(json.dumps(original))
+                change(proof)
+                path.write_text(json.dumps(proof))
+                self.assertTrue(any("Networks:" in e for e in validate(self.root)))
+
+    def test_networks_promotion_rejects_lost_worlds_items_or_companion_ie2(self):
+        path, original = self.networks_proof_fixture()
+        for module, key, value in (("networksexp", "registered", 299),
+                                   ("networksexp", "world-count", 2),
+                                   ("networksexp", "world-ids-sha256", "1" * 64),
+                                   ("networksexp", "player-crafting", "true"),
+                                   ("networksexp", "enabled", True),
+                                   ("infinityexpansion2", "mob-card-recipes", 87),
+                                   ("infinityexpansion2", "mob-card-duplicates", 1)):
+            with self.subTest(module=module, field=key):
+                proof = json.loads(json.dumps(original))
+                proof["receipt"]["restart"]["modules"][module][key] = value
+                path.write_text(json.dumps(proof))
+                self.assertTrue(any("Networks:" in e for e in validate(self.root)))
+
+    def test_networks_promotion_rejects_missing_or_changed_historical_database(self):
+        path, original = self.networks_proof_fixture()
+        for key, value in (("path", "plugins/Slimefun/CargoStorageUnits.db"), ("quick_check", "failed"),
+                           ("schema_sha256", "1" * 64), ("table_rows", {}), ("table_rows", {"drawer": 1}),
+                           ("config_path", "plugins/Networks/new.yml"), ("database_sha256", "missing")):
+            with self.subTest(field=key, value=value):
+                proof = json.loads(json.dumps(original))
+                proof["receipt"]["restart"]["database"][key] = value
+                path.write_text(json.dumps(proof))
+                self.assertTrue(any("Networks:" in e for e in validate(self.root)))
+
     def test_missing_historical_entry_rejected(self):
         self.mutate(lambda d: d["addons"].pop())
         self.assertTrue(any("44" in e for e in validate(self.root)))

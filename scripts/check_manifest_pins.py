@@ -8,6 +8,63 @@ from pathlib import Path
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 EXCLUDED = "wickidcow/SF_MagicExpansion"
 ALLOWED_STATUSES = {"pending", "integrated-compile-verified", "excluded-by-owner"}
+DIGEST = re.compile(r"[0-9a-f]{64}\Z")
+NETWORKS_PROOF = "integration/evidence/networks-paper-26.3-bootstrap.json"
+
+
+def verify_networks_registration(root, addon):
+    """Require the actual combined native receipt before advancing integration."""
+    if addon.get("native_registration_evidence") != NETWORKS_PROOF:
+        raise ValueError("missing durable native registration evidence path")
+    proof = json.loads((root / NETWORKS_PROOF).read_text(encoding="utf-8"))
+    receipt = proof["receipt"]
+    for key, filename in (("source_sha", "networksexp.sha"), ("core_source_sha", "legacy-core.sha"),
+                          ("ie2_source_sha", "infinityexpansion2.sha")):
+        if proof[key] != (root / "upstream" / filename).read_text(encoding="utf-8").strip():
+            raise ValueError("native registration source pin differs: " + key)
+    if (proof["source_sha"] != addon.get("integrated_source_sha") or
+            receipt["state"] != "BOOT_RESTART_REGISTRATION_PASSED" or
+            receipt["runtime_qualified"] is not False or
+            not SHA.fullmatch(receipt["revision"]) or
+            not DIGEST.fullmatch(receipt["unified_sha256"]) or
+            (receipt["server"]["platform"], receipt["server"]["minecraft"], receipt["server"]["java"])
+            != ("paper", "26.3", 25) or
+            receipt["policy_ids"] != {"networksexp": "networks", "infinityexpansion2": "infinityexpansion2"}):
+        raise ValueError("incomplete combined native registration receipt")
+    for phase_name, policy in (("boot", "true"), ("restart", "false")):
+        phase = receipt[phase_name]
+        for module in ("networksexp", "infinityexpansion2"):
+            census = phase["modules"][module]
+            if (type(census["registered"]) is not int or type(census["enabled"]) is not int or
+                    not 0 < census["enabled"] <= census["registered"] or
+                    census["sentinels"] != "4/4" or census["closed"] != "false" or census["bound"] != "true" or
+                    any(census[key] != 0 for key in ("duplicate-ids", "identity-mismatches")) or
+                    not DIGEST.fullmatch(census["ids-sha256"]) or
+                    any(census[key] != policy for key in ("guide-visible", "player-crafting"))):
+                raise ValueError("failed native registry/policy census: " + module)
+        networks = phase["modules"]["networksexp"]
+        ie2 = phase["modules"]["infinityexpansion2"]
+        if (type(networks["world-count"]) is not int or networks["world-count"] <= 0 or
+                not DIGEST.fullmatch(networks["world-ids-sha256"])):
+            raise ValueError("missing loaded-world identity evidence")
+        if (ie2["mob-card-recipes"] <= 0 or any(ie2[key] != 0 for key in (
+                "mob-card-duplicates", "mob-card-missing", "mob-card-disabled", "mob-card-invalid"))):
+            raise ValueError("companion IE2 mob-card registry failed")
+        database = phase["database"]
+        if (database["path"] != "plugins/Networks/CargoStorageUnits.db" or database["quick_check"] != "ok" or
+                database["config_path"] != "plugins/Networks/config.yml" or not database["table_rows"] or
+                not all(type(count) is int and count >= 0 for count in database["table_rows"].values()) or
+                any(not DIGEST.fullmatch(database[key]) for key in (
+                    "schema_sha256", "database_sha256", "config_sha256"))):
+            raise ValueError("missing historical Networks SQLite/config evidence")
+    before, after = receipt["boot"], receipt["restart"]
+    for module in ("networksexp", "infinityexpansion2"):
+        for key, value in before["modules"][module].items():
+            if key not in ("guide-visible", "player-crafting") and after["modules"][module].get(key) != value:
+                raise ValueError("registration/world identities changed on restart: " + module + ":" + key)
+    for key in ("path", "quick_check", "schema_sha256", "table_rows", "config_path"):
+        if before["database"][key] != after["database"][key]:
+            raise ValueError("Networks database changed across empty-world restart: " + key)
 
 
 def validate(root):
@@ -88,6 +145,27 @@ def validate(root):
                 raise ValueError("policy-disabled restart not checked")
         except (OSError, KeyError, TypeError, ValueError) as failure:
             errors.append(f"InfinityExpansion2: native registration evidence required: {failure}")
+    # Preserve the source-compile milestone while gating actual promotion on a
+    # combined source-built Paper registration/restart receipt, never metadata alone.
+    networks = next((a for a in addons if a.get("slug") == "networksexp"), {})
+    try:
+        networks_pin = (root / "upstream/networksexp.sha").read_text(encoding="utf-8").strip()
+        networks_review = json.loads((root / "licenses/networksexp/sources.json").read_text(encoding="utf-8"))
+        if (not SHA.fullmatch(networks_pin) or
+                networks.get("experimental_source_sha") != networks_pin or
+                networks_review["networks"]["commit"] != networks_pin or
+                networks_review["networks"]["repository"] != networks.get("repository")):
+            raise ValueError("reviewed source, experimental manifest and staged pin disagree")
+        if networks.get("status") == "integrated-compile-verified":
+            pins["wickidcow/SF_NetworksExp"] = "networksexp.sha"
+            if networks.get("experimental_stage") != "integrated-experimental-paper-bootstrap-passed":
+                raise ValueError("native registration evidence required before source compilation leaves pending")
+            verify_networks_registration(root, networks)
+        elif (networks.get("status") != "pending" or networks.get("integrated_source_sha") is not None or
+                networks.get("experimental_stage") != "source-compile-verified-not-registered"):
+            raise ValueError("source compilation must remain pending until assembled and registered")
+    except (OSError, KeyError, TypeError, ValueError) as failure:
+        errors.append(f"Networks: native registration or isolated source milestone invalid: {failure}")
     # A manifest entry is not an integration until the one-JAR assembler has a source pin.
     # Reject phantom integrated modules that would inflate progress reporting.
     for addon in addons:
@@ -113,22 +191,6 @@ def validate(root):
             errors.append("MobDrops: staged source pin disagrees with historical baseline")
         if mobdrops[0].get("status") != "pending" or mobdrops[0].get("integrated_source_sha") is not None:
             errors.append("MobDrops: staged source must remain pending until assembled and verified")
-    # Networks' isolated child compiles real source, but it is not yet assembled
-    # or registered. Keep that milestone bound to its reviewed source pin.
-    networks = next((a for a in addons if a.get("slug") == "networksexp"), {})
-    try:
-        networks_pin = (root / "upstream/networksexp.sha").read_text(encoding="utf-8").strip()
-        networks_review = json.loads((root / "licenses/networksexp/sources.json").read_text(encoding="utf-8"))
-        if (not SHA.fullmatch(networks_pin) or
-                networks.get("experimental_source_sha") != networks_pin or
-                networks_review["networks"]["commit"] != networks_pin or
-                networks_review["networks"]["repository"] != networks.get("repository")):
-            raise ValueError("reviewed source, experimental manifest and staged pin disagree")
-        if (networks.get("status") != "pending" or networks.get("integrated_source_sha") is not None or
-                networks.get("experimental_stage") != "source-compile-verified-not-registered"):
-            raise ValueError("source compilation must remain pending until assembled and registered")
-    except (OSError, KeyError, TypeError, ValueError) as failure:
-        errors.append(f"Networks: invalid isolated source milestone: {failure}")
     core_pin = (root / "upstream/legacy-core.sha").read_text(encoding="utf-8").strip()
     if not SHA.fullmatch(core_pin):
         errors.append("invalid core source pin")

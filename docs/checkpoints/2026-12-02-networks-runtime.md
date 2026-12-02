@@ -1,0 +1,175 @@
+# Networks shared-host runtime candidate — 2026-12-02
+
+## Candidate and qualification boundary
+
+This candidate source-compiles Networks 1.0.68 into the single experimental
+Unified artifact. The real Java 25 build, combined ShadowJar, source boundary
+checks and archive mutation gates passed locally. A subsequent Paper 26.3
+boot registered **287 Networks items**, with 287 enabled, four of four
+sentinels, no duplicate IDs and no registry identity conflicts. The same boot
+retained IE2's 248 items and 88 mob-card recipes.
+
+The strict native harness nevertheless failed on PaperVersionFetcher's
+external version-list HTTP/proxy error. It produced **no passing native
+receipt**. This checkpoint does not promote the manifest, replace a native
+receipt or establish clean restart, player-policy restart, gameplay,
+forced-crash durability, Purpur or Folia qualification. Counts remain
+**4 experimental integrations / 43 eligible, 0 fully runtime-validated,
+39 pending integrations** until the combined candidate passes the independent
+registration/evidence gate. Normal artifacts retain `folia-supported: false`.
+
+| Source input | Exact pin |
+| --- | --- |
+| Slimefun Legacy | `f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8` |
+| InfinityExpansion2 | `5ef7e82dc745f0e27bfc33717ab55e012e9ce567` |
+| Networks | `9757e25a9e7f63588c7d94813dd02323bf3054d9` |
+
+The runtime delta was developed from Unified
+`21b98f232c95f3e5dbe47721e7db64571ecf8d6e`. Publication must apply this delta
+to the current main and run its own exact-head CI. The preceding source-only
+milestone remains documented in `2026-12-02-networks-source.md`.
+
+## Identity, resources and ownership
+
+The original `io.github.sefiraat.networks.Networks` entrypoint becomes a
+`SlimefunAddon`/`AutoCloseable` facade backed by the existing Slimefun
+JavaPlugin. `UnifiedNetworks` stores its close handle before invoking enable,
+so a partially started SQL worker cannot become invisible to shared-host
+shutdown. The existing player-policy ID is **`networks`**; the source manifest
+and provenance slug remains **`networksexp`**. There is no second policy entry
+or standalone plugin descriptor.
+
+The facade retains `Networks`, version `1.0.68`, `plugins/Networks`, original
+packages, item IDs, `networks` and `networks-changed` persistent keys, source
+headers and contributor attribution. Resources live under
+`unified/addons/networksexp/`; original resource bytes are preserved, with the
+historical descriptor named `upstream-plugin.yml`. Existing module YAML is
+parsed before applying defaults, module configuration is written separately
+from core configuration, and namespace adapters preserve Bukkit's historical
+`Locale.ROOT` lowercase normalization. An installed standalone Networks
+provider or pre-existing historical item-ID collision fails before module
+workers and registrations start.
+
+Tasks, listeners, command handlers, Guide options, chat requests, HUD handlers
+and the three doctor service providers have module-owned cleanup. Cleanup
+does not call host-wide task, listener or service cancellation. The scheduler
+publishes task handles under the same lock used by callbacks and prunes
+completed handles. Optional provider refresh handles late enable/disable;
+runtime compatibility with every optional provider remains unqualified.
+
+Shutdown stops producers, persists the module's ID/config, checkpoints amount
+changes while the queue accepts work, drains the SQL worker, checks reported
+save failures, checkpoints again after the worker stops, and then closes the
+database and clears runtime references. A surviving worker or persistence
+failure retains the data/context and makes the shared host stop before
+tearing down IE2/core storage. Existing database, WAL, journal, template and
+backup paths and formats remain unchanged. Queue drain alone is not treated
+as proof that SQL operations succeeded.
+
+Embedded IE2 ownership compares the exact IE2 `SlimefunAddon` facade. The
+narrow IE1 adaptation uses Networks' existing internal legacy-link classes
+and reflective transport path; it does not add substitute implementations or
+apply the standalone global IE1 relocation to IE2.
+
+## Player policy boundaries
+
+The overlay applies the existing Unified player checks to the actual manual
+craft output after event callbacks, before input/energy commits. Automation
+is unchanged. The storage upgrade table additionally snapshots its input
+independently of the mutable event, revalidates exact inputs and bound IDs,
+rejects invalid output, and re-reads output-slot capacity before changing or
+queuing saved capacity. No later capacity rejection occurs after that upgrade
+commit begins.
+
+Custom recipe, type, usage and cached Guide paths filter a per-player view
+before pagination and recheck clicked items. Cached shared item lists and
+physical machine/storage inventories are not filtered. These source guards
+are not a substitute for interactive Guide/crafting and third-party recipe
+handler validation.
+
+## Runtime packaging and provenance
+
+The isolated `:unifiedNetworksCompile` child compiles 375 pinned upstream
+Java files plus seven Unified helper files into **540 Java 25 class files**.
+The root ShadowJar consumes the child's actual output, not its optional API
+configurations. Checksum-pinned inverse-relocated API views remain child
+javac inputs only. The root receives one original, non-transitive SefiLib
+0.2.6 runtime JAR; the child excludes that original from its imported root
+runtime view and compiles against its reviewed derived view. Existing shared
+Kotlin, Dough, bStats and MorePersistentDataTypes dependencies are reused.
+
+Networks and SefiLib's GPLv3 text, source links, binary digests and attribution
+remain in `licenses/networksexp/`. The runtime modification notice is
+`RUNTIME-NOTICE.md`. Original SefiLib binary SHA-256 is
+`2f3c4d7c530504321462ccc4c710040b8db22a4564ed9c164248484fdee426c3`.
+The archive verifier checks the complete compiled module class inventory,
+resources, exact source/compile receipts, original SefiLib class inventory,
+licenses and facade superclass, and rejects optional implementation leakage.
+
+The local assembled candidate, `Unified-0.6.0-experimental`, has SHA-256
+**`020a41f171a823a70225c0a988734e0e6435e87f5edb4996a4a4a08e0f4ffed7`**
+and size 18,029,204 bytes. Its source receipt SHA-256 is
+`c0b0694c56b4f21012b354149d7a997ad0bde7d39b33823c70febc35c5c248b4`;
+its successful child compile receipt SHA-256 is
+`cb5b3fa1e7cfc41274fd09a4b22658121e34d38d99b3f6792ad439a6ee71abc7`.
+Those receipts describe source/compiler observations, not native registration.
+
+## Registration census and historical IDs
+
+`networks doctor status` reports the exact facade-owned registry identity,
+enabled count, player-policy flags, four canonical sentinels, and a sorted
+item-ID digest. It also reports the count and digest of the loaded worlds'
+namespaced keys and Bukkit UUIDs without loading chunks or altering storage.
+The sentinels are `NTW_CONTROLLER`, `NTW_MONITOR`,
+`NTW_QUANTUM_STORAGE_1` and `NTW_EXPANSION_CARGO_STORAGE_UNIT_1`.
+
+The observed 287-ID digest was
+`bef58a5cb42c2a1781cdbd6a5bbbb0eaff5c2b379924cdfb6d4a605e02d766e9`.
+The actual `plugins/Slimefun/Items.yml` contained the same 287 `NTW_*` IDs
+and reproduced that digest. Compared with the pinned 289-line historical
+collision baseline, there were no additional IDs and exactly two absent IDs:
+
+| Historical ID | Exact pinned-source explanation |
+| --- | --- |
+| `NTW_EXPANSION_LINKER_GRID` | `SupportedPluginManager` initializes `LogitechIntegration` only when LogiTech is enabled; that integration performs the item's registration. No LogiTech provider was installed in this boot. |
+| `NTW_EXPANSION_WORLD_EDIT_AXE` | The identifier exists in the historical collision baseline and English language resource, but no Java definition or registration exists in this source pin. This checkpoint makes no claim about when or why it became historical. |
+
+Primary source: pinned [provider check and deferred initialization](https://github.com/wickidcow/SF_NetworksExp/blob/9757e25a9e7f63588c7d94813dd02323bf3054d9/src/main/java/io/github/sefiraat/networks/managers/SupportedPluginManager.java),
+[Linker Grid registration](https://github.com/wickidcow/SF_NetworksExp/blob/9757e25a9e7f63588c7d94813dd02323bf3054d9/src/main/java/com/balugaq/netex/integrations/logitech/LogitechIntegration.java),
+[historical item IDs](https://github.com/wickidcow/SF_NetworksExp/blob/9757e25a9e7f63588c7d94813dd02323bf3054d9/compatibility/item-ids-2.1.111.txt)
+and [English language resource](https://github.com/wickidcow/SF_NetworksExp/blob/9757e25a9e7f63588c7d94813dd02323bf3054d9/src/main/resources/lang/en-US.yml).
+
+The native observation also showed three loaded world identities, core
+`READY`/`RUNNING`, and healthy IE2 ownership and recipes. The external Paper
+version-fetch error still prevents treating this boot as a passing harness
+run or a clean-restart evidence receipt.
+
+## Verification
+
+The existing Networks source-staging suite passed **12 tests**. The new
+runtime boundary suite passed **6 tests**, covering guarded source/Gradle
+mutation, descriptor replacement, missing receipt guards and symlinks.
+Eight generated-source regression cases passed against the actual combined
+staged tree, including facade identity, scoped service cleanup, retained
+worker context, own config persistence and the upgrade-table commit boundary.
+
+The actual combined assembler compiled and built the JAR, passed the existing
+Unified/IE2 archive gates and Kotlin service mutation cases, then passed the
+Networks verifier and **9 damaged-archive rejection cases**. Those mutations
+cover a missing class, changed resource, wrong pin, missing GPL license,
+second descriptor, optional-provider implementation leakage, a JavaPlugin
+facade superclass, altered source receipt and altered SefiLib receipt.
+
+Reproduce the local source checks with:
+
+```sh
+python3 -m unittest discover -s tests -p test_networks_compile_probe.py -v
+python3 -m unittest discover -s tests -p test_networks_runtime_boundaries.py -v
+```
+
+Build with Java 25 using `bash scripts/assemble_unified.sh`.
+`UNIFIED_GRADLE_BIN` can select an installed Gradle when the wrapper cache is
+unavailable. The assembler runs the generated-source regressions and archive
+mutation gates before publishing `build/output/SlimefunUnified.jar`. The
+independent native registration/restart workflow must pass on the published
+candidate before a separate evidence-backed manifest promotion.
