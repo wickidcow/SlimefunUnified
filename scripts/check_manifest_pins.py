@@ -113,6 +113,22 @@ def validate(root):
             errors.append("MobDrops: staged source pin disagrees with historical baseline")
         if mobdrops[0].get("status") != "pending" or mobdrops[0].get("integrated_source_sha") is not None:
             errors.append("MobDrops: staged source must remain pending until assembled and verified")
+    # Networks' isolated child compiles real source, but it is not yet assembled
+    # or registered. Keep that milestone bound to its reviewed source pin.
+    networks = next((a for a in addons if a.get("slug") == "networksexp"), {})
+    try:
+        networks_pin = (root / "upstream/networksexp.sha").read_text(encoding="utf-8").strip()
+        networks_review = json.loads((root / "licenses/networksexp/sources.json").read_text(encoding="utf-8"))
+        if (not SHA.fullmatch(networks_pin) or
+                networks.get("experimental_source_sha") != networks_pin or
+                networks_review["networks"]["commit"] != networks_pin or
+                networks_review["networks"]["repository"] != networks.get("repository")):
+            raise ValueError("reviewed source, experimental manifest and staged pin disagree")
+        if (networks.get("status") != "pending" or networks.get("integrated_source_sha") is not None or
+                networks.get("experimental_stage") != "source-compile-verified-not-registered"):
+            raise ValueError("source compilation must remain pending until assembled and registered")
+    except (OSError, KeyError, TypeError, ValueError) as failure:
+        errors.append(f"Networks: invalid isolated source milestone: {failure}")
     core_pin = (root / "upstream/legacy-core.sha").read_text(encoding="utf-8").strip()
     if not SHA.fullmatch(core_pin):
         errors.append("invalid core source pin")

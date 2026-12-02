@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "networks": {
+    "repository": "wickidcow/SF_NetworksExp",
+    "commit": "9757e25a9e7f63588c7d94813dd02323bf3054d9",
+    "tree": "eb8595f2fbcf8d1a02a10f5122b91d41ece7f260",
+    "version": "1.0.68",
+    "addon_name": "Networks",
+    "entrypoint": "io.github.sefiraat.networks.Networks",
+    "java_files": 375,
+    "resources": [
+      "config.yml",
+      "lang/en-US.yml",
+      "plugin.yml",
+      "textures/layer/terminal.png",
+      "wiki.json"
+    ],
+    "adapted_import_counts": { "dough": 78, "paperlib": 8 },
+    "license": "GPL-3.0",
+    "license_file": "COPYING-GPLv3.txt",
+    "license_url": "https://github.com/wickidcow/SF_NetworksExp/blob/9757e25a9e7f63588c7d94813dd02323bf3054d9/LICENSE",
+    "license_git_blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+    "license_sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+    "credits_url": "https://github.com/wickidcow/SF_NetworksExp/blob/9757e25a9e7f63588c7d94813dd02323bf3054d9/README.md"
+  },
+  "new_library": {
+    "coordinate": "dev.sefiraat:SefiLib:0.2.6",
+    "scope_in_this_milestone": "compileOnly, non-transitive, no distributed artifact",
+    "eventual_runtime_requirement": true,
+    "repository": "Sefiraat/SefiLib",
+    "source_commit": "b440dded163990b7b51d5cc4839ce45262867a79",
+    "license": "GPL-3.0",
+    "license_file": "COPYING-GPLv3.txt",
+    "license_url": "https://github.com/Sefiraat/SefiLib/blob/b440dded163990b7b51d5cc4839ce45262867a79/LICENSE",
+    "license_git_blob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+    "pom_url": "https://repo.maven.apache.org/maven2/dev/sefiraat/SefiLib/0.2.6/SefiLib-0.2.6.pom",
+    "binary_url": "https://repo.maven.apache.org/maven2/dev/sefiraat/SefiLib/0.2.6/SefiLib-0.2.6.jar",
+    "binary_sha256": "2f3c4d7c530504321462ccc4c710040b8db22a4564ed9c164248484fdee426c3",
+    "sources_url": "https://repo.maven.apache.org/maven2/dev/sefiraat/SefiLib/0.2.6/SefiLib-0.2.6-sources.jar",
+    "sources_sha256": "3165e835ca4f841056f0d1b1004b3cc5f4f9d686d38a3b000e5d0d3814b8885e",
+    "source_match": "44 of 44 Java files match the pinned source commit after CRLF normalization; no missing or extra Java files",
+    "binary_inventory": "53 classes under dev/sefiraat/sefilib; no embedded dependency, LICENSE or NOTICE files",
+    "excluded_transitive_dependencies": [
+      "io.github.baked-libs:dough-api:1.2.0",
+      "com.google.code.findbugs:annotations:3.0.1u2"
+    ]
+  },
+  "shared_libraries": [
+    {
+      "coordinate": "org.bstats:bstats-bukkit:3.2.1",
+      "handling": "Consume existing root runtimeClasspath; no second dependency or relocation",
+      "license": "MIT",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/bstats/bstats-bukkit/3.2.1/bstats-bukkit-3.2.1.pom"
+    },
+    {
+      "coordinate": "com.jeff-media:MorePersistentDataTypes:2.4.0",
+      "handling": "Consume existing IE2/root runtimeClasspath; no second dependency or relocation",
+      "license": "Apache-2.0",
+      "pom_url": "https://repo.maven.apache.org/maven2/com/jeff-media/MorePersistentDataTypes/2.4.0/MorePersistentDataTypes-2.4.0.pom"
+    }
+  ],
+  "compile_api_decisions": {
+    "paper": "Same 26.3 selector as staged root; actual resolved artifact digest in compile receipt",
+    "slimehud": "1.3.0 matches IE2; inspected Networks-used method signatures exist",
+    "mcmmo": "Networks 2.3.000 only in child; root remains 2.1.225",
+    "lombok": "Networks 1.18.46 only in child; root remains unchanged",
+    "annotations": "JSR305 3.0.2; do not add fat legacy FindBugs annotations JAR",
+    "optional_plugins": "Non-transitive compileOnly dependencies; never supplied to root runtimeClasspath or archives"
+  }
+}
