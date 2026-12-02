@@ -1,0 +1,7 @@
+# Supreme shared-host facade candidate — 2026-12-02
+
+Independent stacked branch from PR #79 exact head 4c702c89d3be3500e99f204c7feef50ab299bd4e; all eight reported PR workflows at that head passed (Supreme compile 46984658609). No write to #79 branch or upstreams. This branch owns only the next source adaptation, not runtime activation.
+
+Convert the original entrypoint to a distinct SlimefunAddon facade with the shared JavaPlugin host, retained options/ID mode and startup logic, separate Supreme data directory and allowlisted packaged config/language resources. Existing config bytes are not overwritten. Original Supreme command is available to a future registrar but not bound. Preserve explicit Supreme armor/key namespaces and register only the module's Doctor providers on the host. Close removes only its listener and providers. Compile probe selects the new facade while the original staging-only mode remains independently testable. Java 25/Paper 26.3 build 273.
+
+Remaining: exact-head compile and correction of any unreviewed JavaPlugin call sites, exhaustive namespace and scheduler audit, language file validation and symlink checks at runtime, command policy, bundled dependency credits, registration and all native gates. No product assembly changes or manifest promotion. Six experimental integrations, zero fully qualified, 37 eligible pending. No stable publication. Local environment lacks Java 25 and GitHub network access; new tests are not yet executed.

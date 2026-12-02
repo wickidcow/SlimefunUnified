@@ -30,7 +30,7 @@ checkout_pin SF_InfinityExpansion2 infinityexpansion2.sha "$WORK/ie2"
 checkout_pin SF_Supreme supreme.sha "$WORK/supreme"
 # Exercise the current IE2 mixed source set, not a released Slimefun API JAR.
 python3 "$ROOT/scripts/prepare_ie2_compile.py" "$WORK/core" "$WORK/ie2"
-python3 "$ROOT/scripts/prepare_supreme_compile.py" "$WORK/core" "$WORK/supreme"
+python3 "$ROOT/scripts/prepare_supreme_compile.py" "$WORK/core" "$WORK/supreme" --shared-host
 python3 "$ROOT/scripts/check_excluded_source.py" "$WORK/core"
 cd "$WORK/core"
-./gradlew --no-daemon -PpaperApiVersion=26.3.build.+ compileKotlin compileJava
+./gradlew --no-daemon -PpaperApiVersion=26.3.build.273-stable compileKotlin compileJava
