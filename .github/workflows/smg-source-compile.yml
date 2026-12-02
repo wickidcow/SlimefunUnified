@@ -1,0 +1,47 @@
+name: SMG shared-source compile (experimental)
+on:
+  pull_request:
+    paths:
+      - 'scripts/**'
+      - 'overlay/**'
+      - 'upstream/**'
+      - 'tests/**'
+      - 'licenses/smg/**'
+      - 'integration/addons.json'
+      - '.github/workflows/smg-source-compile.yml'
+  push:
+    branches: [main, 'integration/smg-*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: smg-source-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  smg-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: gradle
+          cache-dependency-path: |
+            upstream/*.sha
+            scripts/prepare_ie2_compile.py
+            scripts/prepare_smg_compile.py
+            overlay/smg/**
+      - name: Adapter regression tests
+        run: python3 -m unittest discover -s tests -p test_smg_compile.py -v
+      - name: Compile pinned SMG with actual core and IE2
+        run: bash scripts/compile_smg_probe.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smg-source-compile-evidence
+          path: |
+            build/smg-probe/
+            build/gradle-attempts/smg/
+          if-no-files-found: ignore
