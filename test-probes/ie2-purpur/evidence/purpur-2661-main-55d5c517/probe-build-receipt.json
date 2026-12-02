@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "compiler": "javac 25.0.5.1",
+  "test_only": true,
+  "native_execution": "NOT_RUN",
+  "source_sha256": "23adfca2b7ab49347deb52de6b944e807d9d2df06291c0e60ee8dda317e3783b",
+  "descriptor_sha256": "249a17ad7dd7b6489f4d6a9ed8961a614df99400923f0b2c78be6e5bb29c8a18",
+  "jar_sha256": "f02aa22bcbdc7dee7fcd165f745047affa1388527ce9bfe71f6938b95d403058",
+  "compile_lock_sha256": "1a2ecf6474cae93e5b775c3c96d3b5dcc63f45b139df23a0c74194f4510d395e",
+  "compile_inputs": [
+    {
+      "name": "paper-api-26.3.build.273-stable.jar",
+      "sha256": "11906d2b9252f426c55c95fde27f8b799dd603104e36eca4b2f2162673d9a227"
+    },
+    {
+      "name": "adventure-api-5.2.0.jar",
+      "sha256": "7e52fe7190be3e87b3b3f71712cfa12315fcd27109f302a7b440c12f01fae827"
+    },
+    {
+      "name": "adventure-key-5.2.0.jar",
+      "sha256": "0184d173200e2eef8fbc791f622d1d58fd459f8930c616b5a4fe79e83eda6c55"
+    },
+    {
+      "name": "annotations-26.1.0.jar",
+      "sha256": "ebc7aec252ed0c7d2d04c039d7f00e69f7b86b1f493c741d67b3ef31b986b054"
+    },
+    {
+      "name": "jsr305-3.0.2.jar",
+      "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+    },
+    {
+      "name": "guava-33.6.0-jre.jar",
+      "sha256": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3"
+    }
+  ],
+  "packaged_implementation_dependencies": []
+}

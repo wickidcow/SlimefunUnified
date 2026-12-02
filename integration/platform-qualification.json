@@ -100,9 +100,10 @@
         }
       },
       "bootstrap_evidence": [
-        "integration/evidence/ie2-paper-26.3-bootstrap.json"
+        "integration/evidence/ie2-paper-26.3-bootstrap.json",
+        "test-probes/ie2-purpur/evidence/purpur-2661-main-55d5c517/receipt.json"
       ],
-      "qualification_limit": "Paper boot/registration/restart only; full gameplay qualification targets remain UNTESTED."
+      "qualification_limit": "Paper and Purpur boot/registration/world-identity restart only; full gameplay qualification targets remain UNTESTED."
     },
     {
       "slug": "networksexp",
