@@ -116,6 +116,54 @@ def adapt_runtime_identity(relative, code):
             "NamespacedKey(InfinityExpansion2.instance, StringUtil.dehumanize(key).lowercase(Locale.ENGLISH))",
             'requireNotNull(NamespacedKey.fromString("infinityexpansion2:" + StringUtil.dehumanize(key).lowercase(Locale.ENGLISH)))',
         )
+    elif relative == IE2_PACKAGE + "implementation/tasks/InfinityMatrixTask.kt":
+        # Global scheduler enumerates online players; only their own entity
+        # scheduler may inspect inventory or change flight state on Folia.
+        code = replace_once(code, "import java.util.UUID", "import java.util.UUID\\nimport java.util.concurrent.ConcurrentHashMap")
+        code = replace_once(code, """    init {
+        InfinityExpansion2.scheduler().repeat(20 * 20, this)
+    }""", """    init {
+        Bukkit.getGlobalRegionScheduler().runAtFixedRate(InfinityExpansion2.instance, { run() }, 400L, 400L)
+    }""")
+        code = replace_once(code, """        for (p in Bukkit.getOnlinePlayers()) {
+            val uuid = p.uniqueId
+
+            // only check for active players""", """        val plugin = InfinityExpansion2.instance
+        for (p in Bukkit.getOnlinePlayers()) {
+            val uuid = p.uniqueId
+            if (!ACTIVE_PLAYERS.contains(uuid) || !PENDING_CHECKS.add(uuid)) continue
+            // The retired callback only releases the bookkeeping token;
+            // it must never touch a retired entity or world.
+            val task = p.scheduler.run(plugin, {
+                try {
+                    checkFlight(p)
+                } finally {
+                    PENDING_CHECKS.remove(uuid)
+                }
+            }, { PENDING_CHECKS.remove(uuid) })
+            if (task == null) PENDING_CHECKS.remove(uuid)
+        }
+    }
+
+    private fun checkFlight(p: org.bukkit.entity.Player) {
+            val uuid = p.uniqueId
+
+            // only check for active players""")
+        code = replace_once(code, "if (!ACTIVE_PLAYERS.contains(uuid)) continue", "if (!ACTIVE_PLAYERS.contains(uuid)) return")
+        code = replace_once(code, """                ACTIVE_PLAYERS.remove(uuid)
+                continue""", """                ACTIVE_PLAYERS.remove(uuid)
+                return""")
+        code = replace_once(code, """        }
+    }
+
+    companion object {
+
+        val ACTIVE_PLAYERS = mutableSetOf<UUID>()""", """    }
+
+    companion object {
+
+        val ACTIVE_PLAYERS: MutableSet<UUID> = ConcurrentHashMap.newKeySet()
+        private val PENDING_CHECKS: MutableSet<UUID> = ConcurrentHashMap.newKeySet()""")
     elif relative == IE2_PACKAGE + "utils/tags/TagParser.kt":
         code = replace_once(code, "import net.guizhanss.infinityexpansion2.InfinityExpansion2",
                             "import net.guizhanss.infinityexpansion2.utils.UnifiedAssets")
