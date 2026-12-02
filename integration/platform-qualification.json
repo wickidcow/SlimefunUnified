@@ -103,7 +103,10 @@
         "integration/evidence/ie2-paper-26.3-bootstrap.json",
         "test-probes/ie2-purpur/evidence/purpur-2661-main-55d5c517/receipt.json"
       ],
-      "qualification_limit": "Paper and Purpur boot/registration/world-identity restart only; full gameplay qualification targets remain UNTESTED."
+      "qualification_limit": "Paper/Purpur registration and world-identity restart passed. A separate Paper real-ticker/storage/world/SQLite normal-restart scenario conserved 101 machine items and full item metadata with both policies disabled. Player placement/break, Guide/crafting/OP, historical migration, other-machine/automation routes, crash recovery, complete anti-dupe and Purpur/Folia storage/scheduler safety remain unqualified; all full target states stay UNTESTED.",
+      "partial_runtime_evidence": [
+        "test-probes/ie2-storage/evidence/paper-26.3-storage-world-roundtrip/receipt.json"
+      ]
     },
     {
       "slug": "networksexp",

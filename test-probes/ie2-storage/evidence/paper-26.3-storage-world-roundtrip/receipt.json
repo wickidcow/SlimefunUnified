@@ -1,0 +1,1154 @@
+{
+  "schema": 1,
+  "revision": "1a5cd060f709a404ddeaec581418eb9e9e5d3d48",
+  "state": "PAPER_IE2_STORAGE_WORLD_ROUNDTRIP_PASSED",
+  "runtime_qualified": false,
+  "harness_sha256": "5a53fd9320c4374469d9a5cad478cfda293f441e017f51379d3ecec780934179",
+  "source_pins": {
+    "core": "f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8",
+    "infinityexpansion2": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567"
+  },
+  "helper_sha256": {
+    "native_ie2_smoke.py": "13f5920572dbf1522f499846a7cbdefd2ec336982d73e30e74398b87b26044c4",
+    "native_networks_storage_smoke.py": "9bd3890a51d9ced63acbe143dd4b5069dcc9c3b431b771536b6ea9613b13b6d8",
+    "check_excluded_source.py": "c8e1a4c337a603ef91dca7d3959b85100fa465b37f923f9fde3186c62d52b3f8"
+  },
+  "not_tested": [
+    "Real-player placement/break, manual crafting, Guide and OP bypass",
+    "Saved data migration from historical servers and storage-shell placement",
+    "Other machines, cargo/network routes and multiplayer concurrency",
+    "Crash/forced-timeout, corruption and complete anti-dupe qualification",
+    "Purpur/Folia runs and Folia scheduler safety"
+  ],
+  "boot": {
+    "action": "capture",
+    "bound": true,
+    "fixture_token": "65755e8a1a864e7ca2659bb71f81a342",
+    "guide_visible": false,
+    "item_equality": {
+      "machine_items": [
+        {
+          "bytes_equal": true,
+          "entry": "cache_template_base64",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "physical_input_base64",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "physical_output_base64",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        }
+      ],
+      "world_inventory": [
+        {
+          "bytes_equal": true,
+          "entry": "slot-0",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-1",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-2",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-3",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-4",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-5",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-6",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-7",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-8",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-9",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-10",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-11",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-12",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-13",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-14",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-15",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-16",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-17",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-18",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-19",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-20",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-21",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-22",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-23",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-24",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-25",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-26",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        }
+      ]
+    },
+    "minecraft": "26.3",
+    "nonce": "da765eed195948c1ba2ab1d739171503",
+    "ok": true,
+    "player_crafting": false,
+    "raw_display_template_base64": "H4sIAAAAAAAA/4WRz0rDQBDGpxY1pqCoKOjFPQiKiNDYtDU3tUEKCgWl17DJTmBoshs2u6U96Zv4cr6Hbv1DDwrehpnffPN9jA/QhNaAGz5GXZOSALuvHqyQgK2SJGaa5yZKNWWTJqxmykoDAA0f/EyVlZIoTb0Bm0u0UBo9h6zAaU4zYzWybtgLQ+zzNu93O9jLeNANr9K01877bX7ZCeB4KJwOmfk5W6wzLgUbDW5ZaWvDaqunNMULD/aWVzI3UWUieYmwPYwDJrlxEHNdjcL/AxUuog87I5sWlN3YyYTMmBcW63U4sJJyQpEQBkmlVYpRxeeF4sLlWIPG+9nLsweHvyn6tg0n/0WMvox5sF8XVGJuZfRTJGSwhNYwTh6u7x6f4vi+AUckc5JOGWcVl4u3BJGguir4/BN/c8bgA0tGQqy7AQAA",
+    "schema": 1,
+    "server_version": "26.3-273-f9a9898 (MC: 26.3)",
+    "snapshot": {
+      "block_material": "OAK_LOG",
+      "blocked_transfer": false,
+      "cache_template_base64": "H4sIAAAAAAAA/4WPQUvDQBCFpy1qTEFRUdDTHgRFRGhs2pqb2iAFhYLSa9hkJzA0uxs2u8We9J/4U3VFpQcFb8PM9+a9FwJ0oDvmls/QNKQVwN5bAG0SsC1JYWF4aZPcUDHvwFqhnbIA0AohLLSstUJlm03YWqGVNhh4pA2nJT1bZ5AN4mEc44j3+GjQx2HBo0F8lefDXjnq8ct+BMcT4f+QXZ6zTznjSrDp+JZJ11jWOLOgBV4EsL9yKfxFy0xxibAzSSOmuPUQ81uDIvwDFb5iCLtTl1dU3Lj5nOyMVw6bDTh0ikpCkRFGWW10jknNl5XmwvdYh9b72etLAEe/KfqODSf/VUy+ggVw0FQksXQq+RkysiihO0mzh+u7x6c0vfeu8AEyhy1SmAEAAA==",
+      "capacity": 1024,
+      "chest_location": [
+        "36c105af-c274-4f6f-9dea-e4255cedcaec",
+        10,
+        304,
+        8
+      ],
+      "input_slot": 10,
+      "ledger_amount": "37",
+      "ledger_void_excess": "false",
+      "machine_location": [
+        "36c105af-c274-4f6f-9dea-e4255cedcaec",
+        8,
+        304,
+        8
+      ],
+      "output_slot": 16,
+      "physical_input_base64": null,
+      "physical_output_base64": "H4sIAAAAAAAA/4WPT0vDQBDFxxY1pqCoKOhpD4IiIjQ2bc3JPw1SUCgovYbN7gSGJrths1vsSb+JH1VXVHpQ8DbM/N6890KANnRG3PIpmoa0Ath9C6BFErYqUigML2ySGxKzNqwK7ZQFgKsQQqGrWitUttmAzSVaaoOBR1pwUtCzdQZZPx7EMQ55lw/7PRwIHvXjyzwfdIthl1/0IjgaS/+H7OKMfcoZV5JNRresco1ljTNzmuN5AHtLF+EvusoUrxC2x2nEFLceYn5rUIZ/oNJXDGFn4vKSxI2bzchOeemwWYcDp6gglBlhlNVG55jUfFFqLn2PNVh5P319CeDwN0XfseH4v4rJV7AA9puSKiycSn6GjCxW0Bmn2cP13eNTmt57V/gAfMvVNpgBAAA=",
+      "slimefun_id": "IE_STORAGE_UNIT_1",
+      "stored_amount": 37,
+      "stored_item_id": "IE_MAGSTEEL",
+      "total_machine_stock": 101,
+      "void_excess": false,
+      "world_inventory": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "H4sIAAAAAAAA/4WPwUrDQBCGxxZtTEFBaUFPe/AgUoXGpq25qQ1SUCgovYbJZkKHJrsh2S32pG/io2oEpYKCt4H5Zv7/cwGa0J6gwTmVFWsFcPjmQIMT2M9ZkSwxNUFcslw2YVtqqwwAtFxwpc4LrUiZahf2NmimS3JqpAGnKT8bW5IY+iPfpzH2cTwc0EiiN/Sv4njUT8d9vBx4cDJN6j9s1j3xeS5QJWI2uRW5rYyobLniFV040NmkyHqj80hhTtCdhp5QaGpIyAVV5hyzYoHuH3xSe7pwMLNxxvLGLpds5phZqlpwZBWnTEnE5EVFqWMKClxnGpNaZge23s9eXxw4/k3xV3fo/ecZ/GjnQLfKOKfUquB7iNhQDu1pGD1c3z0+heF9HQ0fYxZ7AqIBAAA=",
+        "H4sIAAAAAAAA/4WPT0vDQBDFxxY1pqCgVNDTHjyI/6CxaWtuaoMUFApKr2GymeDQZLdkd0t70m/iR9UUlB4UvA0zvzfvPR+gCa0hWpxQZVgrgIMPDxqcwV7JimSFuY3SiuW0CZtSO2WhRnzwpS5nWpGyZgd212ihK/JqpAGnOS+sq0j0wn4Y0gA7OOh1qS8x6IU3adrv5IMOXncDOBll9R+2ywuxkgtUmRgP70XpjBXGVXOe05UH7bWLrC+6TBSWBO1RHAiFtoaEfCVjL1Oy6P+BZ7ja749dWrC8c9Mp2wkWjsw2HDnFOVOWMAXJrNIpRTNcFhqzussWbHyevb95cPyb4u/ocP5fzWgdzoNDU3BJuVPRz5CwpRJaozh5un14fonjx9oZvgB3iW/ZoAEAAA==",
+        "H4sIAAAAAAAA/4WPTUvDQBCGxxY1RvBQv9DTHjwUEaGxaWtumhbMQSmivYbNZlKGJrtls1vsSf+JP1W3UOlBwdvAPDPv+/gATdgfcsMnqGtSEuDw04MG5XBUkUSheWGiqSrzlORUmSZsC2WlAYBTH3yhqrmSKE29BwcbvlQaPYc0oF3Qm7EaWS/shyEOeIcPel3sCx70wtss63eKQYffdAO4SHL3h8zyiq3OGZc5Gw9jVtnasNrqBS3w2oPjTYpwG1WlklcIrWQUMMmNg5ggLSwZ/w82d6I+tMY2K0nc29mMzISXFutdOLOSCkLniUE61yrDaM6XpeK5E9mBra/Lj3cPzn9TtO4N7f8co3UzD07qkiosrIx+hpQMViuN9PEufkieRmmcPMevyYtLh28tmqU5pgEAAA==",
+        "H4sIAAAAAAAA/4WPT0vDQBDFpy1qjCBUUdTTHjyIaCGxaWtu/inSixatvS6TZFKXbnZLslvsSb+JH1VXUIooeBve/N7Mez5AAzau0eCYykpoBbD95kFdZNAshKK0xNzEGqdc6kkDVlJtlQGAmg9+qouZVqRMtQ6bS1jqkjyH1OEoF8/GlsQ6UTeKqIcB9jpt6qYYdqLzJOkGeS/As3YIh4PM3RFmccI+7QxVxobXV6ywlWGVLediTi0PdpZfUrfRBVdYEOwN+iFTaBzEnFrihE6rJ5LS/8ORua4+bA1tIkV6aadTYcYoLVVrsG+VyAVlXFDIZ6VOKJ7hQmrMXJ1VqL0fv754cPCbEl/pofVf0/hHPg92KykKyq2KvwcuDBXQHPT5w+ju/uKmzx9vByMeuAjwAZP6AhWuAQAA",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "world_name": "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342",
+      "world_uuid": "36c105af-c274-4f6f-9dea-e4255cedcaec"
+    },
+    "status": "READY"
+  },
+  "restart": {
+    "action": "inspect",
+    "bound": true,
+    "fixture_token": "65755e8a1a864e7ca2659bb71f81a342",
+    "guide_visible": false,
+    "item_equality": {
+      "machine_items": [
+        {
+          "bytes_equal": true,
+          "entry": "cache_template_base64",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "physical_input_base64",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "physical_output_base64",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        }
+      ],
+      "world_inventory": [
+        {
+          "bytes_equal": true,
+          "entry": "slot-0",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-1",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-2",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-3",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-4",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-5",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-6",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-7",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-8",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-9",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-10",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-11",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-12",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-13",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-14",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-15",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-16",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-17",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-18",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-19",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-20",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-21",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-22",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-23",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-24",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-25",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-26",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        }
+      ]
+    },
+    "minecraft": "26.3",
+    "nonce": "9128e0fcde424b279e57323daac3e514",
+    "ok": true,
+    "player_crafting": false,
+    "raw_display_template_base64": "H4sIAAAAAAAA/4WRz0rDQBDGpxY1pqCoKOjFPQiKiNDYtDU3tUEKCgWl17DJTmBoshs2u6U96Zv4ZD6Lbv1DDwrehpnffPN9jA/QhNaAGz5GXZOSALuvHqyQgK2SJGaa5yZKNWWTJqxmykoDAA0f/EyVlZIoTb0Bm0u0UBo9h6zAaU4zYzWybtgLQ+zzNu93O9jLeNANr9K01877bX7ZCeB4KJwOmfk5W6wzLgUbDW5ZaWvDaqunNMULD/aWVzI3UWUieYmwPYwDJrlxEHNdjcL/AxUuog87I5sWlN3YyYTMmBcW63U4sJJyQpEQBkmlVYpRxeeF4sLlWIPG+9nLsweHvyn6tg0n/0WMvox5sF8XVGJuZfRTJGSwhNYwTh6u7x6f4vi+AUckc5JOGWcVl4u3BJGguir4/BN/c8bgA7yccwC7AQAA",
+    "schema": 1,
+    "server_version": "26.3-273-f9a9898 (MC: 26.3)",
+    "snapshot": {
+      "block_material": "OAK_LOG",
+      "blocked_transfer": false,
+      "cache_template_base64": "H4sIAAAAAAAA/4WPQUvDQBCFpy1qTEFRUdDTHgRFRGhs2pqb2iAFhYLSa9hkJzA0uxs2u8We9J/4U3VFpQcFb8PM9+a9FwJ0oDvmls/QNKQVwN5bAG0SsC1JYWF4aZPcUDHvwFqhnbIA0AohLLSstUJlm03YWqGVNhh4pA2nJT1bZ5AN4mEc44j3+GjQx2HBo0F8lefDXjnq8ct+BMcT4f+QXZ6zTznjSrDp+JZJ11jWOLOgBV4EsL9yKfxFy0xxibAzSSOmuPUQ81uDIvwDFb5iCLtTl1dU3Lj5nOyMVw6bDTh0ikpCkRFGWW10jknNl5XmwvdYh9b72etLAEe/KfqODSf/VUy+ggVw0FQksXQq+RkysiihO0mzh+u7x6c0vfeu8AEyhy1SmAEAAA==",
+      "capacity": 1024,
+      "chest_location": [
+        "36c105af-c274-4f6f-9dea-e4255cedcaec",
+        10,
+        304,
+        8
+      ],
+      "input_slot": 10,
+      "ledger_amount": "37",
+      "ledger_void_excess": "false",
+      "machine_location": [
+        "36c105af-c274-4f6f-9dea-e4255cedcaec",
+        8,
+        304,
+        8
+      ],
+      "output_slot": 16,
+      "physical_input_base64": null,
+      "physical_output_base64": "H4sIAAAAAAAA/4WPT0vDQBDFxxY1pqCoKOhpD4IiIjQ2bc3JPw1SUCgovYbN7gSGJrths1vsSb+JH1VXVHpQ8DbM/N6890KANnRG3PIpmoa0Ath9C6BFErYqUigML2ySGxKzNqwK7ZQFgKsQQqGrWitUttmAzSVaaoOBR1pwUtCzdQZZPx7EMQ55lw/7PRwIHvXjyzwfdIthl1/0IjgaS/+H7OKMfcoZV5JNRresco1ljTNzmuN5AHtLF+EvusoUrxC2x2nEFLceYn5rUIZ/oNJXDGFn4vKSxI2bzchOeemwWYcDp6gglBlhlNVG55jUfFFqLn2PNVh5P319CeDwN0XfseH4v4rJV7AA9puSKiycSn6GjCxW0Bmn2cP13eNTmt57V/gAfMvVNpgBAAA=",
+      "slimefun_id": "IE_STORAGE_UNIT_1",
+      "stored_amount": 37,
+      "stored_item_id": "IE_MAGSTEEL",
+      "total_machine_stock": 101,
+      "void_excess": false,
+      "world_inventory": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "H4sIAAAAAAAA/4WPwUrDQBCGxxZtTEFBaUFPe/AgUoXGpq25qQ1SUCgovYbJZkKHJrsh2S32pG/io2oEpYKCt4H5Zv7/cwGa0J6gwTmVFWsFcPjmQIMT2M9ZkSwxNUFcslw2YVtqqwwAtFxwpc4LrUiZahf2NmimS3JqpAGnKT8bW5IY+iPfpzH2cTwc0EiiN/Sv4njUT8d9vBx4cDJN6j9s1j3xeS5QJWI2uRW5rYyobLniFV040NmkyHqj80hhTtCdhp5QaGpIyAVV5hyzYoHuH3xSe7pwMLNxxvLGLpds5phZqlpwZBWnTEnE5EVFqWMKClxnGpNaZge23s9eXxw4/k3xV3fo/ecZ/GjnQLfKOKfUquB7iNhQDu1pGD1c3z0+heF9HQ0fYxZ7AqIBAAA=",
+        "H4sIAAAAAAAA/4WPT0vDQBDFxxY1pqCgVNDTHjyI/6CxaWtuaoMUFApKr2GymeDQZLdkd0t70m/iR9UUlB4UvA0zvzfvPR+gCa0hWpxQZVgrgIMPDxqcwV7JimSFuY3SiuW0CZtSO2WhRnzwpS5nWpGyZgd212ihK/JqpAGnOS+sq0j0wn4Y0gA7OOh1qS8x6IU3adrv5IMOXncDOBll9R+2ywuxkgtUmRgP70XpjBXGVXOe05UH7bWLrC+6TBSWBO1RHAiFtoaEfCVjL1Oy6P+BZ7ja749dWrC8c9Mp2wkWjsw2HDnFOVOWMAXJrNIpRTNcFhqzussWbHyevb95cPyb4u/ocP5fzWgdzoNDU3BJuVPRz5CwpRJaozh5un14fonjx9oZvgB3iW/ZoAEAAA==",
+        "H4sIAAAAAAAA/4WPTUvDQBCGxxY1RvBQv9DTHjwUEaGxaWtumhbMQSmivYbNZlKGJrtls1vsSf+JP1W3UOlBwdvAPDPv+/gATdgfcsMnqGtSEuDw04MG5XBUkUSheWGiqSrzlORUmSZsC2WlAYBTH3yhqrmSKE29BwcbvlQaPYc0oF3Qm7EaWS/shyEOeIcPel3sCx70wtss63eKQYffdAO4SHL3h8zyiq3OGZc5Gw9jVtnasNrqBS3w2oPjTYpwG1WlklcIrWQUMMmNg5ggLSwZ/w82d6I+tMY2K0nc29mMzISXFutdOLOSCkLniUE61yrDaM6XpeK5E9mBra/Lj3cPzn9TtO4N7f8co3UzD07qkiosrIx+hpQMViuN9PEufkieRmmcPMevyYtLh28tmqU5pgEAAA==",
+        "H4sIAAAAAAAA/4WPT0vDQBDFpy1qjCBUUdTTHjyIaCGxaWtu/inSixatvS6TZFKXbnZLslvsSb+JH1VXUIooeBve/N7Mez5AAzau0eCYykpoBbD95kFdZNAshKK0xNzEGqdc6kkDVlJtlQGAmg9+qouZVqRMtQ6bS1jqkjyH1OEoF8/GlsQ6UTeKqIcB9jpt6qYYdqLzJOkGeS/As3YIh4PM3RFmccI+7QxVxobXV6ywlWGVLediTi0PdpZfUrfRBVdYEOwN+iFTaBzEnFrihE6rJ5LS/8ORua4+bA1tIkV6aadTYcYoLVVrsG+VyAVlXFDIZ6VOKJ7hQmrMXJ1VqL0fv754cPCbEl/pofVf0/hHPg92KykKyq2KvwcuDBXQHPT5w+ju/uKmzx9vByMeuAjwAZP6AhWuAQAA",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "world_name": "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342",
+      "world_uuid": "36c105af-c274-4f6f-9dea-e4255cedcaec"
+    },
+    "status": "READY"
+  },
+  "java_version": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)",
+  "test_only_probe": {
+    "compiler": "javac 25.0.5.1",
+    "provided_api_lock": {
+      "schema": 1,
+      "minecraft": "26.3",
+      "java": 25,
+      "scope": "Provided APIs for a separate test-only probe. No implementation or dependency JAR is bundled in the observer or Unified.",
+      "files": {
+        "paper-api-26.3.build.273-stable.jar": "11906d2b9252f426c55c95fde27f8b799dd603104e36eca4b2f2162673d9a227",
+        "adventure-api-5.2.0.jar": "7e52fe7190be3e87b3b3f71712cfa12315fcd27109f302a7b440c12f01fae827",
+        "adventure-key-5.2.0.jar": "0184d173200e2eef8fbc791f622d1d58fd459f8930c616b5a4fe79e83eda6c55",
+        "annotations-26.1.0.jar": "ebc7aec252ed0c7d2d04c039d7f00e69f7b86b1f493c741d67b3ef31b986b054",
+        "jsr305-3.0.2.jar": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+        "guava-33.6.0-jre.jar": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3"
+      }
+    },
+    "source_sha256": "259efa905ecf3dc5cfe007a5cfd289f2fe0ac4c5a227e8142e1614e773a5b289",
+    "descriptor_sha256": "d50d27c17acceae09369121d56adc043841a0b2662a1dfaaf902ed31bacdc961",
+    "jar_sha256": "09a6594ead791b4b13ee06586f3f80d9fc77a5bc43d7c6659d15b8d819e5ef1b",
+    "test_only": true,
+    "native_execution": "NOT_RUN",
+    "packaged_implementation_dependencies": []
+  },
+  "unified_sha256": "06a3b7937f1cd0b4788ee1b2c05670d871e3febc7ec0c527693284a63c596b59",
+  "server": {
+    "platform": "paper",
+    "minecraft": "26.3",
+    "build": 273,
+    "java": 25,
+    "name": "paper-26.3-273.jar",
+    "url": "https://fill-data.papermc.io/v1/objects/2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364/paper-26.3-273.jar",
+    "sha256": "2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364",
+    "size": 55322066,
+    "source_commit": "f9a9898347343ac23a52f51fa1ac31180b560177",
+    "api": "https://fill.papermc.io/v3/projects/paper/versions/26.3/builds",
+    "observed_utc": "2026-12-02",
+    "scope": "Isolated native boot/restart and registration probe only; not gameplay qualification."
+  },
+  "server_lock_sha256": "18ce9e1655c2ec5c8658ac28323bdfe1f35bd78b645c488f86f8c79f031f17c2",
+  "isolated_directory": "/workspace/scratch/c25664404212/SlimefunUnified-ie2-item-world-roundtrip/build/native-ie2-storage/paper-26.3-mjqc5om2",
+  "fixture_token": "65755e8a1a864e7ca2659bb71f81a342",
+  "bootstrap_cache": {
+    "name": "mojang_26.3.jar",
+    "sha256": "d052f14d7a173734fba553711e5b570162e2f2a313267ee31a21b975a679be64",
+    "url": "https://piston-data.mojang.com/v1/objects/33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c/server.jar",
+    "source": "verified-existing-official-cache",
+    "validation": "SHA-256 from pinned Paper META-INF/download-context"
+  },
+  "boot_persistence": {
+    "data-storage/Slimefun/.clean-shutdown": {
+      "size": 31,
+      "sha256": "076d6bd8057d954030d8d4ce57b5ff3b6aa9fe2e7504c35656e06eca838f879d"
+    },
+    "data-storage/Slimefun/.storage-initialized": {
+      "size": 12,
+      "sha256": "45df99afdb30dc04d8c57dc9fa1857f1cb1bcd89852d0200c356e8b168a093c1"
+    },
+    "data-storage/Slimefun/block-backups/2026-12-02-21-56.zip": {
+      "size": 3365,
+      "sha256": "066db72b1f6ca4bbcf4a83111ab07cac5656d9d77aa23aa4cfe7272304944c79"
+    },
+    "data-storage/Slimefun/block-storage.db": {
+      "size": 73728,
+      "sha256": "fff618075f1011337d779dc1f9e86763fbb74796d4c7752bd1fcd069419c074f",
+      "quick_check": "ok"
+    },
+    "data-storage/Slimefun/profile.db": {
+      "size": 53248,
+      "sha256": "418d82366aad5f4e2e083473a1aa44cd6c9ffe3281d00e3c3a44fd05d44f770d"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/data/minecraft/custom_boss_events.dat": {
+      "size": 49,
+      "sha256": "36656630921f70e010eb05f2300473144a420af9dc3bb600ab2797990102a0bc"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/data/minecraft/random_sequences.dat": {
+      "size": 68,
+      "sha256": "029896011ffeb50fa0270295bc013ce622e001b21d79407e7cb407b5c6b629ec"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/data/minecraft/scoreboard.dat": {
+      "size": 49,
+      "sha256": "36656630921f70e010eb05f2300473144a420af9dc3bb600ab2797990102a0bc"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/data/minecraft/stopwatches.dat": {
+      "size": 64,
+      "sha256": "15ca4b57ca52582a4ca9118e7d1cd8f22cb829482343375b09ee271397b7efcf"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/data/minecraft/world_clocks.dat": {
+      "size": 100,
+      "sha256": "92bfb8dbd78bd6c124024165b0b66416927374b92dbb45448bd0de9069d3df3f"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/minecraft/chunk_tickets.dat": {
+      "size": 49,
+      "sha256": "36656630921f70e010eb05f2300473144a420af9dc3bb600ab2797990102a0bc"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/minecraft/game_rules.dat": {
+      "size": 806,
+      "sha256": "923c7156c103ef1b915f762af1ef809c5575d94b1292eb7784ae55d836b67e4b"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/minecraft/raids.dat": {
+      "size": 70,
+      "sha256": "f037293f2fd2ea54981bfbb6bf5e9e69a83f377e310805b05e60363abf73f4b3"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/minecraft/scheduled_events.dat": {
+      "size": 58,
+      "sha256": "70476d0306cb312e7381ce2fd5eec50bf6c1ea2f352a9ae7d8fd1b650540abd9"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/minecraft/weather.dat": {
+      "size": 108,
+      "sha256": "9fd334549f48820851c92004908a262be50c6892f31f2253ab9fc3d69e96a5aa"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/minecraft/world_border.dat": {
+      "size": 168,
+      "sha256": "a513efdff22c63491ee44e677c2e58651e2f3abc9dbad2001c0a7e9adf770ff7"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/minecraft/world_clocks.dat": {
+      "size": 103,
+      "sha256": "806684d6a63dcdf7d07b324e7875ea782f0fd1a84187e0e3321478f0b23c3afe"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/minecraft/world_gen_settings.dat": {
+      "size": 242,
+      "sha256": "bfe3c872d4b0ef72bee5f66aea0d94693c1b4308fb5c6e425729067713fd9e57"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/paper/level_overrides.dat": {
+      "size": 168,
+      "sha256": "989e8fb5d5e0f4630c7a5ef94b088ce2f99d730dbca6370df9ff127da443e79d"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/paper/metadata.dat": {
+      "size": 77,
+      "sha256": "31bf800120faccf73fc4896db813904b35b8bacf5098ddd3aaa5bd0772026d15"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/paper/persistent_data_container.dat": {
+      "size": 49,
+      "sha256": "36656630921f70e010eb05f2300473144a420af9dc3bb600ab2797990102a0bc"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/paper-world.yml": {
+      "size": 320,
+      "sha256": "2de01ec7c9171f313bd908f50c708e8246d379649830e36c9b1a39bfda97af36"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/region/r.-1.-1.mca": {
+      "size": 724992,
+      "sha256": "bd672883dcef4b43563e3c2b60f2398792f4108faaf3fc8393649801961cf955"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/region/r.-1.0.mca": {
+      "size": 770048,
+      "sha256": "e77c81ecfb17e17cd5a6f83ac528a3f802574d0fd705f61d07b9832d5c33a9b7"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/region/r.0.-1.mca": {
+      "size": 1896448,
+      "sha256": "13bd6af5a7b3859a6b5cbc4a19d6c5009faaa2ee2dbe1ca17805d4650a55eef6"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/region/r.0.0.mca": {
+      "size": 1196032,
+      "sha256": "7307cdd4792b21b3e272b7637656434bf72fe2fa735864f7c51807f447cd0e9e"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/minecraft/chunk_tickets.dat": {
+      "size": 49,
+      "sha256": "36656630921f70e010eb05f2300473144a420af9dc3bb600ab2797990102a0bc"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/minecraft/ender_dragon_fight.dat": {
+      "size": 160,
+      "sha256": "9a0fc9f1d7f8891a2e332b3943607a2514a0223b2b537a3f38d93c672a89146e"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/minecraft/game_rules.dat": {
+      "size": 806,
+      "sha256": "923c7156c103ef1b915f762af1ef809c5575d94b1292eb7784ae55d836b67e4b"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/minecraft/raids.dat": {
+      "size": 70,
+      "sha256": "f037293f2fd2ea54981bfbb6bf5e9e69a83f377e310805b05e60363abf73f4b3"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/minecraft/scheduled_events.dat": {
+      "size": 58,
+      "sha256": "70476d0306cb312e7381ce2fd5eec50bf6c1ea2f352a9ae7d8fd1b650540abd9"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/minecraft/weather.dat": {
+      "size": 102,
+      "sha256": "f6ad166f5510cb1e84db37b17dd88457fdaad9bb94c427072788d1897184f055"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/minecraft/world_border.dat": {
+      "size": 168,
+      "sha256": "a513efdff22c63491ee44e677c2e58651e2f3abc9dbad2001c0a7e9adf770ff7"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/minecraft/world_clocks.dat": {
+      "size": 103,
+      "sha256": "806684d6a63dcdf7d07b324e7875ea782f0fd1a84187e0e3321478f0b23c3afe"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/minecraft/world_gen_settings.dat": {
+      "size": 242,
+      "sha256": "bfe3c872d4b0ef72bee5f66aea0d94693c1b4308fb5c6e425729067713fd9e57"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/paper/level_overrides.dat": {
+      "size": 160,
+      "sha256": "a309a3fe67d0ff9241ec85bdd6bcfb16c92ef5c75f4b7c8a4f7047d7dfa95a55"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/paper/metadata.dat": {
+      "size": 76,
+      "sha256": "37768d47faafc81a20c1220fe904cf62893e8c0dde88d5e410e0443f1c5396ff"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/paper/persistent_data_container.dat": {
+      "size": 49,
+      "sha256": "36656630921f70e010eb05f2300473144a420af9dc3bb600ab2797990102a0bc"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/paper-world.yml": {
+      "size": 318,
+      "sha256": "2af86610b1f7fac445c8ad2107254d71f6288648f5854bb26c14bb0822cae98c"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/region/r.-1.-1.mca": {
+      "size": 503808,
+      "sha256": "7a8e66b9147046e15f660fe83d75d34a03b36a6f455c4719de08fa89435a729a"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/region/r.-1.0.mca": {
+      "size": 548864,
+      "sha256": "ebcf1dea8dcb9e133b06c53c233cc343703389cf0ad7fa9695548f65c866ea9c"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/region/r.0.-1.mca": {
+      "size": 548864,
+      "sha256": "f2f54cab316689fc2debb2fd16fe63ab3d2c2150d93ff0a4586975b2d64633a0"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/region/r.0.0.mca": {
+      "size": 598016,
+      "sha256": "c7c5192c006b3678b61207834f0421970fa4f4cdee48619fb2473aefb17173fe"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/minecraft/chunk_tickets.dat": {
+      "size": 49,
+      "sha256": "36656630921f70e010eb05f2300473144a420af9dc3bb600ab2797990102a0bc"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/minecraft/game_rules.dat": {
+      "size": 806,
+      "sha256": "923c7156c103ef1b915f762af1ef809c5575d94b1292eb7784ae55d836b67e4b"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/minecraft/raids.dat": {
+      "size": 70,
+      "sha256": "f037293f2fd2ea54981bfbb6bf5e9e69a83f377e310805b05e60363abf73f4b3"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/minecraft/scheduled_events.dat": {
+      "size": 58,
+      "sha256": "70476d0306cb312e7381ce2fd5eec50bf6c1ea2f352a9ae7d8fd1b650540abd9"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/minecraft/weather.dat": {
+      "size": 102,
+      "sha256": "f6ad166f5510cb1e84db37b17dd88457fdaad9bb94c427072788d1897184f055"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/minecraft/world_border.dat": {
+      "size": 168,
+      "sha256": "a513efdff22c63491ee44e677c2e58651e2f3abc9dbad2001c0a7e9adf770ff7"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/minecraft/world_clocks.dat": {
+      "size": 103,
+      "sha256": "806684d6a63dcdf7d07b324e7875ea782f0fd1a84187e0e3321478f0b23c3afe"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/minecraft/world_gen_settings.dat": {
+      "size": 242,
+      "sha256": "bfe3c872d4b0ef72bee5f66aea0d94693c1b4308fb5c6e425729067713fd9e57"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/paper/level_overrides.dat": {
+      "size": 165,
+      "sha256": "d38827cac762bc88505df0fb112c4a90615eebca9efda810ed7e11d3bb43a9bd"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/paper/metadata.dat": {
+      "size": 76,
+      "sha256": "1c4b68d409b0403578200cc735744001a9a55064ccbff6286609080a5b057f37"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/paper/persistent_data_container.dat": {
+      "size": 49,
+      "sha256": "36656630921f70e010eb05f2300473144a420af9dc3bb600ab2797990102a0bc"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/paper-world.yml": {
+      "size": 321,
+      "sha256": "93e15aa770f9709a05ff0b1a5e4c266d5864ce4381144dcbfe621c93412974e8"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/region/r.-1.-1.mca": {
+      "size": 503808,
+      "sha256": "29d69810364b4e932fa9567d67f6ea544b9768cb2412bfb62e9a19676224a18b"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/region/r.-1.0.mca": {
+      "size": 548864,
+      "sha256": "9d3d52d29dc6dc0c272c768303d0fb0948eb14d2848adde4a3f199762b284e23"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/region/r.0.-1.mca": {
+      "size": 548864,
+      "sha256": "7d3a5249b3f07c7756590b83296794902c2524a9ae206a640536117819db45ce"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/region/r.0.0.mca": {
+      "size": 598016,
+      "sha256": "cc24dd538626cfeffdcdfbbcd351597de3469fa69578ceb2ee82647de627af33"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/level.dat": {
+      "size": 515,
+      "sha256": "a0c0ab35cc9d215f3d92449e37e0f38a44001c4b129b4aa25579192e680da3f5"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/level.dat_old": {
+      "size": 513,
+      "sha256": "b8cd7bff8cadbc5cf91d5e4db80142cf9a1578ba8d235b480975a26726247e88"
+    }
+  },
+  "restart_persistence": {
+    "data-storage/Slimefun/.clean-shutdown": {
+      "size": 31,
+      "sha256": "076d6bd8057d954030d8d4ce57b5ff3b6aa9fe2e7504c35656e06eca838f879d"
+    },
+    "data-storage/Slimefun/.storage-initialized": {
+      "size": 12,
+      "sha256": "45df99afdb30dc04d8c57dc9fa1857f1cb1bcd89852d0200c356e8b168a093c1"
+    },
+    "data-storage/Slimefun/block-backups/2026-12-02-21-56.zip": {
+      "size": 3365,
+      "sha256": "066db72b1f6ca4bbcf4a83111ab07cac5656d9d77aa23aa4cfe7272304944c79"
+    },
+    "data-storage/Slimefun/block-storage.db": {
+      "size": 73728,
+      "sha256": "fff618075f1011337d779dc1f9e86763fbb74796d4c7752bd1fcd069419c074f",
+      "quick_check": "ok"
+    },
+    "data-storage/Slimefun/block-storage.db-shm": {
+      "size": 32768,
+      "sha256": "bdd4888d1c4d623cf448742a5324ccacfa0690f2824eb8a1ab8c71e4c5f609de"
+    },
+    "data-storage/Slimefun/block-storage.db-wal": {
+      "size": 4152,
+      "sha256": "0219566248561a4ee87369e5266d124bfcce2c92c1cd5b0e75fd56c634ba1357"
+    },
+    "data-storage/Slimefun/profile.db": {
+      "size": 53248,
+      "sha256": "418d82366aad5f4e2e083473a1aa44cd6c9ffe3281d00e3c3a44fd05d44f770d"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/data/minecraft/custom_boss_events.dat": {
+      "size": 49,
+      "sha256": "36656630921f70e010eb05f2300473144a420af9dc3bb600ab2797990102a0bc"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/data/minecraft/random_sequences.dat": {
+      "size": 68,
+      "sha256": "029896011ffeb50fa0270295bc013ce622e001b21d79407e7cb407b5c6b629ec"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/data/minecraft/scoreboard.dat": {
+      "size": 49,
+      "sha256": "36656630921f70e010eb05f2300473144a420af9dc3bb600ab2797990102a0bc"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/data/minecraft/stopwatches.dat": {
+      "size": 64,
+      "sha256": "15ca4b57ca52582a4ca9118e7d1cd8f22cb829482343375b09ee271397b7efcf"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/data/minecraft/world_clocks.dat": {
+      "size": 100,
+      "sha256": "92bfb8dbd78bd6c124024165b0b66416927374b92dbb45448bd0de9069d3df3f"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/minecraft/chunk_tickets.dat": {
+      "size": 49,
+      "sha256": "36656630921f70e010eb05f2300473144a420af9dc3bb600ab2797990102a0bc"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/minecraft/game_rules.dat": {
+      "size": 806,
+      "sha256": "923c7156c103ef1b915f762af1ef809c5575d94b1292eb7784ae55d836b67e4b"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/minecraft/raids.dat": {
+      "size": 70,
+      "sha256": "f037293f2fd2ea54981bfbb6bf5e9e69a83f377e310805b05e60363abf73f4b3"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/minecraft/scheduled_events.dat": {
+      "size": 58,
+      "sha256": "70476d0306cb312e7381ce2fd5eec50bf6c1ea2f352a9ae7d8fd1b650540abd9"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/minecraft/weather.dat": {
+      "size": 108,
+      "sha256": "834e4f0ea763aac05c73063a4462517dd56f25ae6e7c17a9a0a9f209e0c7a863"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/minecraft/world_border.dat": {
+      "size": 168,
+      "sha256": "a513efdff22c63491ee44e677c2e58651e2f3abc9dbad2001c0a7e9adf770ff7"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/minecraft/world_clocks.dat": {
+      "size": 103,
+      "sha256": "56fb2e9debc8c190c41196abd16a158d428c1e77f218cd91ff3ecb5af6111a7c"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/minecraft/world_gen_settings.dat": {
+      "size": 242,
+      "sha256": "bfe3c872d4b0ef72bee5f66aea0d94693c1b4308fb5c6e425729067713fd9e57"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/paper/level_overrides.dat": {
+      "size": 169,
+      "sha256": "25979141649cfb24bdba1844c01cacee6a9bf2c0dd2455eef053fa74cc4ebf4c"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/paper/metadata.dat": {
+      "size": 77,
+      "sha256": "31bf800120faccf73fc4896db813904b35b8bacf5098ddd3aaa5bd0772026d15"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/data/paper/persistent_data_container.dat": {
+      "size": 49,
+      "sha256": "36656630921f70e010eb05f2300473144a420af9dc3bb600ab2797990102a0bc"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/paper-world.yml": {
+      "size": 320,
+      "sha256": "2de01ec7c9171f313bd908f50c708e8246d379649830e36c9b1a39bfda97af36"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/region/r.-1.-1.mca": {
+      "size": 733184,
+      "sha256": "a23008f5473233eddab1161109bbe1c5de69c87f19c2a458125fa702d82d9600"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/region/r.-1.0.mca": {
+      "size": 782336,
+      "sha256": "c4cd1124bca07129c191b59e6c1caef2e55115a46b30a5b825f23cdca49c3f1f"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/region/r.0.-1.mca": {
+      "size": 1908736,
+      "sha256": "92f57d95f13bb55cdc0f1d9aac406bce3f404cb736a08cfd1a6693e121462803"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/overworld/region/r.0.0.mca": {
+      "size": 1204224,
+      "sha256": "af206cd4d7add7ae95d07cdeff69af851d82186df5e7a7254005ee4240042266"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/minecraft/chunk_tickets.dat": {
+      "size": 49,
+      "sha256": "36656630921f70e010eb05f2300473144a420af9dc3bb600ab2797990102a0bc"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/minecraft/ender_dragon_fight.dat": {
+      "size": 160,
+      "sha256": "9a0fc9f1d7f8891a2e332b3943607a2514a0223b2b537a3f38d93c672a89146e"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/minecraft/game_rules.dat": {
+      "size": 806,
+      "sha256": "923c7156c103ef1b915f762af1ef809c5575d94b1292eb7784ae55d836b67e4b"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/minecraft/raids.dat": {
+      "size": 70,
+      "sha256": "f037293f2fd2ea54981bfbb6bf5e9e69a83f377e310805b05e60363abf73f4b3"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/minecraft/scheduled_events.dat": {
+      "size": 58,
+      "sha256": "70476d0306cb312e7381ce2fd5eec50bf6c1ea2f352a9ae7d8fd1b650540abd9"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/minecraft/weather.dat": {
+      "size": 102,
+      "sha256": "f6ad166f5510cb1e84db37b17dd88457fdaad9bb94c427072788d1897184f055"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/minecraft/world_border.dat": {
+      "size": 168,
+      "sha256": "a513efdff22c63491ee44e677c2e58651e2f3abc9dbad2001c0a7e9adf770ff7"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/minecraft/world_clocks.dat": {
+      "size": 103,
+      "sha256": "56fb2e9debc8c190c41196abd16a158d428c1e77f218cd91ff3ecb5af6111a7c"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/minecraft/world_gen_settings.dat": {
+      "size": 242,
+      "sha256": "bfe3c872d4b0ef72bee5f66aea0d94693c1b4308fb5c6e425729067713fd9e57"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/paper/level_overrides.dat": {
+      "size": 160,
+      "sha256": "97a33c4e489ff334a6663e01880525184d1334f0a1724450023cbdbff4cf158b"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/paper/metadata.dat": {
+      "size": 76,
+      "sha256": "37768d47faafc81a20c1220fe904cf62893e8c0dde88d5e410e0443f1c5396ff"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/data/paper/persistent_data_container.dat": {
+      "size": 49,
+      "sha256": "36656630921f70e010eb05f2300473144a420af9dc3bb600ab2797990102a0bc"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/paper-world.yml": {
+      "size": 318,
+      "sha256": "2af86610b1f7fac445c8ad2107254d71f6288648f5854bb26c14bb0822cae98c"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/region/r.-1.-1.mca": {
+      "size": 503808,
+      "sha256": "7a8e66b9147046e15f660fe83d75d34a03b36a6f455c4719de08fa89435a729a"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/region/r.-1.0.mca": {
+      "size": 548864,
+      "sha256": "ebcf1dea8dcb9e133b06c53c233cc343703389cf0ad7fa9695548f65c866ea9c"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/region/r.0.-1.mca": {
+      "size": 548864,
+      "sha256": "f2f54cab316689fc2debb2fd16fe63ab3d2c2150d93ff0a4586975b2d64633a0"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_end/region/r.0.0.mca": {
+      "size": 598016,
+      "sha256": "c7c5192c006b3678b61207834f0421970fa4f4cdee48619fb2473aefb17173fe"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/minecraft/chunk_tickets.dat": {
+      "size": 49,
+      "sha256": "36656630921f70e010eb05f2300473144a420af9dc3bb600ab2797990102a0bc"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/minecraft/game_rules.dat": {
+      "size": 806,
+      "sha256": "923c7156c103ef1b915f762af1ef809c5575d94b1292eb7784ae55d836b67e4b"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/minecraft/raids.dat": {
+      "size": 70,
+      "sha256": "f037293f2fd2ea54981bfbb6bf5e9e69a83f377e310805b05e60363abf73f4b3"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/minecraft/scheduled_events.dat": {
+      "size": 58,
+      "sha256": "70476d0306cb312e7381ce2fd5eec50bf6c1ea2f352a9ae7d8fd1b650540abd9"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/minecraft/weather.dat": {
+      "size": 102,
+      "sha256": "f6ad166f5510cb1e84db37b17dd88457fdaad9bb94c427072788d1897184f055"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/minecraft/world_border.dat": {
+      "size": 168,
+      "sha256": "a513efdff22c63491ee44e677c2e58651e2f3abc9dbad2001c0a7e9adf770ff7"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/minecraft/world_clocks.dat": {
+      "size": 103,
+      "sha256": "56fb2e9debc8c190c41196abd16a158d428c1e77f218cd91ff3ecb5af6111a7c"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/minecraft/world_gen_settings.dat": {
+      "size": 242,
+      "sha256": "bfe3c872d4b0ef72bee5f66aea0d94693c1b4308fb5c6e425729067713fd9e57"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/paper/level_overrides.dat": {
+      "size": 166,
+      "sha256": "b93eedf7cfa3383c09deabeb7eb858641fb5f08121b76345da18519c76240c50"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/paper/metadata.dat": {
+      "size": 76,
+      "sha256": "1c4b68d409b0403578200cc735744001a9a55064ccbff6286609080a5b057f37"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/data/paper/persistent_data_container.dat": {
+      "size": 49,
+      "sha256": "36656630921f70e010eb05f2300473144a420af9dc3bb600ab2797990102a0bc"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/paper-world.yml": {
+      "size": 321,
+      "sha256": "93e15aa770f9709a05ff0b1a5e4c266d5864ce4381144dcbfe621c93412974e8"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/region/r.-1.-1.mca": {
+      "size": 503808,
+      "sha256": "29d69810364b4e932fa9567d67f6ea544b9768cb2412bfb62e9a19676224a18b"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/region/r.-1.0.mca": {
+      "size": 548864,
+      "sha256": "9d3d52d29dc6dc0c272c768303d0fb0948eb14d2848adde4a3f199762b284e23"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/region/r.0.-1.mca": {
+      "size": 548864,
+      "sha256": "7d3a5249b3f07c7756590b83296794902c2524a9ae206a640536117819db45ce"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/dimensions/minecraft/the_nether/region/r.0.0.mca": {
+      "size": 598016,
+      "sha256": "cc24dd538626cfeffdcdfbbcd351597de3469fa69578ceb2ee82647de627af33"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/level.dat": {
+      "size": 515,
+      "sha256": "0afb69b3ed4448a1f39e97754007050a1f92dbfcadc8afca8564961a0e38a5ee"
+    },
+    "unified_ie2_storage_65755e8a1a864e7ca2659bb71f81a342/level.dat_old": {
+      "size": 514,
+      "sha256": "cdc4de668676dc919cfebe53a3d402569b4db3fbbfdbfaef57f9625df0bc63d1"
+    }
+  }
+}

@@ -235,3 +235,39 @@ jobs:
           path: build/purpur-ie2-native-evidence
           if-no-files-found: error
           retention-days: 14
+  paper-ie2-storage-roundtrip:
+    needs: prototype-core
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Reject altered inputs, missing item state and lost native process cleanup
+        run: |
+          python3 -m unittest discover -s tests -p test_ie2_storage_native_ci.py -v
+          python3 -m unittest discover -s tests -p test_native_ie2_storage_smoke.py -v
+          python3 -m unittest discover -s tests -p test_networks_storage_native_ci.py -v
+          python3 -m unittest discover -s tests -p test_native_probe_downloads.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: SlimefunUnified-EXPERIMENTAL-NOT-PRODUCTION
+          path: build/output
+      - name: Real IE2 ticker, stored balance and metadata-rich world items across restart
+        run: >-
+          python3 scripts/run_ie2_storage_native_ci.py
+          --jar build/output/SlimefunUnified.jar
+          --evidence build/ie2-storage-native-evidence
+          --revision "${{ github.sha }}"
+          --accept-eula
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Paper-26.3-IE2-storage-world-evidence-NOT-RUNTIME-QUALIFICATION
+          path: build/ie2-storage-native-evidence
+          if-no-files-found: error
+          retention-days: 14

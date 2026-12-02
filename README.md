@@ -93,6 +93,17 @@ receipt and unfiltered logs are retained with the tested product and server
 hashes. CI also exercises each new assembled candidate on this exact Purpur
 target. Bootstrap coverage does not complete saved-item/machine migration,
 player crafting, automation, anti-dupe or scheduler qualification.
+The separate [IE2 storage/world checkpoint](docs/checkpoints/2026-12-02-ie2-item-world-roundtrip.md)
+records actual main `1a5cd060f709a404ddeaec581418eb9e9e5d3d48` on Paper 26.3
+build 273. Its real storage ticker conserved **101 items: 64 physical output +
+37 stored**, with the input empty. After clean restart, the historical IDs,
+world UUID, core ledger, full item names/lore/PDC and all 27 physical chest slots
+matched, while both player-policy flags remained false. The original three
+failed attempts and successful raw evidence are preserved. A separate CI job
+requires this narrow scenario against each workflow's own assembled product;
+this does not complete player, migration, other-machine, anti-dupe or
+Purpur/Folia storage and scheduler qualification.
+
 Next source-integration priority: Supreme, with its active branch ownership respected.
 
 ## Verified Networks source integration (2026-12-02)

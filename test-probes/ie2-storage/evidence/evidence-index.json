@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "scope": "Original raw attempts, successful narrow Paper round-trip, API/compiler provenance, redacted local proxy recovery and exact hosted product binding; not full qualification.",
+  "files": {
+    "artifact-binding.json": {
+      "bytes": 451,
+      "sha256": "708eab23bc6f18913216f6b2d51c8066321e585e5fb5bfa385e35e4c52daf7b1"
+    },
+    "artifact-provenance.json": {
+      "bytes": 757,
+      "sha256": "542101a59b81cedd4540798090330845d82dc7f8803c73ef3bdedf92c1dc1cd3"
+    },
+    "attempt-1-launcher-dns-failed/boot.log.gz": {
+      "bytes": 588,
+      "sha256": "ec704180949ea4651007cd896c5c2657ec8c65d3fb3f71ff7ef545637328e94f",
+      "uncompressed_bytes": 2208,
+      "uncompressed_sha256": "2696f5435e5e318f83f71c15fae3acdadee11a2a26065f8842f65919f9457e4b"
+    },
+    "attempt-1-launcher-dns-failed/observer-build/javac.log.gz": {
+      "bytes": 20,
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attempt-1-launcher-dns-failed/observer-build/probe-build-receipt.json": {
+      "bytes": 1249,
+      "sha256": "b783c6bbba059f26b763b4fea60e3b41d4938faf02d65b305c9e28738e892666"
+    },
+    "attempt-1-launcher-dns-failed/receipt.json": {
+      "bytes": 3712,
+      "sha256": "f6ceb641898f7fdcb1dab7fe3384397b75430c65a49e914aeb1b3c3dff17da77"
+    },
+    "attempt-1-launcher-dns-failed/runner-console.log.gz": {
+      "bytes": 2332,
+      "sha256": "49055174d9f9a8e738b9701c6bc5024c887673d0a2e670360a5d741341bfa85a",
+      "uncompressed_bytes": 5138,
+      "uncompressed_sha256": "eb0efbd79e6459884474a27802a39944725b6d5abcf353053fb363d49290483d"
+    },
+    "attempt-2-version-query-dns-failed/advance-raw.txt.gz": {
+      "bytes": 438,
+      "sha256": "3d93c9bdbee3a4c7146536242549c7c7a01f1e3e532381ac763f8a1be351519d",
+      "uncompressed_bytes": 1817,
+      "uncompressed_sha256": "6b96fabf1652cce04ef0f610c82a48b73bcff756fa964f8525c64e2ee2866d2d"
+    },
+    "attempt-2-version-query-dns-failed/boot-health.txt.gz": {
+      "bytes": 1696,
+      "sha256": "64225023905beec871745c123690adc9bb73ef9beae50155ad2efc7573a4e10f",
+      "uncompressed_bytes": 5509,
+      "uncompressed_sha256": "a864937a3291361e9dd21232989874eecaf7a373d434c97906558f48aa28af40"
+    },
+    "attempt-2-version-query-dns-failed/boot-raw.txt.gz": {
+      "bytes": 3045,
+      "sha256": "54123218b9ddc9b7c70146692da388c7af2537fab40d09e72e429d8e70546809",
+      "uncompressed_bytes": 7127,
+      "uncompressed_sha256": "8922d78435f0c17106bf667603c5c2a9816ddf1e7831ad6d9b7a2ff1a010ac73"
+    },
+    "attempt-2-version-query-dns-failed/boot-repeated-raw.txt.gz": {
+      "bytes": 2989,
+      "sha256": "ad5d9b558c1780abbcdfa45b5bd6ca2571a14713c971319abb3872fb9af4d320",
+      "uncompressed_bytes": 6762,
+      "uncompressed_sha256": "019dd26c17502f7388436facce9f3da998d869ba76c63a6d6d2f97a9daa4c3ef"
+    },
+    "attempt-2-version-query-dns-failed/boot.log.gz": {
+      "bytes": 10275,
+      "sha256": "4c95d5a738d2c3b37d17b58efea55a13a94afb07bd987d16d81f6e354a747445",
+      "uncompressed_bytes": 58722,
+      "uncompressed_sha256": "69ad1f31f14a3f78b200568baf7f4cf97589359a2905f454a46ef8848b4b599e"
+    },
+    "attempt-2-version-query-dns-failed/observer-build/javac.log.gz": {
+      "bytes": 20,
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attempt-2-version-query-dns-failed/observer-build/probe-build-receipt.json": {
+      "bytes": 1249,
+      "sha256": "b783c6bbba059f26b763b4fea60e3b41d4938faf02d65b305c9e28738e892666"
+    },
+    "attempt-2-version-query-dns-failed/receipt.json": {
+      "bytes": 4423,
+      "sha256": "404ebbbce4e2f28d623eb32dd83c5313416cc6f83b8f138f7246400e8de3fc67"
+    },
+    "attempt-2-version-query-dns-failed/runner-console.log.gz": {
+      "bytes": 2496,
+      "sha256": "c48db47fc9ec02529c7e8d82274d1114bf5261a4825567b742777a6fedd6ea37",
+      "uncompressed_bytes": 5517,
+      "uncompressed_sha256": "570d9b470518eed4c4a7b465b3f495f17783081c1cb48cffa1b7dffeb27a9108"
+    },
+    "attempt-2-version-query-dns-failed/seed-raw.txt.gz": {
+      "bytes": 296,
+      "sha256": "bb2cd52e90adef3f8d09bc0e463b5d9b38aa586a52193d1b93b7ff0ed6eaf155",
+      "uncompressed_bytes": 352,
+      "uncompressed_sha256": "0bf86a0b0d38bdb48d7fc39644b34462dd05debbc5b58f5fc3fe3fc9357b896d"
+    },
+    "attempt-3-startup-update-dns-failed/advance-raw.txt.gz": {
+      "bytes": 436,
+      "sha256": "91d33cc7be35116cabd416da43489c213d18fffd8102aebcd34314064386cb4f",
+      "uncompressed_bytes": 1817,
+      "uncompressed_sha256": "c1e3305907b05a36047a55bc1397c1edb1daef6a2a3cf6e5e6820778eaa8a2cf"
+    },
+    "attempt-3-startup-update-dns-failed/boot-health.txt.gz": {
+      "bytes": 1013,
+      "sha256": "fd09e98430a29a12a41a2787019252d831296edc22fdc6822bd6d87b5ea5075e",
+      "uncompressed_bytes": 2548,
+      "uncompressed_sha256": "001f0376c07b732c65d93742a77f3bf7fb7b39e870b8c845e40501e8c00ee206"
+    },
+    "attempt-3-startup-update-dns-failed/boot-raw.txt.gz": {
+      "bytes": 2986,
+      "sha256": "7cb4eac078f542f0f75bb24abc9fa3e79009f244bd8d35e0a958a06aae9c9ddf",
+      "uncompressed_bytes": 6742,
+      "uncompressed_sha256": "51c71116200aa20e610341cb11704899eb731e3b1c34a1340a38e6b40cc0d9d6"
+    },
+    "attempt-3-startup-update-dns-failed/boot-repeated-raw.txt.gz": {
+      "bytes": 2986,
+      "sha256": "8da8b4105c49f80e687276d7cb61b11decfb61bcb5fb80bfef5ad10694562f68",
+      "uncompressed_bytes": 6742,
+      "uncompressed_sha256": "6be7e13a89300929b17f5fa436574d5fa053d13d45c004692f53edde96082618"
+    },
+    "attempt-3-startup-update-dns-failed/boot.log.gz": {
+      "bytes": 9985,
+      "sha256": "bbb26fc292241a2462ef1e5bb7678df970d219d4b03772bb9402395cbca8d6ca",
+      "uncompressed_bytes": 55184,
+      "uncompressed_sha256": "b93818815c93b3799272235038ffa814b9fde70cf1e418bcb05c718b4256ba96"
+    },
+    "attempt-3-startup-update-dns-failed/observer-build/javac.log.gz": {
+      "bytes": 20,
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "attempt-3-startup-update-dns-failed/observer-build/probe-build-receipt.json": {
+      "bytes": 1249,
+      "sha256": "b783c6bbba059f26b763b4fea60e3b41d4938faf02d65b305c9e28738e892666"
+    },
+    "attempt-3-startup-update-dns-failed/receipt.json": {
+      "bytes": 4352,
+      "sha256": "6530c4b76a443f70e8b8609e1b2f247422693f7d6f20f9348b969868af3f3315"
+    },
+    "attempt-3-startup-update-dns-failed/runner-console.log.gz": {
+      "bytes": 2493,
+      "sha256": "c692163a77894c39a0a7310e1b669845b97d38097c8eb86cd4acd3e084da733e",
+      "uncompressed_bytes": 5375,
+      "uncompressed_sha256": "353793fb31db06c18367040f31b18fbee80152b3e62213275fc097ff8ab277db"
+    },
+    "attempt-3-startup-update-dns-failed/seed-raw.txt.gz": {
+      "bytes": 296,
+      "sha256": "1662505437de6a9a96bd086c8bec7312f621c3692764e3b16b992540617c603e",
+      "uncompressed_bytes": 352,
+      "uncompressed_sha256": "b233559d2f719064b656a6c0ddf909936681744ca73e37b75638b2a12c86514d"
+    },
+    "compile-only.json": {
+      "bytes": 2642,
+      "sha256": "2c2ee1acca67cbf63d0047bcc4176e748b62a7ea93be56b8ceb4da5d801ad0bf"
+    },
+    "ie2-storage-proxy-execution.json": {
+      "bytes": 593,
+      "sha256": "3dc472831b1a9cfbd2566a1049f46de21e8a6cdf7543a7264f9829a104718c97"
+    },
+    "ie2-storage-proxy-preflight.json": {
+      "bytes": 311,
+      "sha256": "0dd11b3ac76493c6afc2d5745eb5e1f57bce3fae90dee8a7095e267e912f5177"
+    },
+    "java-proxy-preflight.log.gz": {
+      "bytes": 36,
+      "sha256": "2707fcae633d6a72e1f4f05c0f556a1d942c6f84dd484fbb283b169f0a61dae0",
+      "uncompressed_bytes": 16,
+      "uncompressed_sha256": "030c393a14825cee24a94564e99c11f00cf46bb0eda9e46f6c1cf356a760e887"
+    },
+    "paper-26.3-storage-world-roundtrip/advance-raw.txt.gz": {
+      "bytes": 438,
+      "sha256": "8afc45cb37f440ee408a3f708d96a6b12b6a976fcf30c9f408e9c877b2f57072",
+      "uncompressed_bytes": 1817,
+      "uncompressed_sha256": "c7149f62e9ba8b3fb4c7b05ae53ae4d7d5c96a1fcc9beebf6861bc420de3f189"
+    },
+    "paper-26.3-storage-world-roundtrip/boot-health.txt.gz": {
+      "bytes": 1013,
+      "sha256": "f27ef48c57bcf9c9e32ab20b6067ace1250ff67a8ce880fbe0fa419f90ce065e",
+      "uncompressed_bytes": 2548,
+      "uncompressed_sha256": "9a41f9f1a8ace1d4efd5c84fa7161eae80c9212fab26211b2ca83ebdc581693a"
+    },
+    "paper-26.3-storage-world-roundtrip/boot-raw.txt.gz": {
+      "bytes": 2982,
+      "sha256": "e2e5d407d57fb6417ba2e80b53325ccba6ce0e66a1cb8b061d1ed13fb080a4b9",
+      "uncompressed_bytes": 6762,
+      "uncompressed_sha256": "85becf164ab270688e5c693ceab73b1656805f5fc9af03b699fbbb7d3c2fc72f"
+    },
+    "paper-26.3-storage-world-roundtrip/boot-repeated-raw.txt.gz": {
+      "bytes": 2985,
+      "sha256": "a46366459b244c7f06b28086076a43857f3bccebb208b4d02eb9f84a6f3c4b78",
+      "uncompressed_bytes": 6762,
+      "uncompressed_sha256": "41b08cb6b6f2d1873bf10a3f33a6088ac870927eb8fabd78209004337edff302"
+    },
+    "paper-26.3-storage-world-roundtrip/boot.log.gz": {
+      "bytes": 9731,
+      "sha256": "494360e8a389ab9a4684566e606f0d4a72f58827a40c51eb0130ed2a283dd1ec",
+      "uncompressed_bytes": 50521,
+      "uncompressed_sha256": "bd0b7116a420aaca083fb28f16a236834e5649e35f0ade822b18c172724bc8db"
+    },
+    "paper-26.3-storage-world-roundtrip/expected-fixture.yml": {
+      "bytes": 3294,
+      "sha256": "6a930914bc00918f3bf48ade300b2021cc7659d6913f1227b2cbceba476ecdb3"
+    },
+    "paper-26.3-storage-world-roundtrip/observer-build/javac.log.gz": {
+      "bytes": 20,
+      "sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec",
+      "uncompressed_bytes": 0,
+      "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "paper-26.3-storage-world-roundtrip/observer-build/probe-build-receipt.json": {
+      "bytes": 1249,
+      "sha256": "b783c6bbba059f26b763b4fea60e3b41d4938faf02d65b305c9e28738e892666"
+    },
+    "paper-26.3-storage-world-roundtrip/receipt.json": {
+      "bytes": 50688,
+      "sha256": "76fefe6d80e76994b868575091a91a72f740ce0ea910cbda72dc62b68a2ebdd2"
+    },
+    "paper-26.3-storage-world-roundtrip/restart-health.txt.gz": {
+      "bytes": 1013,
+      "sha256": "8f3dbbab76b6075dfc3c6efe783e20367dae4532b648d136436a8ec5e034865b",
+      "uncompressed_bytes": 2548,
+      "uncompressed_sha256": "4c3e94c0fdd119c0fa6bb92be6477071c5aa0169fa6b7b9b932209ca201cc2a0"
+    },
+    "paper-26.3-storage-world-roundtrip/restart-raw.txt.gz": {
+      "bytes": 3051,
+      "sha256": "94380e2d014e932dabc7a0dd519250315b3aeceb001f62bd1a4758e61f0c2607",
+      "uncompressed_bytes": 7135,
+      "uncompressed_sha256": "15cd761a67e0ae24db60c75b1f2d228de4e8183e8c31564e8b1b1e55f258af39"
+    },
+    "paper-26.3-storage-world-roundtrip/restart-repeated-raw.txt.gz": {
+      "bytes": 2985,
+      "sha256": "786a9f54de52cebb0e6d3b352ec6ec6340e31d9818d3a58434276f0c655a51c7",
+      "uncompressed_bytes": 6762,
+      "uncompressed_sha256": "80e9f9b8f8079eb1d322f5a09093ddd9002e70a30b7ed9ebe77281f4565b59a4"
+    },
+    "paper-26.3-storage-world-roundtrip/restart.log.gz": {
+      "bytes": 9335,
+      "sha256": "8931e438fb0a0a64922562b3732301d53b9a4f07f4556d5ad2a2b3701f7c367d",
+      "uncompressed_bytes": 47772,
+      "uncompressed_sha256": "a42b7b81ffc28521bbe233b4a5603c7fd9fa738b9bf3aedbb1242528635d6c11"
+    },
+    "paper-26.3-storage-world-roundtrip/runner-console.log.gz": {
+      "bytes": 8721,
+      "sha256": "a9d1918b43a91976ddf03afdd925f15ce7f9a9dd1cf86ad45130921ca8428118",
+      "uncompressed_bytes": 50688,
+      "uncompressed_sha256": "76fefe6d80e76994b868575091a91a72f740ce0ea910cbda72dc62b68a2ebdd2"
+    },
+    "paper-26.3-storage-world-roundtrip/seed-raw.txt.gz": {
+      "bytes": 297,
+      "sha256": "c4ea67db76d12dcdc756813901dabc3707f020d4e052b7875f1931610fba7fc0",
+      "uncompressed_bytes": 352,
+      "uncompressed_sha256": "5b86298dd25c6efcb947de8998c1f9e20582407bf29ff927213e947904e50cfe"
+    }
+  }
+}

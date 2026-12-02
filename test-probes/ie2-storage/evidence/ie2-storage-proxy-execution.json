@@ -1,0 +1,15 @@
+{
+  "proxy_available": true,
+  "proxy_scheme": "http",
+  "proxy_port": 36965,
+  "credentials_present": false,
+  "proxy_host": "[existing-environment-proxy]",
+  "target": "https://fill.papermc.io/v3/projects/paper/versions/26.3/builds",
+  "state": "CONNECTED",
+  "http_status": 200,
+  "response_bytes": 105162,
+  "java_preflight_http_status": 200,
+  "java_wrapper_sha256": "13dda31c87ffde5229c9a25b53de5c05724a007680c276f50223dbf63d24394c",
+  "java_trust_override": false,
+  "configuration": "Normal JVM http(s).proxyHost/proxyPort from existing credential-free environment, no TLS override"
+}
