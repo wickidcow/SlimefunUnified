@@ -21,4 +21,5 @@ python3 "$ROOT/scripts/check_excluded_source.py" "$WORK/core"
 # The mixed source set compiles against the pinned core itself, not an external Slimefun API JAR.
 # No shadowJar, plugin descriptor modification, bootstrap or runtime enablement yet.
 cd "$WORK/core"
-./gradlew --no-daemon -PpaperApiVersion=26.3.build.+ compileKotlin compileJava
+python3 "$ROOT/scripts/gradle_http_retry.py" --log-dir "$ROOT/build/gradle-attempts/ie2" -- \
+  ./gradlew --no-daemon -PpaperApiVersion=26.3.build.+ compileKotlin compileJava
