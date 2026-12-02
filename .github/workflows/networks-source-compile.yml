@@ -32,6 +32,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
+          cache: gradle
+          cache-dependency-path: |
+            upstream/*.sha
+            overlay/**/*.gradle.kts
+            licenses/**/compile-api-inputs.json
       - name: Check exact pins, source integrity and output isolation
         run: python3 -m unittest discover -s tests -p test_networks_compile_probe.py -v
       - name: Reject retries for compiler, test and provenance failures

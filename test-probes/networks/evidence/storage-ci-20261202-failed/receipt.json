@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "revision": "051d886b84671873466eb7b0c7a8b68d751e65ea",
+  "state": "FAILED",
+  "runtime_qualified": false,
+  "harness_sha256": "9bd3890a51d9ced63acbe143dd4b5069dcc9c3b431b771536b6ea9613b13b6d8",
+  "server_helper_sha256": "13f5920572dbf1522f499846a7cbdefd2ec336982d73e30e74398b87b26044c4",
+  "not_tested": [
+    "real-player placement, break, Guide, crafting and OP bypass",
+    "complete automation network behavior",
+    "full anti-dupe qualification beyond refused/reentrant verified-source deposit checks",
+    "crash/forced-timeout recovery and corruption handling",
+    "migration of preexisting server data",
+    "Purpur and Folia native runs",
+    "Folia scheduler safety",
+    "other machine/storage families"
+  ],
+  "boot": null,
+  "restart": null,
+  "java_version": "Picked up JAVA_TOOL_OPTIONS: -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=35275 -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=35275 -Dhttp.nonProxyHosts=localhost|127.*\nopenjdk version \"25.0.5.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)",
+  "test_only_probe": {
+    "compiler": "javac 25.0.5.1",
+    "provided_api_lock": {
+      "schema": 1,
+      "minecraft": "26.3",
+      "java": 25,
+      "scope": "Provided APIs for a separate test-only probe. No implementation or dependency JAR is bundled in the observer or Unified.",
+      "files": {
+        "paper-api-26.3.build.273-stable.jar": "11906d2b9252f426c55c95fde27f8b799dd603104e36eca4b2f2162673d9a227",
+        "adventure-api-5.2.0.jar": "7e52fe7190be3e87b3b3f71712cfa12315fcd27109f302a7b440c12f01fae827",
+        "adventure-key-5.2.0.jar": "0184d173200e2eef8fbc791f622d1d58fd459f8930c616b5a4fe79e83eda6c55",
+        "annotations-26.1.0.jar": "ebc7aec252ed0c7d2d04c039d7f00e69f7b86b1f493c741d67b3ef31b986b054",
+        "jsr305-3.0.2.jar": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+        "guava-33.6.0-jre.jar": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3"
+      }
+    },
+    "source_sha256": "f4b0d7866454ca8d1491f6f37862c1e771f613a3b66a5b10adebb86bb9b4a026",
+    "descriptor_sha256": "80bd51b6165dc940816ec25b24c9c7145d2d1ad5f408f414b604f76af0fef9ff",
+    "jar_sha256": "58bbc935a01c7b9214f5002846f626822d6ffaba2a9e681c793543268f4da827",
+    "test_only": true,
+    "native_execution": "NOT_RUN",
+    "packaged_implementation_dependencies": []
+  },
+  "unified_sha256": "4b6e74b52a9e8d26a0a81bbf291a733e8bd61ace6be7bdc70f7b1e291d283eae",
+  "server": {
+    "platform": "paper",
+    "minecraft": "26.3",
+    "build": 273,
+    "java": 25,
+    "name": "paper-26.3-273.jar",
+    "url": "https://fill-data.papermc.io/v1/objects/2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364/paper-26.3-273.jar",
+    "sha256": "2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364",
+    "size": 55322066,
+    "source_commit": "f9a9898347343ac23a52f51fa1ac31180b560177",
+    "api": "https://fill.papermc.io/v3/projects/paper/versions/26.3/builds",
+    "observed_utc": "2026-12-02",
+    "scope": "Isolated native boot/restart and registration probe only; not gameplay qualification."
+  },
+  "isolated_directory": "/workspace/scratch/c25664404212/SlimefunUnified-networks-storage-ci/build/native-networks-storage/paper-26.3-nneidnza",
+  "fixture_token": "e328e997ed8d4adba887897dc25d175e",
+  "error": "Native error/shutdown gate failed: ['[20:29:00 ERROR]: [PaperVersionFetcher] Error while parsing version list', '[20:29:05 ERROR]: [PaperVersionFetcher] Error while parsing version', '[20:29:05 ERROR]: *** Error obtaining version information! Cannot fetch version info ***']"
+}
