@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "module": "networksexp",
+  "source_sha": "9757e25a9e7f63588c7d94813dd02323bf3054d9",
+  "core_source_sha": "f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8",
+  "ie2_source_sha": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
+  "assembly_and_native_run": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46951987401",
+  "source_compile_run": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46951987153",
+  "artifacts": [
+    {
+      "id": 15645546271,
+      "name": "Paper-26.3-Networks-IE2-bootstrap-evidence-NOT-RUNTIME-QUALIFICATION",
+      "zip_sha256": "295a007f1d14eebcea59528105bdd7b2be40dfa36fafe2f4e15a22330b5f1fd0",
+      "url": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46951987401/artifacts/15645546271"
+    },
+    {
+      "id": 15643218876,
+      "name": "SlimefunUnified-EXPERIMENTAL-NOT-PRODUCTION",
+      "zip_sha256": "0b32e93c1dfb392c41176664e290e2d748a88ad59cc5bf53b3dadc71dd1d579e",
+      "url": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46951987401/artifacts/15643218876"
+    }
+  ],
+  "log_sha256": {
+    "boot.log": "5ef9580bcf6d36228b223f75e423b94165051ce17de0f2b2a290e77313a702f8",
+    "restart.log": "52574b1562ae1c066a74f813099ca6a9fb8e27ab1cdfaceb1db2c8c637f37a7c",
+    "boot-diagnostics.txt": "2f27f502dbcacd3193ce7a8861caf492ff1e7955db1d4c9f35f0f7ae77d39119",
+    "restart-diagnostics.txt": "e078fbe671fce34ddb2d90e96d8073badf4f996bc492ced803948780f4b7d56b"
+  },
+  "scope": "Source integration plus actual Paper boot/registration, clean restart, loaded-world UUID continuity and empty SQLite/config preservation with both module policies disabled. Not saved machine/item migration, player crafting, anti-dupe or full platform qualification.",
+  "receipt": {
+    "revision": "b9cabfd19f99a44109cd04e79847975ec07a6260",
+    "unified_sha256": "d1af07dc3ea5209222b0ee332d6b3c8c18f041d5f8b09f1fa87953154ffe1a67",
+    "server": {
+      "platform": "paper",
+      "minecraft": "26.3",
+      "build": 273,
+      "java": 25,
+      "name": "paper-26.3-273.jar",
+      "url": "https://fill-data.papermc.io/v1/objects/2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364/paper-26.3-273.jar",
+      "sha256": "2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364",
+      "size": 55322066,
+      "source_commit": "f9a9898347343ac23a52f51fa1ac31180b560177",
+      "api": "https://fill.papermc.io/v3/projects/paper/versions/26.3/builds",
+      "observed_utc": "2026-12-02",
+      "scope": "Isolated native boot/restart and registration probe only; not gameplay qualification."
+    },
+    "java_version": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)",
+    "state": "BOOT_RESTART_REGISTRATION_PASSED",
+    "boot": {
+      "modules": {
+        "networksexp": {
+          "registered": 287,
+          "enabled": 287,
+          "duplicate-ids": 0,
+          "identity-mismatches": 0,
+          "sentinels": "4/4",
+          "closed": "false",
+          "bound": "true",
+          "guide-visible": "true",
+          "player-crafting": "true",
+          "ids-sha256": "bef58a5cb42c2a1781cdbd6a5bbbb0eaff5c2b379924cdfb6d4a605e02d766e9",
+          "world-count": 3,
+          "world-ids-sha256": "41069ba798b0c6fd905b722ffe3c528bfdc07793ad1513d2f03a8b0c8c47d123"
+        },
+        "infinityexpansion2": {
+          "registered": 248,
+          "enabled": 248,
+          "duplicate-ids": 0,
+          "identity-mismatches": 0,
+          "sentinels": "4/4",
+          "closed": "false",
+          "bound": "true",
+          "guide-visible": "true",
+          "player-crafting": "true",
+          "mob-card-recipes": 88,
+          "mob-card-duplicates": 0,
+          "mob-card-missing": 0,
+          "mob-card-disabled": 0,
+          "mob-card-invalid": 0,
+          "ids-sha256": "78538f588c6ddd12aaa79de9e6ff8832020ef938b8332934c801e51ec5f16d59"
+        }
+      },
+      "database": {
+        "path": "plugins/Networks/CargoStorageUnits.db",
+        "quick_check": "ok",
+        "schema_sha256": "dc9667d78e2c84ec2afecaa2f79af586188d254cfaa11fe2f98eafc3512a0786",
+        "table_rows": {
+          "Container": 0,
+          "Environment": 2,
+          "ItemStack": 0,
+          "ItemStored": 0
+        },
+        "database_sha256": "0ebbcfcc474a8370b83ee5073cbd8e37cffaa092f2adedf3b111df57983fa712",
+        "config_path": "plugins/Networks/config.yml",
+        "config_sha256": "c96d998b0693f71d5a418ed90fa5f09bf60c2a8a96f5bc6c142805c8137889ce"
+      }
+    },
+    "restart": {
+      "modules": {
+        "networksexp": {
+          "registered": 287,
+          "enabled": 287,
+          "duplicate-ids": 0,
+          "identity-mismatches": 0,
+          "sentinels": "4/4",
+          "closed": "false",
+          "bound": "true",
+          "guide-visible": "false",
+          "player-crafting": "false",
+          "ids-sha256": "bef58a5cb42c2a1781cdbd6a5bbbb0eaff5c2b379924cdfb6d4a605e02d766e9",
+          "world-count": 3,
+          "world-ids-sha256": "41069ba798b0c6fd905b722ffe3c528bfdc07793ad1513d2f03a8b0c8c47d123"
+        },
+        "infinityexpansion2": {
+          "registered": 248,
+          "enabled": 248,
+          "duplicate-ids": 0,
+          "identity-mismatches": 0,
+          "sentinels": "4/4",
+          "closed": "false",
+          "bound": "true",
+          "guide-visible": "false",
+          "player-crafting": "false",
+          "mob-card-recipes": 88,
+          "mob-card-duplicates": 0,
+          "mob-card-missing": 0,
+          "mob-card-disabled": 0,
+          "mob-card-invalid": 0,
+          "ids-sha256": "78538f588c6ddd12aaa79de9e6ff8832020ef938b8332934c801e51ec5f16d59"
+        }
+      },
+      "database": {
+        "path": "plugins/Networks/CargoStorageUnits.db",
+        "quick_check": "ok",
+        "schema_sha256": "dc9667d78e2c84ec2afecaa2f79af586188d254cfaa11fe2f98eafc3512a0786",
+        "table_rows": {
+          "Container": 0,
+          "Environment": 2,
+          "ItemStack": 0,
+          "ItemStored": 0
+        },
+        "database_sha256": "0ebbcfcc474a8370b83ee5073cbd8e37cffaa092f2adedf3b111df57983fa712",
+        "config_path": "plugins/Networks/config.yml",
+        "config_sha256": "c96d998b0693f71d5a418ed90fa5f09bf60c2a8a96f5bc6c142805c8137889ce"
+      }
+    },
+    "policy_ids": {
+      "networksexp": "networks",
+      "infinityexpansion2": "infinityexpansion2"
+    },
+    "runtime_qualified": false,
+    "not_tested": [
+      "saved world item/machine round-trips",
+      "migration from existing server data",
+      "player Guide/crafting behavior",
+      "automation",
+      "anti-dupe and fault/crash recovery",
+      "Purpur",
+      "Folia scheduler safety"
+    ],
+    "isolated_directory": "/home/runner/work/SlimefunUnified/SlimefunUnified/build/native-networks/paper-26.3-cpfhgrv6"
+  }
+}

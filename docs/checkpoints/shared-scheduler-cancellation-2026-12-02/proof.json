@@ -1,0 +1,55 @@
+{
+  "activation_or_integration_count_change": false,
+  "adapted_source_sha256": "fd50f81e1b308caf46cd1cb656e61532fc9ae22fd97c0385bebb502cec074694",
+  "artifact_built": false,
+  "base_revision": "d67c1d934ce990b205e93deef41c1fe12ac65e68",
+  "base_tree": "4e361b7b2cc441ec65eafabd9daa6ca0a123e72b",
+  "current_patched_failures": [],
+  "current_patched_test_count": 20,
+  "gradle_version": "9.8.2",
+  "java_version": "25.0.5.1",
+  "limits": [
+    "Actual source-compiled JVM tests with real Paper26.3 API interface proxies; no server was started.",
+    "Bukkit-handle cases exercise the actual common submission/attachment methods reflectively, not Bukkit routing.",
+    "No native Paper/Purpur/Folia scheduler, world/persistence or anti-dupe qualification.",
+    "Both attempts are local tests on the original d67c1d9 base plus recorded input changes, not exact-head hosted CI.",
+    "Final actual compileKotlin and compileJava executed; the unchanged original control compile reused its content-addressed Gradle cache."
+  ],
+  "module": "shared-core-scheduler",
+  "native_execution": "NOT_RUN",
+  "original_expected_failure_count": 10,
+  "original_source_git_blob": "f510fcbca94cdc3f2d231058d89d5374645421cb",
+  "original_source_sha256": "46f63493989f652a83be49bb23c029d23f0317c607a20010ef8cdaa9d32c8120",
+  "original_test_failures_preserved": true,
+  "paper_api_filename": "paper-api-26.3.build.273-stable.jar",
+  "paper_api_sha256": "11906d2b9252f426c55c95fde27f8b799dd603104e36eca4b2f2162673d9a227",
+  "public_api_unchanged": true,
+  "raw_evidence_sha256": {
+    "attempt-1-gradle.log": "54663204b662573c9d86cba24a880b9c890df5e10445428acbb1c9546af78262",
+    "attempt-1-invocation.json": "549c4ad5ce2c9e811e2ea8da658e2431cde307cbce81c22feb8539e2c57cccfc",
+    "attempt-1-original-control-tests.json": "b2933373cef8d418d848058becfcb5c22f653d0fa4f4571b47a34cb7b5813d4d",
+    "attempt-1-patched-tests.json": "d4607bb4defb18aff196b9cb8ac2b658b547cd3ae83b44251584f06c5a468805",
+    "attempt-1-source-receipt.json": "8d0e666effa9e7006db81756edeef599017696d66a4f168d4e7ad8ceffaa11d5",
+    "attempt-2-gradle.log": "164d8a91f1a88dad942a772b95c7fd6b77df33eb022411bcbf861b7c819e9764",
+    "attempt-2-invocation.json": "ec91e783f6b8464eb17c21e2e45b020ad451dee701b5784b411408e8d1e1db51",
+    "attempt-2-original-control-tests.json": "9f0d564f450d40c6f0a160947b97de87a8a4359f700205e2afc875df718fdae3",
+    "attempt-2-patched-tests.json": "e247e15743927407c43a3f478f17941597906aad86c52a34e6fa35c6a2c26714",
+    "attempt-2-shadow-task-graph.log": "915151a1be38fd3dc3b36ca8cd974a3fe3423bc7bb0b8828d34f88bc2dd4b2a4",
+    "attempt-2-source-receipt.json": "d873de80af1ac4aa0bfb06da74ae6cf8dee94f7b7ad7dd18ae2ea8fac7486353"
+  },
+  "runtime_qualified": false,
+  "schema": 1,
+  "shadow_jar_task_dependencies_observed": true,
+  "source_pins": {
+    "infinityexpansion2": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
+    "legacy_core": "f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8"
+  },
+  "status": "ACTUAL_JAVA25_REGRESSION_GATE_PASSED",
+  "tested_repository_inputs": {
+    "overlay/scheduling/TrackedTask.java.inc": "f74cf3ab72ffd3a3c9baeff194174b9a989cc154d868c64bd3b88b550633cc9a",
+    "overlay/scheduling/scheduler-tests.gradle.kts": "515ba714245050b19402259607219258bc964fe733c68f145e75bcf5d20f686d",
+    "overlay/scheduling/tests/SchedulerCancellationSelfTest.java": "e264d162049a7cd30dfb17d3da6cca01bd46a7f9692d782a0338eba5ef59441b",
+    "scripts/prepare_ie2_compile.py": "f16e3c8c12b098707855cc71768cd65a8cd7b4adb84b25e7656dda8ae3a13230",
+    "scripts/scheduler_cancellation.py": "8ae3fec480ee65c15c51019bdae24b5f6fad438c70bcebcd95f0139b826c575f"
+  }
+}

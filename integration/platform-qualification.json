@@ -100,9 +100,57 @@
         }
       },
       "bootstrap_evidence": [
-        "integration/evidence/ie2-paper-26.3-bootstrap.json"
+        "integration/evidence/ie2-paper-26.3-bootstrap.json",
+        "test-probes/ie2-purpur/evidence/purpur-2661-main-55d5c517/receipt.json"
       ],
-      "qualification_limit": "Paper boot/registration/restart only; full gameplay qualification targets remain UNTESTED."
+      "qualification_limit": "Paper and Purpur boot/registration/world-identity restart only; full gameplay qualification targets remain UNTESTED."
+    },
+    {
+      "slug": "networksexp",
+      "source_sha": "9757e25a9e7f63588c7d94813dd02323bf3054d9",
+      "targets": {
+        "paper-26.3+": {
+          "state": "UNTESTED",
+          "evidence": []
+        },
+        "purpur-26.3+": {
+          "state": "UNTESTED",
+          "evidence": []
+        },
+        "folia-26.3+": {
+          "state": "UNTESTED",
+          "evidence": []
+        }
+      },
+      "bootstrap_evidence": [
+        "integration/evidence/networks-paper-26.3-bootstrap.json"
+      ],
+      "qualification_limit": "Actual Paper registration/bootstrap and a separate API-level populated drawer/world/chest/SQLite normal-restart slice passed, including refused/reentrant source debits. Player placement/break, Guide/crafting/OP, complete automation/anti-dupe, crash recovery, existing-world migration, Purpur and Folia remain unqualified; full target states stay UNTESTED.",
+      "partial_runtime_evidence": [
+        "test-probes/networks/evidence/paper-26.3-storage-roundtrip.json"
+      ]
+    },
+    {
+      "slug": "mobdrops",
+      "source_sha": "8943594f006a443ce8a77113f76709c871d03697",
+      "targets": {
+        "paper-26.3+": {
+          "state": "UNTESTED",
+          "evidence": []
+        },
+        "purpur-26.3+": {
+          "state": "UNTESTED",
+          "evidence": []
+        },
+        "folia-26.3+": {
+          "state": "UNTESTED",
+          "evidence": []
+        }
+      },
+      "bootstrap_evidence": [
+        "integration/evidence/mobdrops-paper-26.3-bootstrap.json"
+      ],
+      "qualification_limit": "Actual Paper registration, twelve real entity-death observations, atomic reload behavior, unchanged configuration/world identity and policy-disabled restart passed. Player Guide/crafting UI and OP bypass, full migration, automation, comprehensive anti-dupe, Purpur and Folia remain unqualified; all full-target states stay UNTESTED."
     }
   ],
   "experimental_candidates": [],

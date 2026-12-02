@@ -1,0 +1,56 @@
+{
+    "schema": 1,
+    "module": "mobdrops",
+    "source_pin": "8943594f006a443ce8a77113f76709c871d03697",
+    "status": "compiled-runtime-candidate",
+    "java_release": 25,
+    "runtime_registered": false,
+    "artifact_verified": false,
+    "source_receipt_sha256": "ee663b2f243f80ddcd93eb9825957e04aa06922d62ecdb5824525add4b4f8baf",
+    "compile_receipt_sha256": "14b305d87edc30691f278b1524618c1881c275b24496c1c8bd898f286190116d",
+    "compiled_classes": [
+        {
+            "path": "dev/walshy/sfmobdrops/Config.class",
+            "sha256": "c1d92d3129365febd478b51c2bdffe12b6e9d2864d50b320f1220f00cbb58116"
+        },
+        {
+            "path": "dev/walshy/sfmobdrops/Constants.class",
+            "sha256": "6ce5e27f7f86848cbfcca0de4292820208e42ef7bc7b5dd7f8aa4876bfd20182"
+        },
+        {
+            "path": "dev/walshy/sfmobdrops/Guis.class",
+            "sha256": "91a24f62805cac5ea1caea4fea1f7e5d834f7e3eea5c9865d90dd7bf701dbc46"
+        },
+        {
+            "path": "dev/walshy/sfmobdrops/MobDropsCommand.class",
+            "sha256": "92545521f16e4042759d2daaab416dbf0cc7ed8b495ce34b60a6059050e1fb15"
+        },
+        {
+            "path": "dev/walshy/sfmobdrops/SfMobDrops.class",
+            "sha256": "f53918f5b6d96ee25ab4c54b333638486dbde6be6c7159ec2d26644878a45ab8"
+        },
+        {
+            "path": "dev/walshy/sfmobdrops/SfMobDrops$HostCommand.class",
+            "sha256": "1b5d846e30f7c7e5f8a0b97802069adcc38817873f5f7fead7387103e0575b48"
+        },
+        {
+            "path": "dev/walshy/sfmobdrops/drops/Drop.class",
+            "sha256": "8395dacf2469c3e4dde71fa36f193f44d5b06623471535963fce1164da5a27be"
+        },
+        {
+            "path": "dev/walshy/sfmobdrops/drops/MobDrop.class",
+            "sha256": "39dad80fc88f223e360d7c439affb00c7a453f5427d6afd1b5fdf76bb97d32aa"
+        },
+        {
+            "path": "com/wickidcow/slimefununified/mobdrops/DropSnapshotStore.class",
+            "sha256": "f8b3582a77cc0e71330d852dfae4ae2228d633cb103fdbec53e11172f894ed1f"
+        },
+        {
+            "path": "com/wickidcow/slimefununified/runtime/UnifiedMobDrops.class",
+            "sha256": "065bda2c563496f9ab986b6774aefe9fd20286dd3bec45b3311c70d912a3d393"
+        }
+    ],
+    "new_runtime_dependencies": [
+        
+    ]
+}

@@ -1,0 +1,14 @@
+name: UnifiedNetworksStorageProbe
+main: com.wickidcow.slimefununified.testprobe.networks.NetworksStorageProbe
+version: '1'
+api-version: '26.3'
+folia-supported: false
+depend: [Slimefun]
+description: Test-only observer for a newly created isolated Networks fixture.
+commands:
+  networksstorageprobe:
+    description: Console-only isolated storage fixture protocol.
+    permission: unified.testprobe.networks
+permissions:
+  unified.testprobe.networks:
+    default: op

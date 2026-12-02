@@ -1,0 +1,146 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Calculating task graph as no cached configuration is available for tasks: spotlessApply testUnifiedSchedulerCancellation
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+
+> Task :verifyUnifiedSchedulerSource
+Verified exact pinned scheduler overlay and real JVM test inputs.
+
+> Task :spotlessJava
+> Task :spotlessJavaApply
+> Task :spotlessApply
+> Task :generateGitProperties FROM-CACHE
+> Task :writeUnifiedRuntimeReceipt
+> Task :processResources
+> Task :compileKotlin
+w: file:///workspace/scratch/c25664404212/SlimefunUnified-scheduler-cancel/build/scheduler-cancellation-attempt-1/core/src/main/kotlin/net/guizhanss/infinityexpansion2/implementation/items/generators/EnergyGenerator.kt:78:103 'class Config : Any' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/c25664404212/SlimefunUnified-scheduler-cancel/build/scheduler-cancellation-attempt-1/core/src/main/kotlin/net/guizhanss/infinityexpansion2/implementation/items/generators/EnergyGenerator.kt:102:112 'class Config : Any' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/c25664404212/SlimefunUnified-scheduler-cancel/build/scheduler-cancellation-attempt-1/core/src/main/kotlin/net/guizhanss/infinityexpansion2/implementation/items/generators/InfinityReactor.kt:84:103 'class Config : Any' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/c25664404212/SlimefunUnified-scheduler-cancel/build/scheduler-cancellation-attempt-1/core/src/main/kotlin/net/guizhanss/infinityexpansion2/implementation/items/generators/InfinitySingularityReactor.kt:62:103 'class Config : Any' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/c25664404212/SlimefunUnified-scheduler-cancel/build/scheduler-cancellation-attempt-1/core/src/main/kotlin/net/guizhanss/infinityexpansion2/implementation/items/machines/PoweredBedrock.kt:53:114 'class Config : Any' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/c25664404212/SlimefunUnified-scheduler-cancel/build/scheduler-cancellation-attempt-1/core/src/main/kotlin/net/guizhanss/infinityexpansion2/implementation/items/sfextension/NetherStarReactor.kt:50:118 'class Config : Any' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/c25664404212/SlimefunUnified-scheduler-cancel/build/scheduler-cancellation-attempt-1/core/src/main/kotlin/net/guizhanss/infinityexpansion2/implementation/items/storage/StorageUnit.kt:75:114 'class Config : Any' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/c25664404212/SlimefunUnified-scheduler-cancel/build/scheduler-cancellation-attempt-1/core/src/main/kotlin/net/guizhanss/infinityexpansion2/implementation/items/storage/StorageUnit.kt:144:37 Elvis operator (?:) always returns the left operand of non-nullable type 'BlockMenu'.
+w: file:///workspace/scratch/c25664404212/SlimefunUnified-scheduler-cancel/build/scheduler-cancellation-attempt-1/core/src/main/kotlin/net/guizhanss/infinityexpansion2/implementation/items/storage/StorageUnit.kt:249:25 Unnecessary safe call on a non-null receiver of type 'BlockMenu'.
+w: file:///workspace/scratch/c25664404212/SlimefunUnified-scheduler-cancel/build/scheduler-cancellation-attempt-1/core/src/main/kotlin/net/guizhanss/infinityexpansion2/implementation/items/storage/StorageUnit.kt:351:48 Unnecessary non-null assertion (!!) on a non-null receiver of type 'ItemStack'.
+w: file:///workspace/scratch/c25664404212/SlimefunUnified-scheduler-cancel/build/scheduler-cancellation-attempt-1/core/src/main/kotlin/net/guizhanss/infinityexpansion2/utils/UnifiedGuidePolicy.kt:21:18 'fun setDisplayName(p0: String?): Unit' is deprecated. Deprecated in Java.
+
+> Task :compileJava
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :classes
+> Task :compileOriginalSchedulerControl
+> Task :compileUnifiedSchedulerTests
+
+> Task :testOriginalSchedulerCancellationControl
+FAIL bukkit-native-failure-retry: java.lang.AssertionError: Failed native owner was discarded
+java.lang.AssertionError: Failed native owner was discarded
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.require(SchedulerCancellationSelfTest.java:425)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.nativeFailureRetry(SchedulerCancellationSelfTest.java:130)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.lambda$main$1(SchedulerCancellationSelfTest.java:69)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.test(SchedulerCancellationSelfTest.java:409)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.main(SchedulerCancellationSelfTest.java:69)
+PASS bukkit-reentrant-cancel
+PASS bukkit-concurrent-cancel
+FAIL bukkit-concurrent-failure-retry: java.lang.AssertionError: Concurrent failed owner was discarded
+java.lang.AssertionError: Concurrent failed owner was discarded
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.require(SchedulerCancellationSelfTest.java:425)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.concurrentCancel(SchedulerCancellationSelfTest.java:178)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.lambda$main$4(SchedulerCancellationSelfTest.java:72)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.test(SchedulerCancellationSelfTest.java:409)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.main(SchedulerCancellationSelfTest.java:72)
+PASS bukkit-cancel-before-attach
+FAIL bukkit-attach-failure-preserved: java.lang.AssertionError: Cleanup replaced or lost the original attachment failure
+java.lang.AssertionError: Cleanup replaced or lost the original attachment failure
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.require(SchedulerCancellationSelfTest.java:425)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.cancelBeforeAttach(SchedulerCancellationSelfTest.java:198)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.lambda$main$6(SchedulerCancellationSelfTest.java:74)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.test(SchedulerCancellationSelfTest.java:409)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.main(SchedulerCancellationSelfTest.java:74)
+FAIL bukkit-bulk-failure-continuation: java.lang.AssertionError: Bulk cancellation did not preserve every failure
+java.lang.AssertionError: Bulk cancellation did not preserve every failure
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.require(SchedulerCancellationSelfTest.java:425)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.bulkFailureContinuation(SchedulerCancellationSelfTest.java:229)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.lambda$main$7(SchedulerCancellationSelfTest.java:75)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.test(SchedulerCancellationSelfTest.java:409)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.main(SchedulerCancellationSelfTest.java:75)
+FAIL bukkit-inflight-completion-keeps-failed-owner: java.lang.AssertionError: In-flight completion discarded a failed native release
+java.lang.AssertionError: In-flight completion discarded a failed native release
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.require(SchedulerCancellationSelfTest.java:425)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.inflightCompletion(SchedulerCancellationSelfTest.java:256)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.lambda$main$8(SchedulerCancellationSelfTest.java:76)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.test(SchedulerCancellationSelfTest.java:409)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.main(SchedulerCancellationSelfTest.java:76)
+PASS bukkit-normal-completion-and-quiesce
+FAIL folia-native-failure-retry: java.lang.AssertionError: Failed native owner was discarded
+java.lang.AssertionError: Failed native owner was discarded
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.require(SchedulerCancellationSelfTest.java:425)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.nativeFailureRetry(SchedulerCancellationSelfTest.java:130)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.lambda$main$1(SchedulerCancellationSelfTest.java:69)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.test(SchedulerCancellationSelfTest.java:409)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.main(SchedulerCancellationSelfTest.java:69)
+PASS folia-reentrant-cancel
+PASS folia-concurrent-cancel
+FAIL folia-concurrent-failure-retry: java.lang.AssertionError: Concurrent failed owner was discarded
+java.lang.AssertionError: Concurrent failed owner was discarded
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.require(SchedulerCancellationSelfTest.java:425)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.concurrentCancel(SchedulerCancellationSelfTest.java:178)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.lambda$main$4(SchedulerCancellationSelfTest.java:72)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.test(SchedulerCancellationSelfTest.java:409)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.main(SchedulerCancellationSelfTest.java:72)
+PASS folia-cancel-before-attach
+FAIL folia-attach-failure-preserved: java.lang.AssertionError: Cleanup replaced or lost the original attachment failure
+java.lang.AssertionError: Cleanup replaced or lost the original attachment failure
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.require(SchedulerCancellationSelfTest.java:425)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.cancelBeforeAttach(SchedulerCancellationSelfTest.java:198)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.lambda$main$6(SchedulerCancellationSelfTest.java:74)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.test(SchedulerCancellationSelfTest.java:409)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.main(SchedulerCancellationSelfTest.java:74)
+FAIL folia-bulk-failure-continuation: java.lang.AssertionError: Bulk cancellation did not preserve every failure
+java.lang.AssertionError: Bulk cancellation did not preserve every failure
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.require(SchedulerCancellationSelfTest.java:425)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.bulkFailureContinuation(SchedulerCancellationSelfTest.java:229)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.lambda$main$7(SchedulerCancellationSelfTest.java:75)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.test(SchedulerCancellationSelfTest.java:409)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.main(SchedulerCancellationSelfTest.java:75)
+FAIL folia-inflight-completion-keeps-failed-owner: java.lang.AssertionError: In-flight completion discarded a failed native release
+java.lang.AssertionError: In-flight completion discarded a failed native release
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.require(SchedulerCancellationSelfTest.java:425)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.inflightCompletion(SchedulerCancellationSelfTest.java:256)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.lambda$main$8(SchedulerCancellationSelfTest.java:76)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.test(SchedulerCancellationSelfTest.java:409)
+	at com.wickidcow.slimefununified.scheduling.SchedulerCancellationSelfTest.main(SchedulerCancellationSelfTest.java:76)
+PASS folia-normal-completion-and-quiesce
+PASS folia-retirement-exactly-once
+PASS folia-submission-failure-identity
+Scheduler tests: EXPECTED_ORIGINAL_FAILURES_OBSERVED; cases=20; failed=10
+
+> Task :testUnifiedSchedulerCancellation
+PASS bukkit-native-failure-retry
+PASS bukkit-reentrant-cancel
+PASS bukkit-concurrent-cancel
+PASS bukkit-concurrent-failure-retry
+PASS bukkit-cancel-before-attach
+PASS bukkit-attach-failure-preserved
+PASS bukkit-bulk-failure-continuation
+PASS bukkit-inflight-completion-keeps-failed-owner
+PASS bukkit-normal-completion-and-quiesce
+PASS folia-native-failure-retry
+PASS folia-reentrant-cancel
+PASS folia-concurrent-cancel
+PASS folia-concurrent-failure-retry
+PASS folia-cancel-before-attach
+PASS folia-attach-failure-preserved
+PASS folia-bulk-failure-continuation
+PASS folia-inflight-completion-keeps-failed-owner
+PASS folia-normal-completion-and-quiesce
+PASS folia-retirement-exactly-once
+PASS folia-submission-failure-identity
+Scheduler tests: SCHEDULER_JVM_TESTS_PASSED; cases=20; failed=0
+
+[Incubating] Problems report is available at: file:///workspace/scratch/c25664404212/SlimefunUnified-scheduler-cancel/build/scheduler-cancellation-attempt-1/core/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 29s
+12 actionable tasks: 11 executed, 1 from cache
+Configuration cache entry stored.

@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "state": "NATIVE_EXITED",
+  "runtime_qualified": false,
+  "revision": "051d886b84671873466eb7b0c7a8b68d751e65ea",
+  "runner_sha256": "08dc422a772f65bdaa4a8dd8eb811654b96f114d0a8ac552529d22a9e57dbd98",
+  "native_receipt": "native/receipt.json",
+  "native_returncode": 1,
+  "timeout_seconds": 900,
+  "unified_sha256": "4b6e74b52a9e8d26a0a81bbf291a733e8bd61ace6be7bdc70f7b1e291d283eae",
+  "artifact_path": "/workspace/scratch/c25664404212/SlimefunUnified-mobdrops-hosted-evidence/build/hosted/15647982946/SlimefunUnified.jar",
+  "provided_api_lock_sha256": "52833bac2204332250e14209cc201b5cd2143a5c761850840054e6c70fd14ef3",
+  "download_lock_sha256": "1a2ecf6474cae93e5b775c3c96d3b5dcc63f45b139df23a0c74194f4510d395e",
+  "provided_compiler_inputs": [
+    {
+      "name": "paper-api-26.3.build.273-stable.jar",
+      "sha256": "11906d2b9252f426c55c95fde27f8b799dd603104e36eca4b2f2162673d9a227"
+    },
+    {
+      "name": "adventure-api-5.2.0.jar",
+      "sha256": "7e52fe7190be3e87b3b3f71712cfa12315fcd27109f302a7b440c12f01fae827"
+    },
+    {
+      "name": "adventure-key-5.2.0.jar",
+      "sha256": "0184d173200e2eef8fbc791f622d1d58fd459f8930c616b5a4fe79e83eda6c55"
+    },
+    {
+      "name": "annotations-26.1.0.jar",
+      "sha256": "ebc7aec252ed0c7d2d04c039d7f00e69f7b86b1f493c741d67b3ef31b986b054"
+    },
+    {
+      "name": "jsr305-3.0.2.jar",
+      "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+    },
+    {
+      "name": "guava-33.6.0-jre.jar",
+      "sha256": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3"
+    }
+  ],
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/c25664404212/SlimefunUnified-networks-storage-ci/scripts/native_networks_storage_smoke.py",
+    "--jar",
+    "/workspace/scratch/c25664404212/SlimefunUnified-mobdrops-hosted-evidence/build/hosted/15647982946/SlimefunUnified.jar",
+    "--jar-sha256",
+    "4b6e74b52a9e8d26a0a81bbf291a733e8bd61ace6be7bdc70f7b1e291d283eae",
+    "--revision",
+    "051d886b84671873466eb7b0c7a8b68d751e65ea",
+    "--evidence",
+    "/workspace/scratch/c25664404212/SlimefunUnified-networks-storage-ci/build/storage-ci-hosted-051d-attempt-1/native",
+    "--accept-eula",
+    "--compile-dependency",
+    "/workspace/scratch/c25664404212/SlimefunUnified-networks-storage-ci/build/networks-storage-probe-api/paper-api-26.3.build.273-stable.jar",
+    "--compile-dependency",
+    "/workspace/scratch/c25664404212/SlimefunUnified-networks-storage-ci/build/networks-storage-probe-api/adventure-api-5.2.0.jar",
+    "--compile-dependency",
+    "/workspace/scratch/c25664404212/SlimefunUnified-networks-storage-ci/build/networks-storage-probe-api/adventure-key-5.2.0.jar",
+    "--compile-dependency",
+    "/workspace/scratch/c25664404212/SlimefunUnified-networks-storage-ci/build/networks-storage-probe-api/annotations-26.1.0.jar",
+    "--compile-dependency",
+    "/workspace/scratch/c25664404212/SlimefunUnified-networks-storage-ci/build/networks-storage-probe-api/jsr305-3.0.2.jar",
+    "--compile-dependency",
+    "/workspace/scratch/c25664404212/SlimefunUnified-networks-storage-ci/build/networks-storage-probe-api/guava-33.6.0-jre.jar",
+    "--java-home",
+    "/workspace/scratch/c25664404212/toolchains/jdk25",
+    "--server-jar",
+    "/workspace/scratch/c25664404212/SlimefunUnified-mobdrops-native-run/build/native-mobdrops/paper-26.3-7ot8decw/server.jar"
+  ]
+}

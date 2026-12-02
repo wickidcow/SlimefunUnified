@@ -1,0 +1,1228 @@
+{
+  "adapted_import_counts": {
+    "dough": 3
+  },
+  "addon_name": "FastMachines",
+  "artifact_built": false,
+  "commit": "695ac4e5a8a0b3dcfc114c97b6a4f43c6254d1b6",
+  "compile_status": "not-run",
+  "files": [
+    {
+      "git_blob": "07e921d3dbbcbeface9437552351ba239a914df0",
+      "staged_path": "provenance/upstream/LICENSE",
+      "staged_sha256": "a373b145cfe3a3de3ecdfd688e333f72ef3b9cf6d9672742d111190a1b11e2a2",
+      "upstream_path": "LICENSE",
+      "upstream_sha256": "a373b145cfe3a3de3ecdfd688e333f72ef3b9cf6d9672742d111190a1b11e2a2"
+    },
+    {
+      "git_blob": "22e2d89bed5b885aa96779031adc4a40587f0518",
+      "staged_path": "provenance/upstream/README.md",
+      "staged_sha256": "43b17d3b9c3846a89be40b1587943227e66ba6a3bd3ba4e6257c9af9caa41d1b",
+      "upstream_path": "README.md",
+      "upstream_sha256": "43b17d3b9c3846a89be40b1587943227e66ba6a3bd3ba4e6257c9af9caa41d1b"
+    },
+    {
+      "git_blob": "a3ff15c37992b142c6dbdae7b335ad18cf0ada11",
+      "staged_path": "provenance/upstream/build.gradle.kts",
+      "staged_sha256": "c0284f0cd57ec21b1149d686161d0d598d30c5cfdc9d690989344006644905d2",
+      "upstream_path": "build.gradle.kts",
+      "upstream_sha256": "c0284f0cd57ec21b1149d686161d0d598d30c5cfdc9d690989344006644905d2"
+    },
+    {
+      "git_blob": "7cbe3ea7ce8365040cad22a0b30c7bd88a980225",
+      "staged_path": "provenance/upstream/gradle.properties",
+      "staged_sha256": "4ec059f03c9c9e3bab95e06a70aed3fc792d526d23a56a6c9b5158f1e0f4aa37",
+      "upstream_path": "gradle.properties",
+      "upstream_sha256": "4ec059f03c9c9e3bab95e06a70aed3fc792d526d23a56a6c9b5158f1e0f4aa37"
+    },
+    {
+      "git_blob": "edca90f9e3cf3496497260a009fad293c36c2b47",
+      "staged_path": "provenance/upstream/settings.gradle.kts",
+      "staged_sha256": "57e27004522761fb66031d02a4f25347813a378e34d2f32474f5e1d6b6472bad",
+      "upstream_path": "settings.gradle.kts",
+      "upstream_sha256": "57e27004522761fb66031d02a4f25347813a378e34d2f32474f5e1d6b6472bad"
+    },
+    {
+      "git_blob": "1511ab2dce3a23552938becfd85c4e0176279fc4",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/FastMachines.kt",
+      "staged_sha256": "8a890a7e54cad8af33ef401178111965d34e63123d8d307fa42ac56c563c59bf",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/FastMachines.kt",
+      "upstream_sha256": "1d91736cac7412c690a4d9637a1284bbea97880329fd7a89132007487434a779"
+    },
+    {
+      "git_blob": "e82b6e528791b447d9d67754446538c0aa5eb21c",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/FMRegistry.kt",
+      "staged_sha256": "64840b54ee373c91f60a3194d71cd4f618662f6457b9fe36d6c5422838789b44",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/FMRegistry.kt",
+      "upstream_sha256": "64840b54ee373c91f60a3194d71cd4f618662f6457b9fe36d6c5422838789b44"
+    },
+    {
+      "git_blob": "50991b4635f17dda723005e7e6188207fe7ffc23",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/items/ItemWrapper.kt",
+      "staged_sha256": "fca3d169e4e124eb800e18189257e65396b0e619701dd3b5ee4e632d3ee0839b",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/items/ItemWrapper.kt",
+      "upstream_sha256": "fca3d169e4e124eb800e18189257e65396b0e619701dd3b5ee4e632d3ee0839b"
+    },
+    {
+      "git_blob": "31b0d525d1b6e299fa5265953270a09dcc6b0ca1",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/items/attributes/NotACauldron.kt",
+      "staged_sha256": "9a5a7fa6f64fb1e7e2486a0b5d987a1ebf50087a2e0040b81bd56848aeacecf8",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/items/attributes/NotACauldron.kt",
+      "upstream_sha256": "9a5a7fa6f64fb1e7e2486a0b5d987a1ebf50087a2e0040b81bd56848aeacecf8"
+    },
+    {
+      "git_blob": "7c911960805264d933fd57b23604595899b646cd",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/items/attributes/NotAHopper.kt",
+      "staged_sha256": "4497d749dfa64f035a30a12ca4d4c982c933536c25c74b584ffe89307cef8391",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/items/attributes/NotAHopper.kt",
+      "upstream_sha256": "4497d749dfa64f035a30a12ca4d4c982c933536c25c74b584ffe89307cef8391"
+    },
+    {
+      "git_blob": "8f21d3d15df2f110a9c528d724b6f6cf74800911",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/items/attributes/NotAnAnvil.kt",
+      "staged_sha256": "b510ec81c6863b0ac6ef545a84dc1da314f27d5a05d08e204be8eb0bca86b7bb",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/items/attributes/NotAnAnvil.kt",
+      "upstream_sha256": "b510ec81c6863b0ac6ef545a84dc1da314f27d5a05d08e204be8eb0bca86b7bb"
+    },
+    {
+      "git_blob": "ae0cae720eccd6f5c46b5a75167ee3a3a20a8349",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/items/groups/HiddenItemGroup.kt",
+      "staged_sha256": "501a48196aad0514a887ae493045d64e3768fbad9d847db6667bf04e65e28bbd",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/items/groups/HiddenItemGroup.kt",
+      "upstream_sha256": "501a48196aad0514a887ae493045d64e3768fbad9d847db6667bf04e65e28bbd"
+    },
+    {
+      "git_blob": "32f222ef78c2cc1e03ec350bfabb2c76d09f6c23",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/AllocationPlanner.kt",
+      "staged_sha256": "9dec3a0ddab75e540931bc589ecbb4f84cc3078d6bbae665853bc3118e266bb9",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/AllocationPlanner.kt",
+      "upstream_sha256": "9dec3a0ddab75e540931bc589ecbb4f84cc3078d6bbae665853bc3118e266bb9"
+    },
+    {
+      "git_blob": "b8137fcd71146ce836d1da6ca64d4b859e7fcbb7",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/RandomRecipe.kt",
+      "staged_sha256": "47915bca5b3cd85936ae7df0248488725a3087ffaf46a461c8631c5836dfc5aa",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/RandomRecipe.kt",
+      "upstream_sha256": "47915bca5b3cd85936ae7df0248488725a3087ffaf46a461c8631c5836dfc5aa"
+    },
+    {
+      "git_blob": "60e74e789b852db144e9ae785fc4ca56733dff60",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/Recipe.kt",
+      "staged_sha256": "5302f1c492defd1b9cd57e36f680749788e7f0c6da6bc6a73c45f27dcbe7acae",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/Recipe.kt",
+      "upstream_sha256": "5302f1c492defd1b9cd57e36f680749788e7f0c6da6bc6a73c45f27dcbe7acae"
+    },
+    {
+      "git_blob": "36fbe34c1423dffa3cfdfbdd46b1b96209ac780e",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/RecipeCrafting.kt",
+      "staged_sha256": "a0dede237235d11f0562586be40683d33ad54ad28fe182f84904b6dbf0d04071",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/RecipeCrafting.kt",
+      "upstream_sha256": "a0dede237235d11f0562586be40683d33ad54ad28fe182f84904b6dbf0d04071"
+    },
+    {
+      "git_blob": "a8f31aa9fca93209147c25f03b38db1f4b788519",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/StandardRecipe.kt",
+      "staged_sha256": "d8d958189703cedb9d753b54ab966ad79bfc998acc3e4308b5fccdf2ab6dee5c",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/StandardRecipe.kt",
+      "upstream_sha256": "d8d958189703cedb9d753b54ab966ad79bfc998acc3e4308b5fccdf2ab6dee5c"
+    },
+    {
+      "git_blob": "c32c09a7fe61723d182f189ae6a9db0619892d24",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/choices/ExactChoice.kt",
+      "staged_sha256": "04898fa7450f89823c714c42dbf3002b54305ebc49e100d1ce94a092a208698f",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/choices/ExactChoice.kt",
+      "upstream_sha256": "04898fa7450f89823c714c42dbf3002b54305ebc49e100d1ce94a092a208698f"
+    },
+    {
+      "git_blob": "2d23bf860d19757552afb64d948834e8a6173d58",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/choices/MultipleChoice.kt",
+      "staged_sha256": "01545aab78ce4b25d35e4ba0cd439203813bc271491fee76f15697c0f08c829e",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/choices/MultipleChoice.kt",
+      "upstream_sha256": "01545aab78ce4b25d35e4ba0cd439203813bc271491fee76f15697c0f08c829e"
+    },
+    {
+      "git_blob": "3fe7e0124d5b51da44c43194ef65ffa37ff8ff1a",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/choices/RecipeChoice.kt",
+      "staged_sha256": "c70e3931a5d56a0e3f3fe03453aa271575324f07e6579d403f9f96851a3fb6a2",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/choices/RecipeChoice.kt",
+      "upstream_sha256": "c70e3931a5d56a0e3f3fe03453aa271575324f07e6579d403f9f96851a3fb6a2"
+    },
+    {
+      "git_blob": "8fb7a8c39ec1ff0b44ad61409d41d0e9726188ef",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/InfinityExpansion2EnergyCrafterRecipeLoader.kt",
+      "staged_sha256": "8cb2ca6290136a972ba56cf3d2c3bd671a446114057928c35cef244b8c86aa45",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/InfinityExpansion2EnergyCrafterRecipeLoader.kt",
+      "upstream_sha256": "8cb2ca6290136a972ba56cf3d2c3bd671a446114057928c35cef244b8c86aa45"
+    },
+    {
+      "git_blob": "9cdfa023d5cbdcbf22f34ea50a95b782858adc58",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/InfinityExpansionRecipeLoader.kt",
+      "staged_sha256": "15a3522a0577e1fdff883ef2c5ed49ed9a3bbde5de60606893244ea4286e8620",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/InfinityExpansionRecipeLoader.kt",
+      "upstream_sha256": "15a3522a0577e1fdff883ef2c5ed49ed9a3bbde5de60606893244ea4286e8620"
+    },
+    {
+      "git_blob": "3b5a0c7806d5624c1717bbdd7f40e764774502f4",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/MultipleLoader.kt",
+      "staged_sha256": "75bc1268cea3f2aaedeca2f1e986d36fee819b7d6a730ea5dcf4e279fc12ce91",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/MultipleLoader.kt",
+      "upstream_sha256": "75bc1268cea3f2aaedeca2f1e986d36fee819b7d6a730ea5dcf4e279fc12ce91"
+    },
+    {
+      "git_blob": "641630db5da2f8f57ee126a0edfd0716943263f0",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/RecipeLoader.kt",
+      "staged_sha256": "763d911d6d5c60dee505a1c7906fb49c1453ebde739c2ae8de426eccceb9c16d",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/RecipeLoader.kt",
+      "upstream_sha256": "763d911d6d5c60dee505a1c7906fb49c1453ebde739c2ae8de426eccceb9c16d"
+    },
+    {
+      "git_blob": "588f05b65c9e4a1f1ddb70700c7b53b3a1560484",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/SlimefunDisplayRecipeLoader.kt",
+      "staged_sha256": "fe9d69b7047faa56cf15e72426c5853ae43d163d6a327a704c991955f945cadd",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/SlimefunDisplayRecipeLoader.kt",
+      "upstream_sha256": "fe9d69b7047faa56cf15e72426c5853ae43d163d6a327a704c991955f945cadd"
+    },
+    {
+      "git_blob": "fe696fead86a7ebea8a47bbd159d63b60c469f5d",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/SlimefunMultiblockRecipeLoader.kt",
+      "staged_sha256": "c35d3eb18f06da566b52a9ac3ef562d7705bcd3ecfb1f6866f237be7bbab0686",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/SlimefunMultiblockRecipeLoader.kt",
+      "upstream_sha256": "c35d3eb18f06da566b52a9ac3ef562d7705bcd3ecfb1f6866f237be7bbab0686"
+    },
+    {
+      "git_blob": "68549238521d19b56f457d6d51194d3086c6b255",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/VanillaRecipeLoader.kt",
+      "staged_sha256": "e4539a2c9d151aa0220ed63b8ad51590f55e9ebe35f63d40af2e5ab701266c07",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/VanillaRecipeLoader.kt",
+      "upstream_sha256": "e4539a2c9d151aa0220ed63b8ad51590f55e9ebe35f63d40af2e5ab701266c07"
+    },
+    {
+      "git_blob": "aa2120e827dbb4e1c41abcd59598d47368fdc9e7",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/raw/RawRecipe.kt",
+      "staged_sha256": "8e2e6915cac60d310d5d41ea7e7cdb2fe7eb72bc74834f1230c8968f71ca2a3e",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/raw/RawRecipe.kt",
+      "upstream_sha256": "8e2e6915cac60d310d5d41ea7e7cdb2fe7eb72bc74834f1230c8968f71ca2a3e"
+    },
+    {
+      "git_blob": "62dcff3e0709d4a7a2839026f64f7e4090f4151c",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/services/ConfigService.kt",
+      "staged_sha256": "9891273242536d30275c8000476cf88d010538932959470793e49c1215a9f51d",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/services/ConfigService.kt",
+      "upstream_sha256": "b42c9b6cb1605200215e6d8eb596d963ddda9cb587d19efcf6e35bc3ff2ef551"
+    },
+    {
+      "git_blob": "45e42282d042882e548e2723a478904645dc9b1b",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/services/IntegrationService.kt",
+      "staged_sha256": "14c364ae79b62317b51f8e81a343cf8db3b639c9a2b18ef833e931c63cf54124",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/services/IntegrationService.kt",
+      "upstream_sha256": "1868b7467ce860f0711bc2c17db9aab332c157443d54d22ab428a21fc2e59523"
+    },
+    {
+      "git_blob": "de6cbf772ed978111f64b5300d904314cfdc6fcb",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/core/services/LocalizationService.kt",
+      "staged_sha256": "158ceb907a6099644048392b31a3bade7ae5d8b24fd10f9d534f12ea9734b340",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/core/services/LocalizationService.kt",
+      "upstream_sha256": "09cd877a5c4a20f5aef9272954d3eb7e326af10927fca3f35657753869a8ff7a"
+    },
+    {
+      "git_blob": "ee294d04524f8f4b0e83f7ce84b4c5e0a17d2b55",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/groups/FMItemGroups.kt",
+      "staged_sha256": "82414d259b5053a4b05e7f1c612e5b9f77df29e8520cbf27f31dfc70b9165141",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/groups/FMItemGroups.kt",
+      "upstream_sha256": "82414d259b5053a4b05e7f1c612e5b9f77df29e8520cbf27f31dfc70b9165141"
+    },
+    {
+      "git_blob": "4f53f8cfe89f9980ed37ad9baeb6a85e178256a6",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/FMItems.kt",
+      "staged_sha256": "8d2675d0bea954802cda348e78401d9b7ea241fd7589daece08dd7a34df7764c",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/FMItems.kt",
+      "upstream_sha256": "8d2675d0bea954802cda348e78401d9b7ea241fd7589daece08dd7a34df7764c"
+    },
+    {
+      "git_blob": "9445ae206f41bf9794f65f04b02492cd3bb42e09",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/base/BaseFastMachine.kt",
+      "staged_sha256": "a2748aefb1028d65199e5b6af2d63c3c095b506cead00ea00ab40cd3a035f18c",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/base/BaseFastMachine.kt",
+      "upstream_sha256": "a002dea182dcb08a91e23ad3b4c0a7bc58ce0d8f049ce357a60d17efcb28241f"
+    },
+    {
+      "git_blob": "b6d6520794738003bafe31ed0660e2d0a34a9c22",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/base/BasicFastMachine.kt",
+      "staged_sha256": "fc1ef3a34c40809cbacdecd6cc6d97495a0eb8f00bc8ae0b0d1fb7ee743c694d",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/base/BasicFastMachine.kt",
+      "upstream_sha256": "fc1ef3a34c40809cbacdecd6cc6d97495a0eb8f00bc8ae0b0d1fb7ee743c694d"
+    },
+    {
+      "git_blob": "5449163d13d9f381997aa0d57b6d2bedddb8a47e",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/base/FastMachineCache.kt",
+      "staged_sha256": "deaf581ca33890ed4b1748edfa434c459c47b9752b5629c1e7f240ab81586b01",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/base/FastMachineCache.kt",
+      "upstream_sha256": "c3df661d64cd61b82330e1702ccf063919f78ce3bbdeba452171c1f028365bd9"
+    },
+    {
+      "git_blob": "ff1b0f692ec6a234d4c26541210ba2f6b3da05be",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion/FastInfinityWorkbench.kt",
+      "staged_sha256": "8ddb72cf2cd2a284b4e0fdbc459162ed1e6f3c396c031bd82b267110c125d305",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion/FastInfinityWorkbench.kt",
+      "upstream_sha256": "8ddb72cf2cd2a284b4e0fdbc459162ed1e6f3c396c031bd82b267110c125d305"
+    },
+    {
+      "git_blob": "b7d6b73880581635ec25f46cdc248b0983fa10b6",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion/FastMobDataInfuser.kt",
+      "staged_sha256": "d8059d494633289f0c1e3e4122cd29c4ac3448732f19daab1d2f13cd03f743aa",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion/FastMobDataInfuser.kt",
+      "upstream_sha256": "d8059d494633289f0c1e3e4122cd29c4ac3448732f19daab1d2f13cd03f743aa"
+    },
+    {
+      "git_blob": "1966ab4e74c2537630d611ab1eb9eb324f128fed",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion2/FastInfinityWorkbench2.kt",
+      "staged_sha256": "ec4f01f0e4b21c192ee15a5020a4ebf68daed0acebe30fda15d1d59fe5c540f6",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion2/FastInfinityWorkbench2.kt",
+      "upstream_sha256": "ec4f01f0e4b21c192ee15a5020a4ebf68daed0acebe30fda15d1d59fe5c540f6"
+    },
+    {
+      "git_blob": "f9366459947e3e93e98f5b6f21475a3e8d0c51b9",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion2/FastMobDataInfuser2.kt",
+      "staged_sha256": "46937117b03e57448425eb67907a322a89137a44f91d5eb8fc9b249ca3228ff3",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion2/FastMobDataInfuser2.kt",
+      "upstream_sha256": "46937117b03e57448425eb67907a322a89137a44f91d5eb8fc9b249ca3228ff3"
+    },
+    {
+      "git_blob": "cc13da827f8be53b0e760514341409c99c5c2ea3",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimeframe/FastSlimeFrameFoundry.kt",
+      "staged_sha256": "93c70405b3508b25c7f80a0942e77acd28cee5e74a34af1b3a87917bfa2df79e",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimeframe/FastSlimeFrameFoundry.kt",
+      "upstream_sha256": "93c70405b3508b25c7f80a0942e77acd28cee5e74a34af1b3a87917bfa2df79e"
+    },
+    {
+      "git_blob": "5a16632f920f113b3ca8e634bee5fd7660dbf6b9",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastAncientAltar.kt",
+      "staged_sha256": "3d907ac769abd4f2f75aac4b81a6c2a20a29bcd8629b44b3289ff7a27b22456d",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastAncientAltar.kt",
+      "upstream_sha256": "3d907ac769abd4f2f75aac4b81a6c2a20a29bcd8629b44b3289ff7a27b22456d"
+    },
+    {
+      "git_blob": "f1f49ee9406f737928f79191a672b61f27d2bf9b",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastArmorForge.kt",
+      "staged_sha256": "f20d1e6bab9c155a80353a0a3726bea7e67821b432a757fc3a255c269b266636",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastArmorForge.kt",
+      "upstream_sha256": "f20d1e6bab9c155a80353a0a3726bea7e67821b432a757fc3a255c269b266636"
+    },
+    {
+      "git_blob": "eab75ff55520640925294ea25e9b0c0ca34d584f",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastComposter.kt",
+      "staged_sha256": "ee215f60c97455617bfe949d8517fce305a7c95c57b9ad8d3ff7f89865e6aafd",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastComposter.kt",
+      "upstream_sha256": "ee215f60c97455617bfe949d8517fce305a7c95c57b9ad8d3ff7f89865e6aafd"
+    },
+    {
+      "git_blob": "46c2d83b08d723bb00c6093d77e873e413345ec7",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastCompressor.kt",
+      "staged_sha256": "175245bb5215be91f124d908152f3f0137525399fefe07535bf650d0dc8bc945",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastCompressor.kt",
+      "upstream_sha256": "175245bb5215be91f124d908152f3f0137525399fefe07535bf650d0dc8bc945"
+    },
+    {
+      "git_blob": "1b7f73f7d336c278bf479f4e5c5b7f29699d76a9",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastEnhancedCraftingTable.kt",
+      "staged_sha256": "c68969b580e5a6859533661620785e4ebe27f7dd346540ccdfe50000951ea6c6",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastEnhancedCraftingTable.kt",
+      "upstream_sha256": "c68969b580e5a6859533661620785e4ebe27f7dd346540ccdfe50000951ea6c6"
+    },
+    {
+      "git_blob": "32d9cd88a2d7f9b5c3e72ded2eae4f025f74471f",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastGrindStone.kt",
+      "staged_sha256": "f1819fd797611cc3364ee221728feca9f2340df8dac17a5e4ddb814bc08089ec",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastGrindStone.kt",
+      "upstream_sha256": "f1819fd797611cc3364ee221728feca9f2340df8dac17a5e4ddb814bc08089ec"
+    },
+    {
+      "git_blob": "16f97d6191bc90674ca6c3f0c2ace8fb5ba882f9",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastJuicer.kt",
+      "staged_sha256": "f57eae103ea73d3a12bfea229be6cf3b820ec5da899a7a3ebcbc3d7f91521266",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastJuicer.kt",
+      "upstream_sha256": "f57eae103ea73d3a12bfea229be6cf3b820ec5da899a7a3ebcbc3d7f91521266"
+    },
+    {
+      "git_blob": "cd29bba940d899bc7d8f8513a01fc5f5378493de",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastMagicWorkbench.kt",
+      "staged_sha256": "76e9c8a66e82bad55d0632bc88f72970fab22979cec42703ae400d7de2e3033e",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastMagicWorkbench.kt",
+      "upstream_sha256": "76e9c8a66e82bad55d0632bc88f72970fab22979cec42703ae400d7de2e3033e"
+    },
+    {
+      "git_blob": "327977b74b6b4b5606f97831cca5310724caf03d",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastOreCrusher.kt",
+      "staged_sha256": "c11feb176c6cd7c44b2c7938cf23690a21c3d1386c5ee958508b3f5fc495ffce",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastOreCrusher.kt",
+      "upstream_sha256": "c11feb176c6cd7c44b2c7938cf23690a21c3d1386c5ee958508b3f5fc495ffce"
+    },
+    {
+      "git_blob": "8d057f47a5b6b679b092d7d4efc729fa2abe2611",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastOreWasher.kt",
+      "staged_sha256": "98148b4b3c06849f5edaf8b79fc25ceba956bcebd38143c0f490888a23bfc5c0",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastOreWasher.kt",
+      "upstream_sha256": "98148b4b3c06849f5edaf8b79fc25ceba956bcebd38143c0f490888a23bfc5c0"
+    },
+    {
+      "git_blob": "3e0b09fd67721932789a86e424adf2c7926ea369",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastPanningMachine.kt",
+      "staged_sha256": "abc58b8249240f1accab6304c798a7630bc07740158e2131afa3964cd818c52a",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastPanningMachine.kt",
+      "upstream_sha256": "abc58b8249240f1accab6304c798a7630bc07740158e2131afa3964cd818c52a"
+    },
+    {
+      "git_blob": "be326162908421bd4416e8bbc194accfe75787d2",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastPressureChamber.kt",
+      "staged_sha256": "a72f6c90a506cabab2228bcefbf0bc6a604884cbf9d2b889d001194049b9a69d",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastPressureChamber.kt",
+      "upstream_sha256": "a72f6c90a506cabab2228bcefbf0bc6a604884cbf9d2b889d001194049b9a69d"
+    },
+    {
+      "git_blob": "2283f459793069723cff3d1345e013da26c12fb4",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastSmeltery.kt",
+      "staged_sha256": "f51a72d676be95c91d4524715f1a07648d47362bd8886ec825e6a0b7769c0097",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastSmeltery.kt",
+      "upstream_sha256": "f51a72d676be95c91d4524715f1a07648d47362bd8886ec825e6a0b7769c0097"
+    },
+    {
+      "git_blob": "0ed26b520233d195db2c67fb5b62837e8176137c",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastTableSaw.kt",
+      "staged_sha256": "d388775201b0b075945a4adde0a826b2326bf84d063d38d92a28a9b2d2d4b3b2",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastTableSaw.kt",
+      "upstream_sha256": "d388775201b0b075945a4adde0a826b2326bf84d063d38d92a28a9b2d2d4b3b2"
+    },
+    {
+      "git_blob": "d8d76c8f6d0b11a4fb28cf60f832c9237e9a355d",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/vanilla/FastCraftingTable.kt",
+      "staged_sha256": "7ef3503ff4188762438fc75006f2797c61e4f94392397c89a420c8713f9c5b69",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/vanilla/FastCraftingTable.kt",
+      "upstream_sha256": "7ef3503ff4188762438fc75006f2797c61e4f94392397c89a420c8713f9c5b69"
+    },
+    {
+      "git_blob": "21006d45cccecd593c14981615ab8fa2048f07a3",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/vanilla/FastFurnace.kt",
+      "staged_sha256": "c4a95e6c83b8b684e19411378cd09867680cb510c5f5da0b9aad62ed102d5869",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/vanilla/FastFurnace.kt",
+      "upstream_sha256": "c4a95e6c83b8b684e19411378cd09867680cb510c5f5da0b9aad62ed102d5869"
+    },
+    {
+      "git_blob": "9fd8fd2c31e809f41bb53591502ca94d57b9f82f",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/materials/StackedAncientPedestal.kt",
+      "staged_sha256": "a7c7a119ef5fbe4e667704526ae517d595b94e389e5e83aec35ae69d0209e704",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/materials/StackedAncientPedestal.kt",
+      "upstream_sha256": "c9a11439f2c796017af6ee6e0c11caaf72bac1f2fd0f6af618754c3dd85dd8f5"
+    },
+    {
+      "git_blob": "e39c33ed624d7407e610a2b1cb9110bc8c1e3f0c",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/CauldronListener.kt",
+      "staged_sha256": "6620d13f45b9e1a2348b6d8122cbb98ef5acbd4ede83575aa60aea52c1c9f457",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/CauldronListener.kt",
+      "upstream_sha256": "5249d88f91f0b5ea291f2e36365eb4f699f0c9d4ae31f4ab1de2b0cd392298ff"
+    },
+    {
+      "git_blob": "0643991335b505e569c7efe9d7dd46cf41223866",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/GravityListener.kt",
+      "staged_sha256": "334cca6072c79b378271f6ac8c7866e8460edb729c88228665ad63b7ef2eecff",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/GravityListener.kt",
+      "upstream_sha256": "0072c1bf916af171fad2fb6ee956a2e25ad5641849c5165aa40008b525b5ea17"
+    },
+    {
+      "git_blob": "01435eeffdb798c304b5aff9b7a9d623b77bee76",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/HopperListener.kt",
+      "staged_sha256": "30849f78d98896ba57ca382d604fbfd1900b9bf3d0d62f879ec7b30400a7d263",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/HopperListener.kt",
+      "upstream_sha256": "9de22e38865057ce284cdf40dc845396686a900fa49f814d03e427b78b080d17"
+    },
+    {
+      "git_blob": "29a4d7d812917109355f23d1665e7c99ed6c3752",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/PlayerProfileListener.kt",
+      "staged_sha256": "e18006ad109639104b7d396f03a092ddecda01b9c5cec9340bab74fa1311ed23",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/PlayerProfileListener.kt",
+      "upstream_sha256": "f5301f6db721f7e2dd10290de69bb08a4513d30997cdf06a667b79926f77bb17"
+    },
+    {
+      "git_blob": "197ea35a84f9df94af5920e91a49f7834a6d9279",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/SlimefunRegistryListener.kt",
+      "staged_sha256": "d0e517c50f81031970a3e50704d2acca0efb903249358734d8f618386d830dc0",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/SlimefunRegistryListener.kt",
+      "upstream_sha256": "50f2dc35222ce5c2aa1e2115e62113bea4ce064385e13742e62a895290e28755"
+    },
+    {
+      "git_blob": "7ae8aac6e2502123f2b1ea401dbb2a3862495c18",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/TranslationListener.kt",
+      "staged_sha256": "0844a073d76c417173dee094ff805f4e7bc7cc81569bd059c8db2320040f1818",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/TranslationListener.kt",
+      "upstream_sha256": "0438282fa60c64290730dd768fc29f8ee10737b830596cad230fda4c939ffd5c"
+    },
+    {
+      "git_blob": "22e14fe1539a22a5d8695c54ff392b911ffe382d",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/setup/ResearchSetup.kt",
+      "staged_sha256": "7da5628761d3c80f2217572cf394480a80d7983548e99331af9c33ea4d4136c0",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/setup/ResearchSetup.kt",
+      "upstream_sha256": "7da5628761d3c80f2217572cf394480a80d7983548e99331af9c33ea4d4136c0"
+    },
+    {
+      "git_blob": "a0d33d12c47f89bae0859e7c377b19bde946e6fc",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/tasks/FastMachineTickingTask.kt",
+      "staged_sha256": "81415df67ef2ff2ac46bba09312419793c083016ec777a6d7fd4dd4a6d90bbc0",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/tasks/FastMachineTickingTask.kt",
+      "upstream_sha256": "2cd21bc6f82dc5d5a32b88abbb13d1edb44eb9d208184f5ec772bd5a457a6e16"
+    },
+    {
+      "git_blob": "81f9e618ab7fcd9be2ec1b144bcc2a3a0992e5de",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/FileUtils.kt",
+      "staged_sha256": "f29fc71d24634d880ae6adc31030aa2f25a9c97930c3b6fcd8af1aec3bf8a70d",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/FileUtils.kt",
+      "upstream_sha256": "f29fc71d24634d880ae6adc31030aa2f25a9c97930c3b6fcd8af1aec3bf8a70d"
+    },
+    {
+      "git_blob": "ae40d9f13ecc5e5b04dc21b08f08b9e905f717d8",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/GeneralExt.kt",
+      "staged_sha256": "e998c52da6443e89a40a640455f53300d95c9a07f7779e53af0d5d652c8f2453",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/GeneralExt.kt",
+      "upstream_sha256": "e998c52da6443e89a40a640455f53300d95c9a07f7779e53af0d5d652c8f2453"
+    },
+    {
+      "git_blob": "42ea2b4f69fe62f20fd0035535a88ac9686b9d56",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/MachineUtils.kt",
+      "staged_sha256": "07fc7666ffa3c058257ca60ab1088dc9846d9e9ea8d903d49c7ad675c1f916b0",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/MachineUtils.kt",
+      "upstream_sha256": "07fc7666ffa3c058257ca60ab1088dc9846d9e9ea8d903d49c7ad675c1f916b0"
+    },
+    {
+      "git_blob": "9e93d9e9c6108355d83e8e8461e486cae030d2d0",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/RecipeChoiceExt.kt",
+      "staged_sha256": "adad3fca6e2d37a12380dafbf660f725d1e2b0ce2d3fff1b07562f7a6a8e5cdc",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/RecipeChoiceExt.kt",
+      "upstream_sha256": "adad3fca6e2d37a12380dafbf660f725d1e2b0ce2d3fff1b07562f7a6a8e5cdc"
+    },
+    {
+      "git_blob": "e8b1e1f3017af868f8e89b6d972fd49941999df8",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/constants/HeadTexture.kt",
+      "staged_sha256": "02f5da7f6fabb5e2c940f78b52479e021ecf0da05192ba1332e3bbce8470936e",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/constants/HeadTexture.kt",
+      "upstream_sha256": "02f5da7f6fabb5e2c940f78b52479e021ecf0da05192ba1332e3bbce8470936e"
+    },
+    {
+      "git_blob": "f805d1096a40e9f438935274cb8e3565937a8ac2",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/constants/Keys.kt",
+      "staged_sha256": "57b0001c56f73e1af9d560961694b952fb7a6542ae76eb5d9995b49c1f688150",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/constants/Keys.kt",
+      "upstream_sha256": "b92f55a755630ad22351eda1f6e15495483f53833d3874682661f7132d6fadcd"
+    },
+    {
+      "git_blob": "7dd9e15467a85035e24df4a8eec54ae276ce1d7e",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/items/GuiItems.kt",
+      "staged_sha256": "4cca00ec317134d6e8a358ea194590c1945ef3e937ae72e78e73387f0a3627de",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/items/GuiItems.kt",
+      "upstream_sha256": "4f16856aeefec1f9e2981c48c162b7a9fff9ee94d86ad38d88c7aa922c30ec95"
+    },
+    {
+      "git_blob": "5c01762663307394c085794549c5f9ccd97df982",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/items/ItemExt.kt",
+      "staged_sha256": "3dd7789c8f6326b370495fa2e34f760373a01fb3adb1669ae494269a112d291d",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/items/ItemExt.kt",
+      "upstream_sha256": "9f4121104b07110170d2f109a22f919fd2ce7395b55199694afc6bbf256fbb05"
+    },
+    {
+      "git_blob": "16c9b7846b4238b4b0f8f56246a6baf17adb0b31",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/items/RecipeExt.kt",
+      "staged_sha256": "95cfec91a0e111ea369e3d8600622e15b2e90d29c23db4026bcc853a36c640e1",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/items/RecipeExt.kt",
+      "upstream_sha256": "95cfec91a0e111ea369e3d8600622e15b2e90d29c23db4026bcc853a36c640e1"
+    },
+    {
+      "git_blob": "bdf41226d07959ef82a18be628425e934f45f6dc",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/items/SlimefunItemExt.kt",
+      "staged_sha256": "1d5f7f1c452387336ab3afcb88aa69415d41e27221da4cdc74e014034aa660f1",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/items/SlimefunItemExt.kt",
+      "upstream_sha256": "1d5f7f1c452387336ab3afcb88aa69415d41e27221da4cdc74e014034aa660f1"
+    },
+    {
+      "git_blob": "dd43a2e1d12076905d9db884896780f71db3a7d6",
+      "staged_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/items/builder/SlimefunItemBuilder.kt",
+      "staged_sha256": "bac19482f7fe176c6ac168aa958cc093c72b07c2f9fba4077a5da41e436cb86e",
+      "upstream_path": "src/main/kotlin/net/guizhanss/fastmachines/utils/items/builder/SlimefunItemBuilder.kt",
+      "upstream_sha256": "bac19482f7fe176c6ac168aa958cc093c72b07c2f9fba4077a5da41e436cb86e"
+    },
+    {
+      "git_blob": "4dd83473e82f87096074b5cc68a4bffc6faf2db0",
+      "staged_path": "src/main/resources/unified/addons/fastmachines/config.yml",
+      "staged_sha256": "577077162ac375c77b256b8e76b9dff1f400d87a52719e4855b3586a0c471f88",
+      "upstream_path": "src/main/resources/config.yml",
+      "upstream_sha256": "577077162ac375c77b256b8e76b9dff1f400d87a52719e4855b3586a0c471f88"
+    },
+    {
+      "git_blob": "d140b16e41ca59c79728a3be07f10fe875d1f7a5",
+      "staged_path": "src/main/resources/unified/addons/fastmachines/lang/en-US.yml",
+      "staged_sha256": "7d6ec760be930203008df53e4bdee765725813f8d2640a731284cd0f247eb932",
+      "upstream_path": "src/main/resources/lang/en-US.yml",
+      "upstream_sha256": "7d6ec760be930203008df53e4bdee765725813f8d2640a731284cd0f247eb932"
+    },
+    {
+      "git_blob": "2bb6fba5678d22144485801dcc9d3b6b05ee0ea8",
+      "staged_path": "src/main/resources/unified/addons/fastmachines/lang/hu.yml",
+      "staged_sha256": "606941fc97393a822241a302c27e3299914fb381097410ef278e2ce35c3996be",
+      "upstream_path": "src/main/resources/lang/hu.yml",
+      "upstream_sha256": "606941fc97393a822241a302c27e3299914fb381097410ef278e2ce35c3996be"
+    },
+    {
+      "git_blob": "7578142a553efa6e74d2c7bf6ad17a5723243907",
+      "staged_path": "src/main/resources/unified/addons/fastmachines/lang/ja.yml",
+      "staged_sha256": "5950b9219bb33ceeff58402c4287df0cdd1cb9fe0b399e102f870d2b0d3c1877",
+      "upstream_path": "src/main/resources/lang/ja.yml",
+      "upstream_sha256": "5950b9219bb33ceeff58402c4287df0cdd1cb9fe0b399e102f870d2b0d3c1877"
+    },
+    {
+      "git_blob": "ce00d5949927b23ec46e4b3ce618f678ba8259f9",
+      "staged_path": "src/main/resources/unified/addons/fastmachines/lang/vi.yml",
+      "staged_sha256": "fb5609fc107b32614698dc29dc34c5f212a88a67d55cb266843ec3f620b4fa94",
+      "upstream_path": "src/main/resources/lang/vi.yml",
+      "upstream_sha256": "fb5609fc107b32614698dc29dc34c5f212a88a67d55cb266843ec3f620b4fa94"
+    },
+    {
+      "git_blob": "369fe52f0c243c5518fb92f62a5f99133663bf89",
+      "staged_path": "src/main/resources/unified/addons/fastmachines/lang/zh-Hans.yml",
+      "staged_sha256": "b1904bf99583ba223c098a4f8083ffdb9e60bf29ef860a4b8155b775dc2a66c7",
+      "upstream_path": "src/main/resources/lang/zh-Hans.yml",
+      "upstream_sha256": "b1904bf99583ba223c098a4f8083ffdb9e60bf29ef860a4b8155b775dc2a66c7"
+    },
+    {
+      "git_blob": "feb7ab4affc6e581c5ae5c033e6229dcc88eabe3",
+      "staged_path": "src/main/resources/unified/addons/fastmachines/lang/zh-Hant.yml",
+      "staged_sha256": "eac87d594104c8b0d3a5db597518c4bfc9f8ecdafe8bf8fe3695e2c918ac3304",
+      "upstream_path": "src/main/resources/lang/zh-Hant.yml",
+      "upstream_sha256": "eac87d594104c8b0d3a5db597518c4bfc9f8ecdafe8bf8fe3695e2c918ac3304"
+    },
+    {
+      "git_blob": "0b04ab8d4a5a217acbc2a89231ca7e87dcc1380d",
+      "staged_path": "src/main/resources/unified/addons/fastmachines/plugin.yml",
+      "staged_sha256": "379af02b7f8b961073c714cca1d6f26b0df529132ac2407454c8ed47a417a68d",
+      "upstream_path": "src/main/resources/plugin.yml",
+      "upstream_sha256": "379af02b7f8b961073c714cca1d6f26b0df529132ac2407454c8ed47a417a68d"
+    },
+    {
+      "git_blob": "3ece3f087724ed450c4b08deedbfe2ca7659c985",
+      "staged_path": "src/test/kotlin/net/guizhanss/fastmachines/core/recipes/RecipeCraftingTest.kt",
+      "staged_sha256": "bf17e8166c7d9df830ca18db0996caf0e1c0e950218bb66c6872b3c507fc72df",
+      "upstream_path": "src/test/kotlin/net/guizhanss/fastmachines/core/recipes/RecipeCraftingTest.kt",
+      "upstream_sha256": "bf17e8166c7d9df830ca18db0996caf0e1c0e950218bb66c6872b3c507fc72df"
+    }
+  ],
+  "kotlin_files": 72,
+  "module": "fastmachines",
+  "removed_legacy_potion_branches": 1,
+  "resources": [
+    "config.yml",
+    "lang/en-US.yml",
+    "lang/hu.yml",
+    "lang/ja.yml",
+    "lang/vi.yml",
+    "lang/zh-Hans.yml",
+    "lang/zh-Hant.yml",
+    "plugin.yml"
+  ],
+  "runtime_adapter": {
+    "activation_enabled": false,
+    "added_kotlin_sources": 5,
+    "added_test_sources": 1,
+    "api_signatures": {
+      "SlimefunTranslation-e03b01a7b7.jar": "521d3c3dceb4e85bfc558594d6269bce0368506bb43d13f875ead4e41d01f856",
+      "guizhanlib-all-2.5.0.jar": "c01f1a95fee2e075fe4040a78ffae87c81d6287a34acbb12eee837c5ef142080",
+      "guizhanlib-kt-all-0.2.0.jar": "98c18aca891f7971fae970166e5510bd528b90af6e09c173a6f33f34423be61a"
+    },
+    "artifact_built": false,
+    "changed_files": [
+      {
+        "after_sha256": "7cc65ff11895a78b51d6b77104b422b05dcf5a8a09aff0605bb0f08b2e282470",
+        "before_sha256": "9d3bbcd9710f63d218d929dd6a049fc37fd445bd9dec444c597d7fbdef2cdedf",
+        "path": "build.gradle.kts"
+      },
+      {
+        "after_sha256": "8a890a7e54cad8af33ef401178111965d34e63123d8d307fa42ac56c563c59bf",
+        "before_sha256": "1d91736cac7412c690a4d9637a1284bbea97880329fd7a89132007487434a779",
+        "path": "src/main/kotlin/net/guizhanss/fastmachines/FastMachines.kt"
+      },
+      {
+        "after_sha256": "9891273242536d30275c8000476cf88d010538932959470793e49c1215a9f51d",
+        "before_sha256": "b42c9b6cb1605200215e6d8eb596d963ddda9cb587d19efcf6e35bc3ff2ef551",
+        "path": "src/main/kotlin/net/guizhanss/fastmachines/core/services/ConfigService.kt"
+      },
+      {
+        "after_sha256": "14c364ae79b62317b51f8e81a343cf8db3b639c9a2b18ef833e931c63cf54124",
+        "before_sha256": "1868b7467ce860f0711bc2c17db9aab332c157443d54d22ab428a21fc2e59523",
+        "path": "src/main/kotlin/net/guizhanss/fastmachines/core/services/IntegrationService.kt"
+      },
+      {
+        "after_sha256": "158ceb907a6099644048392b31a3bade7ae5d8b24fd10f9d534f12ea9734b340",
+        "before_sha256": "09cd877a5c4a20f5aef9272954d3eb7e326af10927fca3f35657753869a8ff7a",
+        "path": "src/main/kotlin/net/guizhanss/fastmachines/core/services/LocalizationService.kt"
+      },
+      {
+        "after_sha256": "6620d13f45b9e1a2348b6d8122cbb98ef5acbd4ede83575aa60aea52c1c9f457",
+        "before_sha256": "5249d88f91f0b5ea291f2e36365eb4f699f0c9d4ae31f4ab1de2b0cd392298ff",
+        "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/CauldronListener.kt"
+      },
+      {
+        "after_sha256": "334cca6072c79b378271f6ac8c7866e8460edb729c88228665ad63b7ef2eecff",
+        "before_sha256": "0072c1bf916af171fad2fb6ee956a2e25ad5641849c5165aa40008b525b5ea17",
+        "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/GravityListener.kt"
+      },
+      {
+        "after_sha256": "30849f78d98896ba57ca382d604fbfd1900b9bf3d0d62f879ec7b30400a7d263",
+        "before_sha256": "9de22e38865057ce284cdf40dc845396686a900fa49f814d03e427b78b080d17",
+        "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/HopperListener.kt"
+      },
+      {
+        "after_sha256": "e18006ad109639104b7d396f03a092ddecda01b9c5cec9340bab74fa1311ed23",
+        "before_sha256": "f5301f6db721f7e2dd10290de69bb08a4513d30997cdf06a667b79926f77bb17",
+        "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/PlayerProfileListener.kt"
+      },
+      {
+        "after_sha256": "d0e517c50f81031970a3e50704d2acca0efb903249358734d8f618386d830dc0",
+        "before_sha256": "50f2dc35222ce5c2aa1e2115e62113bea4ce064385e13742e62a895290e28755",
+        "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/SlimefunRegistryListener.kt"
+      },
+      {
+        "after_sha256": "0844a073d76c417173dee094ff805f4e7bc7cc81569bd059c8db2320040f1818",
+        "before_sha256": "0438282fa60c64290730dd768fc29f8ee10737b830596cad230fda4c939ffd5c",
+        "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/TranslationListener.kt"
+      },
+      {
+        "after_sha256": "81415df67ef2ff2ac46bba09312419793c083016ec777a6d7fd4dd4a6d90bbc0",
+        "before_sha256": "2cd21bc6f82dc5d5a32b88abbb13d1edb44eb9d208184f5ec772bd5a457a6e16",
+        "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/tasks/FastMachineTickingTask.kt"
+      },
+      {
+        "after_sha256": "57b0001c56f73e1af9d560961694b952fb7a6542ae76eb5d9995b49c1f688150",
+        "before_sha256": "b92f55a755630ad22351eda1f6e15495483f53833d3874682661f7132d6fadcd",
+        "path": "src/main/kotlin/net/guizhanss/fastmachines/utils/constants/Keys.kt"
+      }
+    ],
+    "declared_item_ids": [
+      "FM_ETERNAL_FIRE",
+      "FM_FAST_CORE",
+      "FM_STACKED_ANCIENT_PEDESTAL",
+      "FM_FAST_CRAFTING_TABLE",
+      "FM_FAST_FURNACE",
+      "FM_FAST_ENHANCED_CRAFTING_TABLE",
+      "FM_FAST_GRIND_STONE",
+      "FM_FAST_ARMOR_FORGE",
+      "FM_FAST_ORE_CRUSHER",
+      "FM_FAST_COMPRESSOR",
+      "FM_FAST_SMELTERY",
+      "FM_FAST_PRESSURE_CHAMBER",
+      "FM_FAST_MAGIC_WORKBENCH",
+      "FM_FAST_ORE_WASHER",
+      "FM_FAST_TABLE_SAW",
+      "FM_FAST_COMPOSTER",
+      "FM_FAST_PANNING_MACHINE",
+      "FM_FAST_JUICER",
+      "FM_FAST_ANCIENT_ALTAR",
+      "FM_FAST_INFINITY_WORKBENCH",
+      "FM_FAST_MOB_DATA_INFUSER",
+      "FM_FAST_SLIMEFRAME_FOUNDRY",
+      "FM_FAST_INFINITY_WORKBENCH_2",
+      "FM_FAST_MOB_DATA_INFUSER_2"
+    ],
+    "runtime_qualified": false,
+    "runtime_registered": false,
+    "schema": 1,
+    "source_only_receipt_sha256": "76efe7361fa4624480155533e90ad155399fc46c95313d1662290d016f56cd85",
+    "stage": "shared-host-adapter-compile-only",
+    "upstream_kotlin_sources": 72
+  },
+  "runtime_registered": false,
+  "schema": 1,
+  "shared_position_adapters": 1,
+  "shared_root_build_sha256": "782dea282381d8b0d1a9183b1816f891b7051d7128260350069d99fd788dbbac",
+  "shared_root_settings_sha256": "bb7196d307d6a17c6aeb881b04bca4d4faf939deeb0f185c0de685fa4fcd1110",
+  "shared_source_pins": {
+    "core": "f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8",
+    "infinityexpansion2": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
+    "java_release": 25,
+    "kotlin_compiler": "2.3.21",
+    "paper_api_selector": "26.3.build.+"
+  },
+  "source_tree": "c2187aad6368d2f2163b95c9a78374beff4d0bc6",
+  "staged_files": [
+    {
+      "path": "build.gradle.kts",
+      "sha256": "7cc65ff11895a78b51d6b77104b422b05dcf5a8a09aff0605bb0f08b2e282470"
+    },
+    {
+      "path": "provenance/licenses/COPYING-GPLv3.txt",
+      "sha256": "a373b145cfe3a3de3ecdfd688e333f72ef3b9cf6d9672742d111190a1b11e2a2"
+    },
+    {
+      "path": "provenance/licenses/InfinityExpansion-GPLv3.txt",
+      "sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b"
+    },
+    {
+      "path": "provenance/licenses/NOTICE.md",
+      "sha256": "692645e9a79fc89258bec010d102e9b916921a509bbc7e7137cad64ac869a146"
+    },
+    {
+      "path": "provenance/licenses/SlimeFrame-GPLv3.txt",
+      "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
+    },
+    {
+      "path": "provenance/licenses/SlimefunTranslation-GPLv3.txt",
+      "sha256": "cd5e5233463868a0667f144efe1b5b11361313cf6e2b90822139a83bdc6229fd"
+    },
+    {
+      "path": "provenance/licenses/compile-api-inputs.json",
+      "sha256": "b7118ce859205120a8d3b026a2da289489591fa0d34f4a28ebc985efaee2350f"
+    },
+    {
+      "path": "provenance/licenses/sources.json",
+      "sha256": "f3021f0efeea584abf4ed688db4bb1dc722bed649e55280d878d09d2950f6d00"
+    },
+    {
+      "path": "provenance/source-only-receipt.json",
+      "sha256": "76efe7361fa4624480155533e90ad155399fc46c95313d1662290d016f56cd85"
+    },
+    {
+      "path": "provenance/source-only/build.gradle.kts",
+      "sha256": "9d3bbcd9710f63d218d929dd6a049fc37fd445bd9dec444c597d7fbdef2cdedf"
+    },
+    {
+      "path": "provenance/source-only/src/main/kotlin/net/guizhanss/fastmachines/FastMachines.kt",
+      "sha256": "1d91736cac7412c690a4d9637a1284bbea97880329fd7a89132007487434a779"
+    },
+    {
+      "path": "provenance/source-only/src/main/kotlin/net/guizhanss/fastmachines/core/services/ConfigService.kt",
+      "sha256": "b42c9b6cb1605200215e6d8eb596d963ddda9cb587d19efcf6e35bc3ff2ef551"
+    },
+    {
+      "path": "provenance/source-only/src/main/kotlin/net/guizhanss/fastmachines/core/services/IntegrationService.kt",
+      "sha256": "1868b7467ce860f0711bc2c17db9aab332c157443d54d22ab428a21fc2e59523"
+    },
+    {
+      "path": "provenance/source-only/src/main/kotlin/net/guizhanss/fastmachines/core/services/LocalizationService.kt",
+      "sha256": "09cd877a5c4a20f5aef9272954d3eb7e326af10927fca3f35657753869a8ff7a"
+    },
+    {
+      "path": "provenance/source-only/src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/CauldronListener.kt",
+      "sha256": "5249d88f91f0b5ea291f2e36365eb4f699f0c9d4ae31f4ab1de2b0cd392298ff"
+    },
+    {
+      "path": "provenance/source-only/src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/GravityListener.kt",
+      "sha256": "0072c1bf916af171fad2fb6ee956a2e25ad5641849c5165aa40008b525b5ea17"
+    },
+    {
+      "path": "provenance/source-only/src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/HopperListener.kt",
+      "sha256": "9de22e38865057ce284cdf40dc845396686a900fa49f814d03e427b78b080d17"
+    },
+    {
+      "path": "provenance/source-only/src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/PlayerProfileListener.kt",
+      "sha256": "f5301f6db721f7e2dd10290de69bb08a4513d30997cdf06a667b79926f77bb17"
+    },
+    {
+      "path": "provenance/source-only/src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/SlimefunRegistryListener.kt",
+      "sha256": "50f2dc35222ce5c2aa1e2115e62113bea4ce064385e13742e62a895290e28755"
+    },
+    {
+      "path": "provenance/source-only/src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/TranslationListener.kt",
+      "sha256": "0438282fa60c64290730dd768fc29f8ee10737b830596cad230fda4c939ffd5c"
+    },
+    {
+      "path": "provenance/source-only/src/main/kotlin/net/guizhanss/fastmachines/implementation/tasks/FastMachineTickingTask.kt",
+      "sha256": "2cd21bc6f82dc5d5a32b88abbb13d1edb44eb9d208184f5ec772bd5a457a6e16"
+    },
+    {
+      "path": "provenance/source-only/src/main/kotlin/net/guizhanss/fastmachines/utils/constants/Keys.kt",
+      "sha256": "b92f55a755630ad22351eda1f6e15495483f53833d3874682661f7132d6fadcd"
+    },
+    {
+      "path": "provenance/upstream/LICENSE",
+      "sha256": "a373b145cfe3a3de3ecdfd688e333f72ef3b9cf6d9672742d111190a1b11e2a2"
+    },
+    {
+      "path": "provenance/upstream/README.md",
+      "sha256": "43b17d3b9c3846a89be40b1587943227e66ba6a3bd3ba4e6257c9af9caa41d1b"
+    },
+    {
+      "path": "provenance/upstream/build.gradle.kts",
+      "sha256": "c0284f0cd57ec21b1149d686161d0d598d30c5cfdc9d690989344006644905d2"
+    },
+    {
+      "path": "provenance/upstream/gradle.properties",
+      "sha256": "4ec059f03c9c9e3bab95e06a70aed3fc792d526d23a56a6c9b5158f1e0f4aa37"
+    },
+    {
+      "path": "provenance/upstream/settings.gradle.kts",
+      "sha256": "57e27004522761fb66031d02a4f25347813a378e34d2f32474f5e1d6b6472bad"
+    },
+    {
+      "path": "runtime-adapter.gradle.kts",
+      "sha256": "0fea99563a8cbbf8dfeec7e6fd3b9f142bd1d68142f441b411e3e20e1fc06026"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/FastMachines.kt",
+      "sha256": "8a890a7e54cad8af33ef401178111965d34e63123d8d307fa42ac56c563c59bf"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/FMRegistry.kt",
+      "sha256": "64840b54ee373c91f60a3194d71cd4f618662f6457b9fe36d6c5422838789b44"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/items/ItemWrapper.kt",
+      "sha256": "fca3d169e4e124eb800e18189257e65396b0e619701dd3b5ee4e632d3ee0839b"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/items/attributes/NotACauldron.kt",
+      "sha256": "9a5a7fa6f64fb1e7e2486a0b5d987a1ebf50087a2e0040b81bd56848aeacecf8"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/items/attributes/NotAHopper.kt",
+      "sha256": "4497d749dfa64f035a30a12ca4d4c982c933536c25c74b584ffe89307cef8391"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/items/attributes/NotAnAnvil.kt",
+      "sha256": "b510ec81c6863b0ac6ef545a84dc1da314f27d5a05d08e204be8eb0bca86b7bb"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/items/groups/HiddenItemGroup.kt",
+      "sha256": "501a48196aad0514a887ae493045d64e3768fbad9d847db6667bf04e65e28bbd"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/AllocationPlanner.kt",
+      "sha256": "9dec3a0ddab75e540931bc589ecbb4f84cc3078d6bbae665853bc3118e266bb9"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/RandomRecipe.kt",
+      "sha256": "47915bca5b3cd85936ae7df0248488725a3087ffaf46a461c8631c5836dfc5aa"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/Recipe.kt",
+      "sha256": "5302f1c492defd1b9cd57e36f680749788e7f0c6da6bc6a73c45f27dcbe7acae"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/RecipeCrafting.kt",
+      "sha256": "a0dede237235d11f0562586be40683d33ad54ad28fe182f84904b6dbf0d04071"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/StandardRecipe.kt",
+      "sha256": "d8d958189703cedb9d753b54ab966ad79bfc998acc3e4308b5fccdf2ab6dee5c"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/choices/ExactChoice.kt",
+      "sha256": "04898fa7450f89823c714c42dbf3002b54305ebc49e100d1ce94a092a208698f"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/choices/MultipleChoice.kt",
+      "sha256": "01545aab78ce4b25d35e4ba0cd439203813bc271491fee76f15697c0f08c829e"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/choices/RecipeChoice.kt",
+      "sha256": "c70e3931a5d56a0e3f3fe03453aa271575324f07e6579d403f9f96851a3fb6a2"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/InfinityExpansion2EnergyCrafterRecipeLoader.kt",
+      "sha256": "8cb2ca6290136a972ba56cf3d2c3bd671a446114057928c35cef244b8c86aa45"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/InfinityExpansionRecipeLoader.kt",
+      "sha256": "15a3522a0577e1fdff883ef2c5ed49ed9a3bbde5de60606893244ea4286e8620"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/MultipleLoader.kt",
+      "sha256": "75bc1268cea3f2aaedeca2f1e986d36fee819b7d6a730ea5dcf4e279fc12ce91"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/RecipeLoader.kt",
+      "sha256": "763d911d6d5c60dee505a1c7906fb49c1453ebde739c2ae8de426eccceb9c16d"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/SlimefunDisplayRecipeLoader.kt",
+      "sha256": "fe9d69b7047faa56cf15e72426c5853ae43d163d6a327a704c991955f945cadd"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/SlimefunMultiblockRecipeLoader.kt",
+      "sha256": "c35d3eb18f06da566b52a9ac3ef562d7705bcd3ecfb1f6866f237be7bbab0686"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/loaders/VanillaRecipeLoader.kt",
+      "sha256": "e4539a2c9d151aa0220ed63b8ad51590f55e9ebe35f63d40af2e5ab701266c07"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/recipes/raw/RawRecipe.kt",
+      "sha256": "8e2e6915cac60d310d5d41ea7e7cdb2fe7eb72bc74834f1230c8968f71ca2a3e"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/services/ConfigService.kt",
+      "sha256": "9891273242536d30275c8000476cf88d010538932959470793e49c1215a9f51d"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/services/IntegrationService.kt",
+      "sha256": "14c364ae79b62317b51f8e81a343cf8db3b639c9a2b18ef833e931c63cf54124"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/core/services/LocalizationService.kt",
+      "sha256": "158ceb907a6099644048392b31a3bade7ae5d8b24fd10f9d534f12ea9734b340"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/groups/FMItemGroups.kt",
+      "sha256": "82414d259b5053a4b05e7f1c612e5b9f77df29e8520cbf27f31dfc70b9165141"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/FMItems.kt",
+      "sha256": "8d2675d0bea954802cda348e78401d9b7ea241fd7589daece08dd7a34df7764c"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/base/BaseFastMachine.kt",
+      "sha256": "a2748aefb1028d65199e5b6af2d63c3c095b506cead00ea00ab40cd3a035f18c"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/base/BasicFastMachine.kt",
+      "sha256": "fc1ef3a34c40809cbacdecd6cc6d97495a0eb8f00bc8ae0b0d1fb7ee743c694d"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/base/FastMachineCache.kt",
+      "sha256": "deaf581ca33890ed4b1748edfa434c459c47b9752b5629c1e7f240ab81586b01"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion/FastInfinityWorkbench.kt",
+      "sha256": "8ddb72cf2cd2a284b4e0fdbc459162ed1e6f3c396c031bd82b267110c125d305"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion/FastMobDataInfuser.kt",
+      "sha256": "d8059d494633289f0c1e3e4122cd29c4ac3448732f19daab1d2f13cd03f743aa"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion2/FastInfinityWorkbench2.kt",
+      "sha256": "ec4f01f0e4b21c192ee15a5020a4ebf68daed0acebe30fda15d1d59fe5c540f6"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion2/FastMobDataInfuser2.kt",
+      "sha256": "46937117b03e57448425eb67907a322a89137a44f91d5eb8fc9b249ca3228ff3"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimeframe/FastSlimeFrameFoundry.kt",
+      "sha256": "93c70405b3508b25c7f80a0942e77acd28cee5e74a34af1b3a87917bfa2df79e"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastAncientAltar.kt",
+      "sha256": "3d907ac769abd4f2f75aac4b81a6c2a20a29bcd8629b44b3289ff7a27b22456d"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastArmorForge.kt",
+      "sha256": "f20d1e6bab9c155a80353a0a3726bea7e67821b432a757fc3a255c269b266636"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastComposter.kt",
+      "sha256": "ee215f60c97455617bfe949d8517fce305a7c95c57b9ad8d3ff7f89865e6aafd"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastCompressor.kt",
+      "sha256": "175245bb5215be91f124d908152f3f0137525399fefe07535bf650d0dc8bc945"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastEnhancedCraftingTable.kt",
+      "sha256": "c68969b580e5a6859533661620785e4ebe27f7dd346540ccdfe50000951ea6c6"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastGrindStone.kt",
+      "sha256": "f1819fd797611cc3364ee221728feca9f2340df8dac17a5e4ddb814bc08089ec"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastJuicer.kt",
+      "sha256": "f57eae103ea73d3a12bfea229be6cf3b820ec5da899a7a3ebcbc3d7f91521266"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastMagicWorkbench.kt",
+      "sha256": "76e9c8a66e82bad55d0632bc88f72970fab22979cec42703ae400d7de2e3033e"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastOreCrusher.kt",
+      "sha256": "c11feb176c6cd7c44b2c7938cf23690a21c3d1386c5ee958508b3f5fc495ffce"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastOreWasher.kt",
+      "sha256": "98148b4b3c06849f5edaf8b79fc25ceba956bcebd38143c0f490888a23bfc5c0"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastPanningMachine.kt",
+      "sha256": "abc58b8249240f1accab6304c798a7630bc07740158e2131afa3964cd818c52a"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastPressureChamber.kt",
+      "sha256": "a72f6c90a506cabab2228bcefbf0bc6a604884cbf9d2b889d001194049b9a69d"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastSmeltery.kt",
+      "sha256": "f51a72d676be95c91d4524715f1a07648d47362bd8886ec825e6a0b7769c0097"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastTableSaw.kt",
+      "sha256": "d388775201b0b075945a4adde0a826b2326bf84d063d38d92a28a9b2d2d4b3b2"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/vanilla/FastCraftingTable.kt",
+      "sha256": "7ef3503ff4188762438fc75006f2797c61e4f94392397c89a420c8713f9c5b69"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/vanilla/FastFurnace.kt",
+      "sha256": "c4a95e6c83b8b684e19411378cd09867680cb510c5f5da0b9aad62ed102d5869"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/materials/StackedAncientPedestal.kt",
+      "sha256": "a7c7a119ef5fbe4e667704526ae517d595b94e389e5e83aec35ae69d0209e704"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/CauldronListener.kt",
+      "sha256": "6620d13f45b9e1a2348b6d8122cbb98ef5acbd4ede83575aa60aea52c1c9f457"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/GravityListener.kt",
+      "sha256": "334cca6072c79b378271f6ac8c7866e8460edb729c88228665ad63b7ef2eecff"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/HopperListener.kt",
+      "sha256": "30849f78d98896ba57ca382d604fbfd1900b9bf3d0d62f879ec7b30400a7d263"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/PlayerProfileListener.kt",
+      "sha256": "e18006ad109639104b7d396f03a092ddecda01b9c5cec9340bab74fa1311ed23"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/SlimefunRegistryListener.kt",
+      "sha256": "d0e517c50f81031970a3e50704d2acca0efb903249358734d8f618386d830dc0"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/TranslationListener.kt",
+      "sha256": "0844a073d76c417173dee094ff805f4e7bc7cc81569bd059c8db2320040f1818"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/setup/ResearchSetup.kt",
+      "sha256": "7da5628761d3c80f2217572cf394480a80d7983548e99331af9c33ea4d4136c0"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/implementation/tasks/FastMachineTickingTask.kt",
+      "sha256": "81415df67ef2ff2ac46bba09312419793c083016ec777a6d7fd4dd4a6d90bbc0"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/unified/FastMachinesAssets.kt",
+      "sha256": "f0c897c842f3cf1f41a8fb822e1bc06569a5655a9025e928add3864501ee46ef"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/unified/FastMachinesIntegrationListener.kt",
+      "sha256": "7e0782d84774851116cab39d0e8ee7edcbc80afa984c88d3786b55f4fde85561"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/unified/FastMachinesLifecycle.kt",
+      "sha256": "a5eff2fad4309fd2e1f61d19c30e2cc67fcc74383c80af37bc804774b6e4c8b0"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/unified/FastMachinesMessages.kt",
+      "sha256": "3cb270eabbe7bc9b938c82a338e629311fadfafe3a1d503edc4c27d6c6fab0dd"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/unified/FastMachinesScheduler.kt",
+      "sha256": "1de0dee7ed8f7b536b1c9a96adbc033ff20ce6ddffe6243fade7d7921696b826"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/utils/FileUtils.kt",
+      "sha256": "f29fc71d24634d880ae6adc31030aa2f25a9c97930c3b6fcd8af1aec3bf8a70d"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/utils/GeneralExt.kt",
+      "sha256": "e998c52da6443e89a40a640455f53300d95c9a07f7779e53af0d5d652c8f2453"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/utils/MachineUtils.kt",
+      "sha256": "07fc7666ffa3c058257ca60ab1088dc9846d9e9ea8d903d49c7ad675c1f916b0"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/utils/RecipeChoiceExt.kt",
+      "sha256": "adad3fca6e2d37a12380dafbf660f725d1e2b0ce2d3fff1b07562f7a6a8e5cdc"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/utils/constants/HeadTexture.kt",
+      "sha256": "02f5da7f6fabb5e2c940f78b52479e021ecf0da05192ba1332e3bbce8470936e"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/utils/constants/Keys.kt",
+      "sha256": "57b0001c56f73e1af9d560961694b952fb7a6542ae76eb5d9995b49c1f688150"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/utils/items/GuiItems.kt",
+      "sha256": "4cca00ec317134d6e8a358ea194590c1945ef3e937ae72e78e73387f0a3627de"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/utils/items/ItemExt.kt",
+      "sha256": "3dd7789c8f6326b370495fa2e34f760373a01fb3adb1669ae494269a112d291d"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/utils/items/RecipeExt.kt",
+      "sha256": "95cfec91a0e111ea369e3d8600622e15b2e90d29c23db4026bcc853a36c640e1"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/utils/items/SlimefunItemExt.kt",
+      "sha256": "1d5f7f1c452387336ab3afcb88aa69415d41e27221da4cdc74e014034aa660f1"
+    },
+    {
+      "path": "src/main/kotlin/net/guizhanss/fastmachines/utils/items/builder/SlimefunItemBuilder.kt",
+      "sha256": "bac19482f7fe176c6ac168aa958cc093c72b07c2f9fba4077a5da41e436cb86e"
+    },
+    {
+      "path": "src/main/resources/unified/addons/fastmachines/COPYING-GPLv3",
+      "sha256": "a373b145cfe3a3de3ecdfd688e333f72ef3b9cf6d9672742d111190a1b11e2a2"
+    },
+    {
+      "path": "src/main/resources/unified/addons/fastmachines/config.yml",
+      "sha256": "577077162ac375c77b256b8e76b9dff1f400d87a52719e4855b3586a0c471f88"
+    },
+    {
+      "path": "src/main/resources/unified/addons/fastmachines/item-ids-1.0.4.txt",
+      "sha256": "e4200be2dae5ac1f3c2afcdc6c2e7f4efc8438d786ca13d9ffe9246f5e416960"
+    },
+    {
+      "path": "src/main/resources/unified/addons/fastmachines/lang/en-US.yml",
+      "sha256": "7d6ec760be930203008df53e4bdee765725813f8d2640a731284cd0f247eb932"
+    },
+    {
+      "path": "src/main/resources/unified/addons/fastmachines/lang/hu.yml",
+      "sha256": "606941fc97393a822241a302c27e3299914fb381097410ef278e2ce35c3996be"
+    },
+    {
+      "path": "src/main/resources/unified/addons/fastmachines/lang/ja.yml",
+      "sha256": "5950b9219bb33ceeff58402c4287df0cdd1cb9fe0b399e102f870d2b0d3c1877"
+    },
+    {
+      "path": "src/main/resources/unified/addons/fastmachines/lang/vi.yml",
+      "sha256": "fb5609fc107b32614698dc29dc34c5f212a88a67d55cb266843ec3f620b4fa94"
+    },
+    {
+      "path": "src/main/resources/unified/addons/fastmachines/lang/zh-Hans.yml",
+      "sha256": "b1904bf99583ba223c098a4f8083ffdb9e60bf29ef860a4b8155b775dc2a66c7"
+    },
+    {
+      "path": "src/main/resources/unified/addons/fastmachines/lang/zh-Hant.yml",
+      "sha256": "eac87d594104c8b0d3a5db597518c4bfc9f8ecdafe8bf8fe3695e2c918ac3304"
+    },
+    {
+      "path": "src/main/resources/unified/addons/fastmachines/plugin.yml",
+      "sha256": "379af02b7f8b961073c714cca1d6f26b0df529132ac2407454c8ed47a417a68d"
+    },
+    {
+      "path": "src/test/kotlin/net/guizhanss/fastmachines/core/recipes/RecipeCraftingTest.kt",
+      "sha256": "bf17e8166c7d9df830ca18db0996caf0e1c0e950218bb66c6872b3c507fc72df"
+    },
+    {
+      "path": "src/test/kotlin/net/guizhanss/fastmachines/unified/FastMachinesLifecycleTest.kt",
+      "sha256": "8a16620e7ee597bebe7f047d5ee03d91a83de4c85550cd209e9d455ec5573fb6"
+    },
+    {
+      "path": "verify-runtime-adapter.py",
+      "sha256": "ad640486747bb11b8f1cae54e057d9666b38fd78576de5e960d4a1000b2bffe1"
+    },
+    {
+      "path": "verify-staged-source.py",
+      "sha256": "524b35e08d5de1edbdaab0a26b33d1f6aaee9b830c68ee9aa92137327e08dadd"
+    }
+  ],
+  "test_kotlin_files": 1
+}

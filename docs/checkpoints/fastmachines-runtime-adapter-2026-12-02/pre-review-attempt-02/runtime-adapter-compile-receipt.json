@@ -1,0 +1,622 @@
+{
+  "activation_enabled": false,
+  "added_kotlin_sources": 5,
+  "artifact_built": false,
+  "compile_status": "passed",
+  "compiled_class_count": 141,
+  "compiled_classes": [
+    {
+      "path": "net/guizhanss/fastmachines/FastMachines$Companion.class",
+      "sha256": "3a9bcdc43591b397b064fc34083bf4ab9b717adca2c147783c8906179d761cd9"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/FastMachines.class",
+      "sha256": "c0101b230648485d3d01e6502b7236e60d43fb8cc47a0e1b035f5fed6366ae38"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/FMRegistry.class",
+      "sha256": "ce5d66d545e3a5d5308a5a74d5e7866f3342de28d307fbd9df2b8c19fbc0f3ff"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/items/ItemWrapper$Companion.class",
+      "sha256": "6c4b2f0e38a951873b34b14fe6065b196566a2de0932837e52662454512cdc98"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/items/ItemWrapper.class",
+      "sha256": "9d51a8095e48377af892a42a9fbbc7d37f6a36fc79117090f7d067148411e43c"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/items/attributes/NotACauldron.class",
+      "sha256": "2e67afc1bf0b8b2ddd04f36bf42fac7a7040ea12afd784e01d98293e25332ad0"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/items/attributes/NotAHopper.class",
+      "sha256": "15506a0a4590bf1accf236430ef82bfa471fd1414506e58f37bbb82af64eb26f"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/items/attributes/NotAnAnvil.class",
+      "sha256": "dec6cc7e97d1121e7967ddaa493837eac26cd3a85fcd0bcfc6f362ae39d2261c"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/items/groups/HiddenItemGroup.class",
+      "sha256": "a4bd34105bd4972850c2c9689ecb299b178f5b89949457bc9c57cd2dc8000832"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/AllocationPlannerKt.class",
+      "sha256": "cdffcec0d9e140c8cba3d91f68605016cd52018febd70f207021ed3e33452727"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/AllocationRequirement.class",
+      "sha256": "0a1608113e5aebdf08e3c99ec495d5139c26348ddaefd25a0101e6541975fc72"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/FlowGraph$Edge.class",
+      "sha256": "4ac35923e31feaa88de51e862e93fa1bedcde18fedf6d39345e65bec2dc588f0"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/FlowGraph.class",
+      "sha256": "0770e36fcb4b10b4163e809fb35121d46ca3398c114137ce714d472eccecada7"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/RandomRecipe.class",
+      "sha256": "d197d49a17ae6ea3991c005b6e690a49eca90b28839dd615c043551390c5dce8"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/Recipe.class",
+      "sha256": "b960dde9d8b36a408d5bb170b2745afc93a4f2035916511bf290200a119e843b"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/RecipeCraftingKt.class",
+      "sha256": "335cd9be723bd4a73a8aaae0ffa7bbc022d0663dc284325e05320316ebf7fefc"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/StandardRecipe.class",
+      "sha256": "24b0d206eae0a34776ba566dba9006eceb24361f6002a6852b167e500dee1593"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/choices/ExactChoice.class",
+      "sha256": "5194dd01ac10461461394bc73b8be2f3ca3bd0bf22376fb4700bba5620108e48"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/choices/MultipleChoice.class",
+      "sha256": "bb881b3daebb9585d94cc15a2e1b1d0a4230a52551c5d268c41543cc00634459"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/choices/RecipeChoice.class",
+      "sha256": "799ad3e837bba57c3f2806838458950bae5a61edffba068b0090492228497f94"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/loaders/InfinityExpansion2EnergyCrafterRecipeLoader.class",
+      "sha256": "54c7781e49bd524e6d328141cfb16a9a37059ec2d414b20a967ac0dd4efc29bd"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/loaders/InfinityExpansionRecipeLoader.class",
+      "sha256": "c93214e79ebc22021c1417b3de5c8d4db91e2da32c7bd6e8d9f04ea263f3fc50"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/loaders/MultipleLoader.class",
+      "sha256": "361cf02bf045e7b2ee18c071007fb63997985b20a5b27ba0572538dc40f7b92f"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/loaders/RecipeLoader$sortRecipes$$inlined$compareBy$1.class",
+      "sha256": "7c9a1d5b94d071a61632d74cb0381639531a0bd11af86c964c1843ec1dd0ba86"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/loaders/RecipeLoader.class",
+      "sha256": "15a24313e10c23ae34950cdf72974b9db6e0a73cb5afa369eaedc63d4673dd43"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/loaders/SlimefunDisplayRecipeLoader.class",
+      "sha256": "51a10336244014f2a9fb56888339ce5e7fa3abd4057af34d1b1ae98c5f412ce6"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/loaders/SlimefunMultiblockRecipeLoader.class",
+      "sha256": "7d9de91a6857209bac50a6454e1f05d6252d14d643338ba64a1455a772c97ab9"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/loaders/VanillaRecipeLoader.class",
+      "sha256": "2b77c19b9e4d897089715d085dc57f437cef80164216bc6d9aefb76090057bb5"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/recipes/raw/RawRecipe.class",
+      "sha256": "11e8bd7c048d9823cc95a6b4a1d62691b4ac7b563e83e70ed063d6c84fa21f34"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/services/ConfigService.class",
+      "sha256": "c1f85c94f9a59e35e883d793e177d6cdf5a679b55af3b3b6ca35e46752c1405c"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/services/IntegrationService.class",
+      "sha256": "21b1ba2e8c4d092a211d5db7d4207af32d7f2ade9f9042c96039e05fe3c2ace5"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/services/LocalizationService$Companion.class",
+      "sha256": "1669b57f142be1b9ea0336ddd230638c5dd206ebf4e28814076172bad41c93ad"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/core/services/LocalizationService.class",
+      "sha256": "71cbae1a032c1c9b05e8f9357a356b1e7a14ab8a9c0b0dc47f4aadbd4df5d4ba"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/groups/FMItemGroups.class",
+      "sha256": "aea758ef076afdbbd3f478ad7672d00366c8ed85537639c711a53f7307483b63"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$1$1.class",
+      "sha256": "24fc70b25c4255106d55278aeff0c3427eec831558c48eec104eb5de779264f3"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$1.class",
+      "sha256": "63e09d90a7fb90642d7a5153464741dd4d1477017905feecf1cd4e5a4d6529d3"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$10$1.class",
+      "sha256": "3da0034eb5faca4aff11fbefe4bd55ef0c9f3bced84d1a1954f37f8cb7d1f199"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$10.class",
+      "sha256": "74378d03df23bd7639c9cf12b070c5618c0fe05d49651743576a3227c5eb1eca"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$11$1.class",
+      "sha256": "adb70908f472cde47c1d302eba5359557833bccac0564f278d91cdd8b83fe38e"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$11.class",
+      "sha256": "e226f7750d629bb04e1bcb8294e4c557b6b9723f31f4f014cca34d8485c5eda5"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$12$1.class",
+      "sha256": "5946f22076f97e4fad1c6892654dfb4af551ceaee78f21d9d08f01f5d6887efb"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$12.class",
+      "sha256": "cc368b1707f0d0e4334b93eb7ebbae51d2a4c7a6227b2f052d24e086cf787eb5"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$13$1.class",
+      "sha256": "7ef96369d6b646a6468cedf58dcbe1b8ecd88e06f79e7cc4743574743553ce6e"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$13.class",
+      "sha256": "59fc2b9c54da8f1b4897f53c529acaf146ff69d5de14f1e1d232ba6290257a04"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$14$1.class",
+      "sha256": "dc83b04dac92f9600f60ed5f6ed9ed9298c23b50a817f3b71f3a16f6f24253b4"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$14.class",
+      "sha256": "2dd5fa7a700e1c41724a964273819ad2247850ffa5ed56eb8b35879d9f6358bb"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$15$1.class",
+      "sha256": "d2636ec30599da12010f6e9f7ed775e116d9d3a4e57866e725c8867e437b9b53"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$15.class",
+      "sha256": "45211eb4900d9d98a8dbf8f29f93a68edec28424986b4022e1e4ed0ccca38242"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$16$1.class",
+      "sha256": "f1cbe03f1f36688eca32400c39c3c7384cda2dcbc152130b1753a256b3b90855"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$16.class",
+      "sha256": "b352f1cc7095bd84dfc0617f866330c75cf699e130817a465e6572da48513506"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$17$1.class",
+      "sha256": "783ea5cc608a5683105ac3b38e9e7c74ec2029e862f824a6148815bc3efbc4f1"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$17.class",
+      "sha256": "d9840bf69ccb2669a531c2a2c2a476f0f8e04f7a1fffb7629323085b449164bb"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$18$1.class",
+      "sha256": "4a016639f716b115e95f221ae8b99f487f99567c97a634807536bdbaa0586629"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$18.class",
+      "sha256": "8b732111959270b6e9d988a102a585cc0b9453e193431c6d7fa78dc14eb4a816"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$19$1.class",
+      "sha256": "6a9e457d8dbc07cee1316384df56fee6b75050aa3ce0507dda010c39d759bd0a"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$19.class",
+      "sha256": "38960fa3b57c105d8eb72ab63b2260c6dde11dd8110504473db396929bd0ff7e"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$2$1.class",
+      "sha256": "a6aac037c4e0ae26320b87998dd091f30113bdaef0e33098c256848f6e5017a7"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$2.class",
+      "sha256": "b1f6c3880d1363dd186eec8603fe2ecb89aaf1cc5397fcf28676589b5a5c2743"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$20$1.class",
+      "sha256": "8287a705bee4454b94bb100c150ac839842e062d1890ae0d84a77b5ece267014"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$20.class",
+      "sha256": "6d388f2c73860e45af9ef69a64e236a3ae96d15d50acdd738b11745d50828644"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$21$1.class",
+      "sha256": "58686c852d7fbbc788805920f0e9ecacd9d895981ecf3ff2b5672f68f28180ca"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$21.class",
+      "sha256": "ed0015029348d0e4e7dd5358bf7871112025abced4ab030ac169cb9588b56534"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$22$1.class",
+      "sha256": "0578ecde35842a326ad4e24ae1f8e7eca4b601877e4151109d27779a26d210f2"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$22.class",
+      "sha256": "0faf1f244591118e8afad46fbce606d39c7e459fba23a12ebd978fe55885f603"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$23$1.class",
+      "sha256": "c214d38f63e5acf612c8ea5c79253b3c68c7955934cb1a123e34a412118a7f7e"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$23.class",
+      "sha256": "dc21af42071ef39577707872ef495ba40d8f36883026d4b336813217e7e5d69d"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$24$1.class",
+      "sha256": "6e06b6d6b2716b1f447a568f35d1dbcd983c98df1cadee1bc2bae96f77cd3752"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$24.class",
+      "sha256": "781ba3f290c7827244f60ae6174b153e441c1c09678df5d17dbd2fb41f9bc933"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$3$1.class",
+      "sha256": "c9e2588b7452eb7be2018913dbe0a9f4a4c584ff070735feba74afcf25a10b9c"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$3.class",
+      "sha256": "fdb9acc1d7127d49f5548d4128190a54ae8dac527b5d1209bbf98e87a92c1721"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$4$1.class",
+      "sha256": "c4f897d341c15897c0645044c12339bdf25d23368a3c0c503928449a76f1d70a"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$4.class",
+      "sha256": "985c448807627a3b66ca18fa1311c56e77651a7c430e71a1dbd832fca7f2375b"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$5$1.class",
+      "sha256": "0a3c5ae64a8b687dcc6f8af7fcfa848dbab254afa752a99d31eb1b980499f79c"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$5.class",
+      "sha256": "4581e801ed42a7eac87bda5f48022a99cc328618ba04040cf9b1529836db6074"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$6$1.class",
+      "sha256": "d7d69e7b7612cad95c98b1d9aff94a81d50d461f09c05477151ca2acb4cfbc09"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$6.class",
+      "sha256": "26dff86fd679f9d23ddb6f254b1727601bdb563a38dcf310283eeaae9ef01a2b"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$7$1.class",
+      "sha256": "5986f9ec30a4c14523ef34f1e336f2e6916677202a7557d87777f55edb860126"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$7.class",
+      "sha256": "252311ec8c455584afa1d3da966f0dfe1fe6227fb675583a687cdcd52339a892"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$8$1.class",
+      "sha256": "4981e86dc11c31b12665d8aa6b5864561795f26a329260e53bc7a42f1e0bd4e5"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$8.class",
+      "sha256": "e01dde2967c174b9c896be5239873c5680770d3a099b4dc4856b1a6db3e38cb0"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$9$1.class",
+      "sha256": "d1041d89ac7a8c86733348adadf12528b7364928207b714fb224d8422763aa13"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$9.class",
+      "sha256": "0223bc89df82e5a09984f2b0716b803fda1ac6671cac540e0cf7ba7039e0eb30"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/FMItems.class",
+      "sha256": "40f4f8614c8576ffdabc7bed5914b42d7b6c8e1a02fcf4360701e4bfc036fbba"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/base/BaseFastMachine$Companion.class",
+      "sha256": "d593e04d90ad000916f2cdbcb94e1f769b018915cac25091184318e8013ce4d5"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/base/BaseFastMachine.class",
+      "sha256": "b0f9674d607761310e23f1c16bfc8ce07d142236160bb39dc7abd62536f0b72b"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/base/BasicFastMachine.class",
+      "sha256": "02792b94e010638b4533434c6c9386f59bc8888b493babd3a0760fb1faabda68"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/base/FastMachineCache.class",
+      "sha256": "0d22e937ab3b37c4b7c7a2a75b9831904548913b9d9a8a67f0852026262d7ad8"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion/FastInfinityWorkbench.class",
+      "sha256": "fc1d3761ff4ba2776232f45b4296e1380b271a80192f393dee12d434a50f1fa3"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion/FastMobDataInfuser.class",
+      "sha256": "bb426ee4ea696ffa5750d2731e5426faea90eea1e31d3dfe9fb49cfd032c06cb"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion2/FastInfinityWorkbench2.class",
+      "sha256": "9b08e4b8f2ce5ea670f7220c41d046ab3bde17718c2fd852fdf76da12539e471"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion2/FastMobDataInfuser2.class",
+      "sha256": "4e5a90bf07d2422f9f8519576ccc1cfe097448afc4e79e15953d0962465d5ea9"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/slimeframe/FastSlimeFrameFoundry.class",
+      "sha256": "9555b839fd16a8f5397cb936eee47672f4b583ad9b1ed36fee167a47a2755988"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastAncientAltar$recipeLoader$1.class",
+      "sha256": "d09c9f15eee7b11c41b1d9f7015d79f61d4593bca65bded6f051ac30fa664430"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastAncientAltar.class",
+      "sha256": "370b79e6922c159ac785d2f931b073a3e1ac39efff084dd272a971171ad1cf09"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastArmorForge.class",
+      "sha256": "03d9cf7dac3e589418a21401b2cbde2fd0a6632c29f7b659422237730954c75b"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastComposter.class",
+      "sha256": "9a52f99971a3701b0bb709be9753250634c2ed8c3f7ddbac7f7563334694f886"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastCompressor.class",
+      "sha256": "bc262c03351daf052d4d33a53e00b14b79061df833d1976dba264c2e1e98e0db"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastEnhancedCraftingTable.class",
+      "sha256": "5aeaa6d727facce8891abb0d9646de20021af2d35f5ac88822115413111f6ef3"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastGrindStone.class",
+      "sha256": "3cc79d419c5636dd63a648f91b0527c3c13861323c8df35bc6d84fae81d217e4"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastJuicer.class",
+      "sha256": "e07045abae7bf862fcb04c503970648121866afa536e2783dd42f2b1c3837b62"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastMagicWorkbench.class",
+      "sha256": "2885ce7c1ba62859a3dce827eb1bc610bce9ec5a9a61d01b838240b0943c7f0f"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastOreCrusher.class",
+      "sha256": "9d993c48cb1dfa2b9965694ade580037f341ec9c43516b6ff157cd85472a0723"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastOreWasher.class",
+      "sha256": "430ca01fcd9a0cf716c30c8b5a0c2608861ae358329c3474d6c334640b39b936"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastPanningMachine.class",
+      "sha256": "8911d713d093b39d31394ece10ae6d16961a81fec7627db022b071d620068642"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastPressureChamber.class",
+      "sha256": "875b5dd039ea1e2fe9fd3c76c9c74a03ff03c4bbb50bfb6aac847ad8be0a8be2"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastSmeltery.class",
+      "sha256": "322a295fa75d39b072aefa52f73a05a9537fa0222c824467b88f10b388298424"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastTableSaw.class",
+      "sha256": "71ea6398cd63ac4c3105471d64b96d9a093ff2a4495f0ccf6038242f83961389"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/vanilla/FastCraftingTable.class",
+      "sha256": "69ae79dabc49362ad200cb3e9d498893f965a27cd0c714cc5b38d7b352801d14"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/machines/vanilla/FastFurnace.class",
+      "sha256": "316094abefb30df0d288e0dbaee3307a64f473f26b97d88457d06a416967bd25"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/items/materials/StackedAncientPedestal.class",
+      "sha256": "ddaf761c2b198bad0a1e81e694bf4f1a2b1195cc33fdf39518e1345075316b01"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/listeners/CauldronListener.class",
+      "sha256": "3c4661e618c14ad3299a0e7db6f1fb74adc22dc25ceaac9fd05a62dc65122540"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/listeners/GravityListener.class",
+      "sha256": "2d9bddd08514032d715046e1cc12c1206abcdc5c4c82b7591b6506d9a2d2a561"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/listeners/HopperListener.class",
+      "sha256": "497d2921a02aff3ce48ae2ea2bf32971cb95f21c6dd43d310a714af10afc7a21"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/listeners/PlayerProfileListener.class",
+      "sha256": "1b6fe3c7081397f1c3987cb3c3ee6a66a9af6d3cc3371cace3e43469816b0e7d"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/listeners/SlimefunRegistryListener.class",
+      "sha256": "7d7d2e314587c66f11e57be2853f9d9499bc8ce772e71a43709baf19c503eb37"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/listeners/TranslationListener.class",
+      "sha256": "5480ae6fdc81753fa1df2d83fea739e46edc90bac96ea86629c02435487e862a"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/setup/ResearchSetup.class",
+      "sha256": "96eea485568e92655d5e80dbf4a753e6b99c12ba33ffd08838f1cc0618cec341"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/implementation/tasks/FastMachineTickingTask.class",
+      "sha256": "fd9fc4cb14904bbcc819e6b4e4eca90afb48d2a0d5604ad4c6ed77b6423b38f5"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/unified/FastMachinesAssets.class",
+      "sha256": "17e13de87541fe840c04240c9f3d1c47a93b5e281b5749e8cc4dbb0b9decdb79"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/unified/FastMachinesIntegrationListener.class",
+      "sha256": "1fbcb0202fcbaca349809b02f5b9d5cf299828b7e7da3bb3c2a660cb53fc39a3"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/unified/FastMachinesLifecycle$OwnedResource.class",
+      "sha256": "54b947457d293ee6eb5881314086d38fa90c47df0083d83cb4ae5e104952a10f"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/unified/FastMachinesLifecycle$State.class",
+      "sha256": "c56896d30917d04091edd06255d8cc69625bba4129b7ee23735ac3cb5f072b04"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/unified/FastMachinesLifecycle.class",
+      "sha256": "6af8ed96b7c1107fedc5cccbda83df7a0c2e37126cc3fe638709609e36274897"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/unified/FastMachinesMessages.class",
+      "sha256": "59fccd51c3073cc2628f4d7ae9a46c991de5b1bc351d1a7a68b876b6d7bc8400"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/unified/FastMachinesPrimaryConfig.class",
+      "sha256": "bc9892f4b8f34f65d5c9ab89a2ddb073032022c316f024bc8b4fdaf343efb08e"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/unified/FastMachinesScheduler.class",
+      "sha256": "8e52e8ec7721883254f79c20867f003e55e77beebd9b238341f36a736d084577"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/utils/FileUtilsKt.class",
+      "sha256": "6122efd0bfa823a03f07872660c75f30e14e24f502124b95748d9748562b2979"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/utils/GeneralExtKt.class",
+      "sha256": "abb3946e9a9269ebf64a2a7b3910f27294e77e959b253b33106449a7d9985299"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/utils/MachineUtilsKt.class",
+      "sha256": "8acae6b62b3b46ba8d5b46967c7546c8e34575f2e0ce761f9c4d7a4384459e12"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/utils/RecipeChoiceExtKt.class",
+      "sha256": "e4ceba3dd702e04097721dff12d66985add2340f1d50165e00703eb59bd67e92"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/utils/constants/HeadTexture.class",
+      "sha256": "4407790aa8ebd502af33e1196a81220207e90f9538f01851be8b17ebd70c53b5"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/utils/constants/Keys.class",
+      "sha256": "94090dddb25117239c0a09bf39a3cad39ecd3264c76db8a48377e977341c53e0"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/utils/constants/KeysKt.class",
+      "sha256": "b28e37d107d8a73a40513ee389f896799764c01684704a992aee92d80c8ee9f0"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/utils/items/GuiItemsKt.class",
+      "sha256": "cb7729606feff9a86ec2e207fbce9880f0dd1b910e94088ecc1135faa3b28ac3"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/utils/items/ItemExtKt.class",
+      "sha256": "a9e82c4ac3b74959e2c62ccabeaecda516ac37345ae3f307d9c429cf85c742a6"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/utils/items/RecipeExtKt.class",
+      "sha256": "6ee7f3207dc1f45b319fbd8c714ab73130696e05004d786e59a3b809a56c8c52"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/utils/items/SlimefunItemExtKt.class",
+      "sha256": "dbcee47e79f6dfc6aa92ddbb3d4732be4060af6fd31c5aa293c77de44d301edc"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/utils/items/builder/SlimefunItemBuilder.class",
+      "sha256": "7234f854d79d5522b664a43ef3614aaa742ecd790dc8f23ed927f12a216505f3"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/utils/items/builder/SlimefunItemBuilderKt$buildSlimefunItem$1$1.class",
+      "sha256": "e1df9dc13f6b254daad82bd828228b9e16609e32fd404ecd1bf773df91d68b56"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/utils/items/builder/SlimefunItemBuilderKt$buildSlimefunItem$1.class",
+      "sha256": "bc4b9b211db13b11edc76c23aefac0d2b19ef5e4964cd2c3ab7adab9eda76bbf"
+    },
+    {
+      "path": "net/guizhanss/fastmachines/utils/items/builder/SlimefunItemBuilderKt.class",
+      "sha256": "b51895b661b521370df23eb60256f3073f50ec9be263504ecc1c00406cd82788"
+    }
+  ],
+  "compiler_receipt_sha256": "b4af17a80ddf91222ac6c50bcdf6da3d559f55de77a68697c8b1d96fe96b500e",
+  "facade_class_sha256": "c0101b230648485d3d01e6502b7236e60d43fb8cc47a0e1b035f5fed6366ae38",
+  "facade_interfaces": [
+    "io/github/thebusybiscuit/slimefun4/api/SlimefunAddon",
+    "java/lang/AutoCloseable"
+  ],
+  "facade_superclass": "java/lang/Object",
+  "java_release": 25,
+  "lifecycle_tests": {
+    "failed": 0,
+    "names": [
+      "cleanup continues after failure and preserves startup exception()",
+      "closed scope rejects registration restart and queued callbacks()",
+      "detaching a provider releases its listener exactly once()",
+      "lifecycle changes require the owning server thread()",
+      "reentrant close during startup cannot publish a running module()",
+      "startup failure closes only owned resources and keeps original failure()"
+    ],
+    "passed": 6,
+    "skipped": 0,
+    "xml_sha256": "3c1902a9990a9bfaabb9e65a96b63110be7c138c01ea15f3c55b7f9d868d493f"
+  },
+  "module": "fastmachines",
+  "runtime_qualified": false,
+  "runtime_registered": false,
+  "schema": 1,
+  "shared_source_pins": {
+    "core": "f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8",
+    "infinityexpansion2": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
+    "java_release": 25,
+    "kotlin_compiler": "2.3.21",
+    "paper_api_selector": "26.3.build.+"
+  },
+  "source_pin": "695ac4e5a8a0b3dcfc114c97b6a4f43c6254d1b6",
+  "source_receipt_sha256": "e72c59aec3a0b723dd860e0b93f97cf5aa5a2d112e3445a708e152acb613390f",
+  "stage": "shared-host-adapter-compile-only",
+  "upstream_allocation_tests": {
+    "failed": 0,
+    "names": [
+      "alternative stacks combine for one ingredient",
+      "insufficient overlapping items are rejected",
+      "mixed alternatives are allocated without duplication",
+      "multiple crafts produce an exact plan"
+    ],
+    "passed": 4,
+    "skipped": 0,
+    "xml_sha256": "8c6f41acf48ee5ea36fa4d2941ff800e15b6b48d35030c549ceb1286c287b28d"
+  },
+  "upstream_kotlin_sources": 72
+}

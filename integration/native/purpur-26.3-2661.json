@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "platform": "purpur",
+  "minecraft": "26.3",
+  "build": 2661,
+  "java": 25,
+  "name": "purpur-26.3-2661.jar",
+  "url": "https://api.purpurmc.org/v2/purpur/26.3/2661/download",
+  "metadata_url": "https://api.purpurmc.org/v2/purpur/26.3/2661",
+  "metadata_sha256": "6e5fb5508f72a39bbffe2dafcc82315515d206e8018c94d94c941655f0bfd290",
+  "md5": "555bf273fec88a7d0912c4de918b1f3f",
+  "sha256": "2497b774580107ff0b9bc14fed86e87282162f9971fdaa3dd6836304b03dbcc5",
+  "sha256_origin": "Computed from the official HTTPS download after matching the publisher's MD5; the API does not publish SHA-256.",
+  "size": 58186754,
+  "source_commit": "86a804a61427a8a194a52971a4bdcf78f908450a",
+  "observed_utc": "2026-12-02",
+  "scope": "Isolated native Purpur bootstrap, IE2 registration and same-world restart only; not full runtime qualification."
+}

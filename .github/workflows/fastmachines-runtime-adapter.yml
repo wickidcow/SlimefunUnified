@@ -1,0 +1,68 @@
+name: FastMachines shared-host adapter compile (experimental)
+on:
+  push:
+    branches: [main, 'integration/fastmachines-*']
+  pull_request:
+    paths:
+      - 'scripts/**'
+      - 'src/**'
+      - 'overlay/**'
+      - 'licenses/**'
+      - 'upstream/**'
+      - 'integration/**'
+      - 'tests/**'
+      - 'docs/checkpoints/**'
+      - 'AGENTS.md'
+      - 'README.md'
+      - '.github/workflows/fastmachines-runtime-adapter.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: fastmachines-runtime-adapter-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  fastmachines-runtime-adapter-compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: gradle
+          cache-dependency-path: |
+            upstream/*.sha
+            scripts/prepare_ie2_compile.py
+            scripts/prepare_fastmachines*.py
+            overlay/ie2/**
+            overlay/fastmachines/**
+            licenses/fastmachines/*.json
+      - name: Check source, lifecycle and proof rejection boundaries
+        run: python3 -m unittest discover -s tests -p 'test_fastmachines*.py' -v
+      - name: Compile real shared sources and run allocation and lifecycle tests
+        env:
+          FASTMACHINES_PROBE_WORK_DIR: ${{ runner.temp }}/unified-fastmachines-runtime-adapter
+        run: bash scripts/compile_fastmachines_runtime_probe.sh
+      - name: Preserve source and dormant-adapter compiler receipts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fastmachines-runtime-adapter-compile-receipts
+          path: |
+            ${{ runner.temp }}/unified-fastmachines-runtime-adapter/core/.unified-fastmachines/source-receipt.json
+            ${{ runner.temp }}/unified-fastmachines-runtime-adapter/core/.unified-fastmachines/provenance/source-only-receipt.json
+            ${{ runner.temp }}/unified-fastmachines-runtime-adapter/core/.unified-fastmachines/build/compile-api/api-receipt.json
+            ${{ runner.temp }}/unified-fastmachines-runtime-adapter/core/.unified-fastmachines/build/reports/fastmachines/*.json
+            ${{ runner.temp }}/unified-fastmachines-runtime-adapter/core/.unified-fastmachines/build/test-results/test/*.xml
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Preserve bounded dependency download attempts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fastmachines-runtime-adapter-Gradle-attempt-logs
+          path: build/gradle-attempts/fastmachines
+          if-no-files-found: ignore
+          retention-days: 14

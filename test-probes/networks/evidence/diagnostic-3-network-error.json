@@ -1,0 +1,345 @@
+{
+  "scope": "Diagnostic only; copied failed fixture; no runtime qualification",
+  "native_observation": {
+    "action": "inspect",
+    "bound": true,
+    "checks": {
+      "physical_source_debits": 4,
+      "reentrant_deposit_rejected": true,
+      "refused_source_unchanged": true
+    },
+    "fixture_token": "3648e2f5654242adac7e2f4ae3acbeec",
+    "guide_visible": false,
+    "item_equality": {
+      "stored_templates": [
+        {
+          "bytes_equal": true,
+          "entry": "alpha",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "beta",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "MAGIC_LUMP_1",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        }
+      ],
+      "world_inventory": [
+        {
+          "bytes_equal": true,
+          "entry": "slot-0",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-1",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-2",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-3",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-4",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-5",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-6",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-7",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-8",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-9",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-10",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-11",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-12",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-13",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-14",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-15",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-16",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-17",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-18",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-19",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-20",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-21",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-22",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-23",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-24",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-25",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        },
+        {
+          "bytes_equal": true,
+          "entry": "slot-26",
+          "equals": true,
+          "meta_equals": true,
+          "similar": true
+        }
+      ]
+    },
+    "minecraft": "26.3",
+    "nonce": "1af793bbf5d5421f83eeebf48d2ed309",
+    "ok": true,
+    "player_crafting": false,
+    "schema": 1,
+    "server_version": "26.3-273-f9a9898 (MC: 26.3)",
+    "snapshot": {
+      "block_material": "CHISELED_BOOKSHELF",
+      "chest_location": [
+        "c1bad4da-0f58-4a16-a909-638b57022536",
+        10,
+        304,
+        8
+      ],
+      "container_id": 1,
+      "drawer_location": [
+        "c1bad4da-0f58-4a16-a909-638b57022536",
+        8,
+        304,
+        8
+      ],
+      "items": [
+        {
+          "amount": 67,
+          "item_id": 1,
+          "kind": "alpha",
+          "template_base64": "H4sIAAAAAAAA/22OwUrDQBRFrxahTFdWurYrPyBNW8lSXIurbsPLzAs+knkTkjeKX+OvOojgxuWFwznXAStsnsnowvMiSYG7rzWuJeA2irKfqbcmCMWkYYUbn7IagCsH51OckrLassbuD/Z5sRRbpcjYvbB9pHlY9kom77yncXoj9w8eygWH7WvuRvFPeRjELjRmLu77rNILh1Z/Ze00p44bCaUt9omHw6l+5Ko/no51VVcUyJ/LrIkP5Dtm3/xky218A4mC8nvwAAAA"
+        },
+        {
+          "amount": 19,
+          "item_id": 2,
+          "kind": "beta",
+          "template_base64": "H4sIAAAAAAAA/22OuwrCQBBFR4MgsfJVa+MPJPFBSrEWK9sw2Z3AkOysJLOKX+OvGkGwsbyXyzk3BohgckLFK7UdewGYv8YwZAtTx0KmxUpzy+i82AhGxgdRABjEEBvvbl5ItBvD8jc2oVPvCkFHsDiTPnxbd2tB5TutS1KM/6wtfvrZJZQNm2Ooa9YrNoF69CoIV0y2kC+ruLW+pJxtr2Z9wibdZQdKqu1umyVZghbNvo8ZUoqmJDL5x9qfhjdYvQCH7gAAAA=="
+        },
+        {
+          "amount": 11,
+          "item_id": 3,
+          "kind": "MAGIC_LUMP_1",
+          "template_base64": "H4sIAAAAAAAA/22Qy07DMBBFb5K2pOaxAME6P8CCbXY8JBSpkbqAbiPjTCOrflSOLejX8Ks4SGkjwW7kuefOkRmQ4fyFe74h10trgJvvHKlscaulIeH41pedVW1jQteRzzAXNhgPIGFgwuq9NWR8v8TVCVDWEYuRNMFCeq6kQI6Zp69f7s/b2ZskVxZVPpRHFpmjFmyqIELvrW4M13Til5hH3PHhVHaEZ4PuWH1Z804KropV0PsCk5DjhzGU3k82iwMpZT/HXVJN1P9TauPnMVyvw0dUegq7nfQbrgL1Oe56JTVtgynHoZGeNC7qx9fquVm91+vmIdbiBz+W2X2HAQAA"
+        }
+      ],
+      "last_location": [
+        "c1bad4da-0f58-4a16-a909-638b57022536",
+        8,
+        304,
+        8
+      ],
+      "locked": false,
+      "owner_uuid": "fe665f4f-bfe2-36a6-a6d3-a336f7b15394",
+      "placed": true,
+      "size_type": "TINY",
+      "slimefun_id": "NTW_EXPANSION_CARGO_STORAGE_UNIT_1",
+      "total_stored": 97,
+      "void_excess": false,
+      "world_inventory": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        "H4sIAAAAAAAA/4XUT2/aMBQA8EdbWppJO2zrdqmmaNtlh02wUv7dEidUHAZVod1ukQkPsAg2ip0Bn2ZfdWYawXig3hC/5+f3nuLnAJzCi4Aq+oSpZIIDvP5dghM2gus54xindKxa8ZRJTHAUDYWYySkm41MoxiLjCgAKDjixmC8ER67kJbzcnUtEio4OKRbgnCmasBhKcKZw9ffcf/998twpm0y/xHRBY6bWrlQipRN0M86Ui6uFkDgqbW7WieFsktL1gSyflXC7qJYinUmX8pG7KY4qNkzQJTSdCFeupcK5/PpsqovvVLfOMQ8sTlJEDpdQ1JzSTW8nuyzDJMPt0Te+Hs/mbq6ozpC6naDlQh57vsYkEcttdKFiDMaBK2P0mR7CPOJ0jrv6zPuv85wXH0nFqweVPGkXTCt7zaCcG1rmG6YsC0g7t6VlbcPEvvkVEuaWmua3/RvDZpbdkiA317K6YcSyJiG5Uct8w/ZrCf2A+LlNLGsbJvaNVIh3pM6QVA3rW1YjzcOz1tYwbP++gHikcaSHgBDDqGUhqR/pLwjKhqFl30jtSH8kqBr2aFmN3ObGLWsYxizzSPXIXIhusHq0lrZhzz2kkV51Dry6z4b6IfnZbMbUE9XvVhbgPf+3NVr5q41+CTaKcBWjlHpRXh2I0JtS77ICvDtgiYg33/ZbmbA5jjPe2v6ImF5A8KE7+BGFP++9br/T60bEe7jrRf1B78G7C6PHbmcQVXRu+AM21tm/pAUAAA==",
+        "H4sIAAAAAAAA/22OwUrDQBRFrxahTFdWurYrPyBNW8lSXIurbsPLzAs+knkTkjeKX+OvOojgxuWFwznXAStsnsnowvMiSYG7rzWuJeA2irKfqbcmCMWkYYUbn7IagCsH51OckrLassbuD/Z5sRRbpcjYvbB9pHlY9kom77yncXoj9w8eygWH7WvuRvFPeRjELjRmLu77rNILh1Z/Ze00p44bCaUt9omHw6l+5Ko/no51VVcUyJ/LrIkP5Dtm3/xky218A4mC8nvwAAAA",
+        "H4sIAAAAAAAA/22OuwrCQBBFR4MgsfJVa+MPJPFBSrEWK9sw2Z3AkOysJLOKX+OvGkGwsbyXyzk3BohgckLFK7UdewGYv8YwZAtTx0KmxUpzy+i82AhGxgdRABjEEBvvbl5ItBvD8jc2oVPvCkFHsDiTPnxbd2tB5TutS1KM/6wtfvrZJZQNm2Ooa9YrNoF69CoIV0y2kC+ruLW+pJxtr2Z9wibdZQdKqu1umyVZghbNvo8ZUoqmJDL5x9qfhjdYvQCH7gAAAA==",
+        "H4sIAAAAAAAA/22Qy07DMBBFb5K2pOaxAME6P8CCbXY8JBSpkbqAbiPjTCOrflSOLejX8Ks4SGkjwW7kuefOkRmQ4fyFe74h10trgJvvHKlscaulIeH41pedVW1jQteRzzAXNhgPIGFgwuq9NWR8v8TVCVDWEYuRNMFCeq6kQI6Zp69f7s/b2ZskVxZVPpRHFpmjFmyqIELvrW4M13Til5hH3PHhVHaEZ4PuWH1Z804KropV0PsCk5DjhzGU3k82iwMpZT/HXVJN1P9TauPnMVyvw0dUegq7nfQbrgL1Oe56JTVtgynHoZGeNC7qx9fquVm91+vmIdbiBz+W2X2HAQAA",
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "world_name": "unified_networks_storage_3648e2f5654242adac7e2f4ae3acbeec",
+      "world_uuid": "c1bad4da-0f58-4a16-a909-638b57022536"
+    },
+    "status": "READY"
+  },
+  "probe_build": {
+    "compiler": "javac 25.0.5.1",
+    "provided_api_lock": {
+      "schema": 1,
+      "minecraft": "26.3",
+      "java": 25,
+      "scope": "Provided APIs for a separate test-only probe. No implementation or dependency JAR is bundled in the observer or Unified.",
+      "files": {
+        "paper-api-26.3.build.273-stable.jar": "11906d2b9252f426c55c95fde27f8b799dd603104e36eca4b2f2162673d9a227",
+        "adventure-api-5.2.0.jar": "7e52fe7190be3e87b3b3f71712cfa12315fcd27109f302a7b440c12f01fae827",
+        "adventure-key-5.2.0.jar": "0184d173200e2eef8fbc791f622d1d58fd459f8930c616b5a4fe79e83eda6c55",
+        "annotations-26.1.0.jar": "ebc7aec252ed0c7d2d04c039d7f00e69f7b86b1f493c741d67b3ef31b986b054",
+        "jsr305-3.0.2.jar": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+        "guava-33.6.0-jre.jar": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3"
+      }
+    },
+    "source_sha256": "532bcb77550ec74c874afc644842afb3f25c02fc7be38a3e6f59cb1345595dbb",
+    "descriptor_sha256": "80bd51b6165dc940816ec25b24c9c7145d2d1ad5f408f414b604f76af0fef9ff",
+    "jar_sha256": "db3949d2187abe9bebce19363e5e1c0f313d45e5bc8d8b4ece40700119b07b3b",
+    "test_only": true,
+    "native_execution": "NOT_RUN",
+    "packaged_implementation_dependencies": []
+  },
+  "unified_sha256": "d1af07dc3ea5209222b0ee332d6b3c8c18f041d5f8b09f1fa87953154ffe1a67",
+  "revision": "b9cabfd19f99a44109cd04e79847975ec07a6260",
+  "errors": [
+    "[19:42:46 ERROR]: [PaperVersionFetcher] Error while parsing version list"
+  ]
+}

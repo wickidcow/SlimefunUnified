@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "/workspace/scratch/c25664404212/toolchains/gradle-9.8.2/bin/gradle",
+    "--offline",
+    "--no-daemon",
+    "--max-workers=2",
+    "-Dorg.gradle.jvmargs=-Xmx1536m -Dfile.encoding=UTF-8",
+    "-Pkotlin.compiler.execution.strategy=in-process",
+    "-PpaperApiVersion=26.3.build.273-stable",
+    "spotlessApply",
+    "testUnifiedSchedulerCancellation"
+  ],
+  "exit_code": 0,
+  "elapsed_seconds": 90.44528365135193,
+  "java_home": "/workspace/scratch/c25664404212/toolchains/jdk25",
+  "timeout_seconds": 600
+}

@@ -16,6 +16,14 @@ class MixedSourceTest(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
         self.core = self.root / "core"
+        # These fixtures exercise IE2 adaptation only. The scheduler's exact pinned
+        # source and path boundaries have their own tests and actual JVM build gate.
+        scheduler_plan = patch("prepare_ie2_compile.scheduler_cancellation.plan", return_value={})
+        self.scheduler_plan = scheduler_plan.start()
+        self.addCleanup(scheduler_plan.stop)
+        scheduler_apply = patch("prepare_ie2_compile.scheduler_cancellation.apply_plan")
+        scheduler_apply.start()
+        self.addCleanup(scheduler_apply.stop)
         self.addon = self.root / "ie2"
         self.gradle = self.core / "build.gradle.kts"
         self.write(self.gradle, """plugins {
@@ -68,6 +76,8 @@ tasks.named<ShadowJar>("shadowJar") {
         self.assertIn("JVM_25", self.gradle.read_text())
         self.assertNotIn("setSrcDirs", self.gradle.read_text())
         self.assertNotIn("options.release.set(21)", self.gradle.read_text())
+        self.scheduler_plan.assert_called_once()
+        self.assertIn('apply(from = "unified/scheduling/scheduler-tests.gradle.kts")', self.gradle.read_text())
 
     def test_historical_key_is_not_derived_from_host_plugin(self):
         key = self.kt.parent / "utils/bukkitext/NamespacedKeyExt.kt"
