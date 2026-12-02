@@ -28,7 +28,8 @@ The pinned Legacy core currently declares `folia-supported: true`; that flag is 
 | ExtraHeads | Source-pinned integrated addon prototype (MIT, original credits retained) |
 | SoulJars | Source-pinned integrated addon prototype (GPLv3, original credits retained) |
 | SlimyTreeTaps | Third source-pinned prototype module (MIT original license; GPLv3 maintained modifications) |
-| FluffyMachines, InfinityExpansion2, Networks, Supreme, JEG and other addons | Not yet integrated; listed as unavailable candidates |
+| InfinityExpansion2 | Source-pinned experimental integration; Paper 26.3 registration and clean restart verified; gameplay qualification pending |
+| FluffyMachines, Networks, Supreme, JEG and other addons | Not yet integrated; listed as unavailable candidates |
 
 - Java access policy engine with module and individual-item flags and executable self-tests.
 - Slimefun classic Guide OP Settings entry and source-pinned source overlays.
@@ -41,14 +42,14 @@ The pinned Legacy core currently declares `folia-supported: true`; that flag is 
 
 ## Major limitations
 
-**This is a prototype, NOT production-ready.** Live Minecraft server start, saved-world migration/rollback, drops/crafting permissions and anti-duplication still need validation. ExtraHeads, SoulJars, and SlimyTreeTaps are the initial addon source modules integrated, and JEG, custom Flex item categories and other addon-specific crafting/guide pathways have not been audited. Hidden item discovery through alternative plugins and existing inventories remains possible; this toggle is not an item security boundary.
+**This is experimental, NOT production-ready.** The combined JAR has passed a Paper 26.3 boot and clean restart with IE2 registered. Saved-item/machine world round-trips, migration/rollback, native player permissions/crafting, automation, anti-dupe, Purpur and Folia scheduler safety still require validation. ExtraHeads, SoulJars, SlimyTreeTaps and InfinityExpansion2 are integrated source modules. JEG and other addon-specific Guide/crafting paths remain incomplete. Hidden item discovery through alternative plugins and existing inventories remains possible; this toggle is not an item security boundary.
 
 The plugin retains the internal Bukkit name `Slimefun` for legacy compatibility. Never install it next to the original Slimefun Legacy plugin. Only test it on a **backed-up, disposable server copy**.
 
 ## Building / testing
 
 ```bash
-# Pure Java policy tests: Java 21+
+# Pure Java policy tests: Java 25
 bash scripts/test.sh
 
 # Single JAR from pinned core and addon source: Java 25 / Gradle / network required
@@ -59,7 +60,7 @@ CI uploads a time-limited **experimental artifact only after compilation and val
 
 This community project is not an official Minecraft/Slimefun release and is not approved or affiliated with Mojang or Microsoft.
 
-## Active IE2 integration candidate (2026-12-02)
+## Verified IE2 source integration (2026-12-02)
 
 PR [#76](https://github.com/wickidcow/SlimefunUnified/pull/76) adds source-pinned
 InfinityExpansion2 to the shared-host assembler, with separate Guide/manual-crafting
@@ -67,11 +68,19 @@ policy, original data paths and identity, and complete dependency notices.
 The candidate output is `SlimefunUnified.jar`; its descriptor requires Minecraft
 26.3+, and it is explicitly experimental.
 
-The verified manifest remains **3 integrated experimental addons out of 43 eligible,
-0 runtime-validated** until the new complete candidate compiles and registers.
-IE2 is recorded separately as an experimental candidate; **40 eligible integrations
-remain pending**, including IE2. The excluded historical module is not counted.
+The manifest records **4 integrated experimental addons out of 43 eligible,
+0 fully runtime-validated**, and **39 eligible integrations still pending**.
+The owner-excluded historical module contributes to neither count.
+
+The first successful native receipt is for exact revision
+`1de2b9598b7583d69059601dadb865c5737c9488`: **248 IE2 items and 88 mob-card recipes**
+remained registered across a clean Paper 26.3 build 273 restart, with both
+Guide visibility and player crafting flags disabled on the second boot.
+This is registration evidence, not gameplay or data-migration certification.
+See the [durable receipt](integration/evidence/ie2-paper-26.3-bootstrap.json),
+[assembly/native CI](https://github.com/wickidcow/SlimefunUnified/actions/runs/46934557136)
+and [mixed-source CI](https://github.com/wickidcow/SlimefunUnified/actions/runs/46934557144).
 See the [implementation checkpoint](docs/checkpoints/2026-12-02-ie2-shared-host.md)
-for exact pins, local intermediate compilation, the workspace interruption, current
-CI requirements and remaining native gates. Paper/Purpur and matching available
-Folia 26.3+ boot/restart/world/anti-dupe/scheduler validation are still required.
+for source/license pins, exact-head CI requirements and remaining native gates.
+Purpur 26.3 and matching Folia 26.3 builds are available and remain unqualified.
+Next source-integration priority: Networks Legacy, then Supreme.

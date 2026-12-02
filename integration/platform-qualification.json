@@ -81,17 +81,49 @@
           "evidence": []
         }
       }
+    },
+    {
+      "slug": "infinityexpansion2",
+      "source_sha": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
+      "targets": {
+        "paper-26.3+": {
+          "state": "UNTESTED",
+          "evidence": []
+        },
+        "purpur-26.3+": {
+          "state": "UNTESTED",
+          "evidence": []
+        },
+        "folia-26.3+": {
+          "state": "UNTESTED",
+          "evidence": []
+        }
+      },
+      "bootstrap_evidence": [
+        "integration/evidence/ie2-paper-26.3-bootstrap.json"
+      ],
+      "qualification_limit": "Paper boot/registration/restart only; full gameplay qualification targets remain UNTESTED."
     }
   ],
-  "experimental_candidates": [
-    {
-      "module": "infinityexpansion2",
-      "source_sha": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
-      "status": "UNVALIDATED",
-      "paper": "26.3 build 273 listed; download attempt returned HTTP 403; no boot",
-      "purpur": "26.3+ availability and native tests not established before workspace interruption",
-      "folia": "Matching 26.3+ availability and native tests not established; normal descriptor remains disabled",
-      "evidence": "docs/checkpoints/2026-12-02-ie2-shared-host.md"
+  "experimental_candidates": [],
+  "platform_availability": {
+    "observed_utc": "2026-12-02",
+    "paper-26.3": {
+      "state": "AVAILABLE",
+      "build": 273,
+      "sha256": "2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364",
+      "api": "https://fill.papermc.io/v3/projects/paper/versions/26.3/builds"
+    },
+    "purpur-26.3": {
+      "state": "AVAILABLE",
+      "build": 2661,
+      "api": "https://api.purpurmc.org/v2/purpur/26.3/2661"
+    },
+    "folia-26.3": {
+      "state": "AVAILABLE",
+      "build": 30,
+      "sha256": "a49e498c4973edbd1aaac2ca72da72e06ad8d423842f6a9595fab60e33f07cab",
+      "api": "https://fill.papermc.io/v3/projects/folia/versions/26.3/builds"
     }
-  ]
+  }
 }

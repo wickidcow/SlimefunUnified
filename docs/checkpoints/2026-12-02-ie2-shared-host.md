@@ -80,3 +80,19 @@ At `f6bd6027b8e0989f65a3e891f20126d133be6351`, both source builds passed (runs 4
 Coordination refresh found independent draft PR #77 at `a2f109e442728f9701cc82e217e9495f9319abd6`, based on the older `54b466b` candidate. Its three native jobs in run 46932714358 failed their world-UID gate. It is being reviewed read-only; this run does not assume its writer is idle or edit that branch. Its older artifact cannot validate the current IE2 code. Networks source compilation is assigned to an isolated, separately owned local branch while this worker completes #76.
 
 Inspection of #77's Paper artifact 15635720184 and Folia artifact 15635395224 confirmed `world_uid_sha256: null` on both boots, not a changed UUID. Both logs also contained the absent TranslationConfiguration listener error, while that older harness reported an empty errors list. Its UID path and log parser need correction, and it must test the current source. The local normal-world follow-through reached healthy diagnostics and removed the invalid-flat-generator error, but the overall local probe failed on PaperVersionFetcher's remote version-list error through the workspace proxy. This is not a native pass; the corrected exact-head CI must still pass without suppressing ERROR logs.
+
+## Integration milestone: native Paper registration and restart passed
+
+Exact revision `1de2b9598b7583d69059601dadb865c5737c9488` passed all three candidate gates:
+
+- Mixed Java/Kotlin25 source compile: https://github.com/wickidcow/SlimefunUnified/actions/runs/46934557144
+- Full assembly, policy suite, dependency/service-provider mutation and exclusion checks: https://github.com/wickidcow/SlimefunUnified/actions/runs/46934557136
+- Native Paper26.3build273 clean boot/stop/restart in that same assembly run: job 143653095836, successful. Native evidence artifact 15637280128; experimental JAR artifact 15637225121.
+
+The same assembled JAR (SHA-256 `e9c92a60e9aaf4d949071032a08292a5c9038ec3890769a467550a5234071ce7`) registered 248 facade-owned enabled IE2 items, all four sentinels and 88 mob-card recipes on both boots. Duplicate IDs, identity mismatches, duplicate/missing/disabled/invalid card counters were zero; the canonical ID digest was unchanged. The second boot read both IE2 player-policy flags as false while retaining those registrations. Core reached finalized healthy readiness, recognized the previous clean shutdown and stopped without native ERROR entries.
+
+The complete receipt, input hashes and artifact links are retained in `integration/evidence/ie2-paper-26.3-bootstrap.json`. The manifest now records **4 source-integrated experimental addons / 43 eligible, 0 fully runtime-validated, 39 pending eligible integrations**. IE2's source SHA remains `5ef7e82dc745f0e27bfc33717ab55e012e9ce567`; original source/header/license/dependency receipts are unchanged. A manifest regression guard rejects an IE2 integration claim without a successful retained registration/policy-disabled restart receipt. The follow-up metadata commit must pass its own exact-head checks before merging; the receipt remains a historical test of the named revision.
+
+Full Paper/Purpur/Folia gameplay qualification remains pending: saved item/machine world round-trips, migration/rollback, real OP/non-OP Guide and manual-crafting interactions, automation, anti-dupe and region/entity scheduler ownership. All qualification ledger targets remain UNTESTED and stable_ready remains false. Native bootstrap is deliberately separate evidence. No release was created or modified.
+
+Next implementation: isolated exact-source Networks Legacy compilation, then its shared-host identity/lifecycle/persistence integration; Supreme follows. PR #77 remains independently owned and draft, needing current-source reconciliation, modern world UUID observation and strict error/census checks. No concurrent edits were made to its branch.

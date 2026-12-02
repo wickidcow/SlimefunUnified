@@ -60,6 +60,34 @@ def validate(root):
     pins = {"wickidcow/SF_ExtraHeads": "extraheads.sha",
             "wickidcow/SF_SoulJars": "souljars.sha",
             "wickidcow/SF_SlimyTreeTaps": "slimytreetaps.sha"}
+    ie2 = next((a for a in addons if a.get("slug") == "infinityexpansion2"), {})
+    if ie2.get("status") == "integrated-compile-verified":
+        pins["wickidcow/SF_InfinityExpansion2"] = "infinityexpansion2.sha"
+        # Source compilation alone must not advance the integration count.
+        proof_path = root / "integration/evidence/ie2-paper-26.3-bootstrap.json"
+        try:
+            proof = json.loads(proof_path.read_text(encoding="utf-8"))
+            receipt = proof["receipt"]
+            if (proof["source_sha"] != ie2.get("integrated_source_sha") or
+                    receipt["state"] != "BOOT_RESTART_REGISTRATION_PASSED" or
+                    receipt["runtime_qualified"] is not False or
+                    not SHA.fullmatch(receipt["revision"]) or
+                    not re.fullmatch(r"[0-9a-f]{64}", receipt["unified_sha256"]) or
+                    receipt["server"]["minecraft"] != "26.3"):
+                raise ValueError("incomplete native registration receipt")
+            before, after = receipt["boot"], receipt["restart"]
+            for phase in (before, after):
+                if (phase["registered"] <= 0 or phase["enabled"] <= 0 or phase["sentinels"] != "4/4" or
+                        phase["closed"] != "false" or phase["bound"] != "true" or phase["mob-card-recipes"] <= 0 or
+                        any(phase[key] for key in ("duplicate-ids", "identity-mismatches", "mob-card-duplicates",
+                                                  "mob-card-missing", "mob-card-disabled", "mob-card-invalid"))):
+                    raise ValueError("failed native registration census")
+            if any(before[key] != after[key] for key in ("registered", "enabled", "ids-sha256", "mob-card-recipes")):
+                raise ValueError("registration changed on restart")
+            if any(after[key] != "false" for key in ("guide-visible", "player-crafting")):
+                raise ValueError("policy-disabled restart not checked")
+        except (OSError, KeyError, TypeError, ValueError) as failure:
+            errors.append(f"InfinityExpansion2: native registration evidence required: {failure}")
     # A manifest entry is not an integration until the one-JAR assembler has a source pin.
     # Reject phantom integrated modules that would inflate progress reporting.
     for addon in addons:
