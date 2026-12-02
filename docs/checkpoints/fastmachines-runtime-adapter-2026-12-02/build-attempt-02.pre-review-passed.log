@@ -1,0 +1,66 @@
+From /workspace/scratch/c25664404212/sources/core
+ * branch            f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8 -> FETCH_HEAD
+HEAD is now at f04d807 perf(core): reuse loaded chunk key across ticker cache lookups (#573)
+From /workspace/scratch/c25664404212/sources/ie2
+ * branch            5ef7e82dc745f0e27bfc33717ab55e012e9ce567 -> FETCH_HEAD
+HEAD is now at 5ef7e82 Merge pull request #90 from wickidcow/release/ie2-v2.0.23-v83
+From /workspace/scratch/c25664404212/sources/fastmachines-695ac4e
+ * branch            695ac4e5a8a0b3dcfc114c97b6a4f43c6254d1b6 -> FETCH_HEAD
+HEAD is now at 695ac4e ci: reject thin FastMachines plugin jars
+Staged 234 pinned IE2 source/resource/license files with shared-host lifecycle.
+Staged 72 pinned FastMachines Kotlin files, 1 test file(s) and 8 resources in :unifiedFastMachinesCompile.
+Runtime registration and artifact packaging remain disabled.
+Verified 96 exact FastMachines staged inputs before compilation.
+Verified 119 exact FastMachines staged inputs before compilation.
+FastMachines shared-host adapter staged; activation and artifact packaging remain disabled.
+PASS source-path owner exclusion (not feature-equivalence verification)
+[gradle-http-retry] attempt 1/3; log=/workspace/scratch/c25664404212/SlimefunUnified-fastmachines-runtime/build/gradle-attempts/fastmachines/gradle-zsdr1g0c/attempt-01.log
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :compileKotlin FROM-CACHE
+> Task :compileJava FROM-CACHE
+> Task :generateGitProperties FROM-CACHE
+> Task :writeUnifiedRuntimeReceipt
+> Task :processResources
+> Task :classes
+> Task :unifiedFastMachinesCompile:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :unifiedFastMachinesCompile:prepareFastMachinesCompileApis
+> Task :unifiedFastMachinesCompile:verifyFastMachinesCompileClasspath
+
+> Task :unifiedFastMachinesCompile:verifyFastMachinesRuntimeAdapter
+Verified 119 exact FastMachines staged inputs before compilation.
+
+> Task :unifiedFastMachinesCompile:verifyFastMachinesStagedSources
+Verified 119 exact FastMachines staged inputs before compilation.
+
+> Task :unifiedFastMachinesCompile:processResources
+> Task :unifiedFastMachinesCompile:processTestResources NO-SOURCE
+
+> Task :unifiedFastMachinesCompile:compileKotlin
+w: file:///workspace/scratch/c25664404212/fastmachines-runtime-compile-20261202-2/core/.unified-fastmachines/src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/base/FastMachineCache.kt:177:74 'fun getCharge(p0: Location): Int' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/c25664404212/fastmachines-runtime-compile-20261202-2/core/.unified-fastmachines/src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/base/FastMachineCache.kt:196:21 'fun setCharge(p0: Location, p1: Int): Unit' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/c25664404212/fastmachines-runtime-compile-20261202-2/core/.unified-fastmachines/src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/CauldronListener.kt:3:8 'class BlockStorage : Any' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/c25664404212/fastmachines-runtime-compile-20261202-2/core/.unified-fastmachines/src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/CauldronListener.kt:20:13 'class BlockStorage : Any' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/c25664404212/fastmachines-runtime-compile-20261202-2/core/.unified-fastmachines/src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/GravityListener.kt:3:8 'class BlockStorage : Any' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/c25664404212/fastmachines-runtime-compile-20261202-2/core/.unified-fastmachines/src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/GravityListener.kt:22:22 'class BlockStorage : Any' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/c25664404212/fastmachines-runtime-compile-20261202-2/core/.unified-fastmachines/src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/HopperListener.kt:3:8 'class BlockStorage : Any' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/c25664404212/fastmachines-runtime-compile-20261202-2/core/.unified-fastmachines/src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/HopperListener.kt:24:22 'class BlockStorage : Any' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/c25664404212/fastmachines-runtime-compile-20261202-2/core/.unified-fastmachines/src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/HopperListener.kt:33:38 'class BlockStorage : Any' is deprecated. Deprecated in Java.
+w: file:///workspace/scratch/c25664404212/fastmachines-runtime-compile-20261202-2/core/.unified-fastmachines/src/main/kotlin/net/guizhanss/fastmachines/implementation/listeners/HopperListener.kt:35:43 'class BlockStorage : Any' is deprecated. Deprecated in Java.
+
+> Task :unifiedFastMachinesCompile:compileJava NO-SOURCE
+> Task :unifiedFastMachinesCompile:classes
+> Task :unifiedFastMachinesCompile:jar SKIPPED
+> Task :unifiedFastMachinesCompile:compileTestKotlin
+> Task :unifiedFastMachinesCompile:compileTestJava NO-SOURCE
+> Task :unifiedFastMachinesCompile:testClasses UP-TO-DATE
+> Task :unifiedFastMachinesCompile:test
+> Task :unifiedFastMachinesCompile:writeFastMachinesCompileReceipt
+
+BUILD SUCCESSFUL in 38s
+14 actionable tasks: 11 executed, 3 from cache
+Verified 119 exact FastMachines staged inputs before compilation.
+Actual FastMachines shared-host adapter compiled; six lifecycle and four upstream allocation tests passed. No activation or artifact.
+FastMachines source compilation/allocation tests passed; runtime registration and artifact packaging remain disabled.
+FastMachines source/compiler receipts retained at /workspace/scratch/c25664404212/fastmachines-runtime-compile-20261202-2

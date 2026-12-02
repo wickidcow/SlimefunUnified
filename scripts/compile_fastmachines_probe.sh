@@ -15,6 +15,7 @@ finish() {
   if [[ "$result" != 0 ]]; then
     # A later Gradle error, including cache storage, invalidates an earlier task receipt.
     rm -f "$WORK/core/.unified-fastmachines/build/reports/fastmachines/compile-receipt.json"
+    rm -f "$WORK/core/.unified-fastmachines/build/reports/fastmachines/runtime-adapter-compile-receipt.json"
   fi
   if [[ "$cleanup" == true && "${FASTMACHINES_PROBE_KEEP:-0}" != 1 ]]; then
     rm -rf "$WORK"
@@ -41,6 +42,9 @@ checkout_pin SF_InfinityExpansion2 infinityexpansion2.sha "$WORK/ie2" "${FASTMAC
 checkout_pin SF_FastMachines fastmachines.sha "$WORK/fastmachines" "${FASTMACHINES_PROBE_SOURCE:-}"
 python3 "$ROOT/scripts/prepare_ie2_compile.py" "$WORK/core" "$WORK/ie2"
 python3 "$ROOT/scripts/prepare_fastmachines_compile.py" "$WORK/core" "$WORK/fastmachines"
+if [[ "${FASTMACHINES_RUNTIME_ADAPTER:-0}" == 1 ]]; then
+  python3 "$ROOT/scripts/prepare_fastmachines_runtime.py" "$WORK/core"
+fi
 python3 "$ROOT/scripts/check_excluded_source.py" "$WORK/core"
 
 cd "$WORK/core"
@@ -62,4 +66,7 @@ python3 "$ROOT/scripts/gradle_http_retry.py" --log-dir "$ROOT/build/gradle-attem
   -PpaperApiVersion="${FASTMACHINES_PAPER_API_VERSION:-26.3.build.+}" \
   :unifiedFastMachinesCompile:writeFastMachinesCompileReceipt
 test -f .unified-fastmachines/build/reports/fastmachines/compile-receipt.json
+if [[ "${FASTMACHINES_RUNTIME_ADAPTER:-0}" == 1 ]]; then
+  python3 "$ROOT/scripts/verify_fastmachines_runtime.py" .unified-fastmachines --write-compile-receipt
+fi
 echo "FastMachines source compilation/allocation tests passed; runtime registration and artifact packaging remain disabled."

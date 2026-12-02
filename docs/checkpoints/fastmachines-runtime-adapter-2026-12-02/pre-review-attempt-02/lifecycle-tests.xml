@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="net.guizhanss.fastmachines.unified.FastMachinesLifecycleTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-02T21:06:26.915Z" hostname="52e0a07ce229" time="0.036">
+  <properties/>
+  <testcase name="startup failure closes only owned resources and keeps original failure()" classname="net.guizhanss.fastmachines.unified.FastMachinesLifecycleTest" time="0.017"/>
+  <testcase name="cleanup continues after failure and preserves startup exception()" classname="net.guizhanss.fastmachines.unified.FastMachinesLifecycleTest" time="0.004"/>
+  <testcase name="detaching a provider releases its listener exactly once()" classname="net.guizhanss.fastmachines.unified.FastMachinesLifecycleTest" time="0.003"/>
+  <testcase name="reentrant close during startup cannot publish a running module()" classname="net.guizhanss.fastmachines.unified.FastMachinesLifecycleTest" time="0.001"/>
+  <testcase name="closed scope rejects registration restart and queued callbacks()" classname="net.guizhanss.fastmachines.unified.FastMachinesLifecycleTest" time="0.003"/>
+  <testcase name="lifecycle changes require the owning server thread()" classname="net.guizhanss.fastmachines.unified.FastMachinesLifecycleTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

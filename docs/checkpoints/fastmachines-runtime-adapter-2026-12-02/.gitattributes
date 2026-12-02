@@ -1,0 +1,4 @@
+# Preserve raw compiler/test proof bytes; Gradle logs can include trailing spaces.
+*.log -text whitespace=-blank-at-eol
+*.json -text
+*.xml -text

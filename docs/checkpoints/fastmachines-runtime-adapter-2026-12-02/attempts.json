@@ -1,0 +1,129 @@
+{
+  "activation_enabled": false,
+  "artifact_built": false,
+  "attempts": [
+    {
+      "number": 1,
+      "reason": "Import-based verifier produced unreceipted __pycache__; no successful receipt retained.",
+      "result": "failed"
+    },
+    {
+      "lifecycle_tests": 6,
+      "number": 2,
+      "reason": "Initial actual adapter build; superseded by retained-owner cleanup and proof invalidation fixes. Its original proof remains unchanged.",
+      "result": "passed-before-review"
+    },
+    {
+      "number": 3,
+      "reason": "Explicit numeric 26.3.build.273 coordinate was not cached; actual API is 26.3.build.273-stable. No successful receipt retained.",
+      "result": "failed"
+    },
+    {
+      "compiled_classes": 141,
+      "lifecycle_tests": 9,
+      "number": 4,
+      "reason": "Final current-source compile using unchanged reviewed offline selector; actual Paper26.3 build273-stable API SHA recorded.",
+      "result": "passed",
+      "upstream_allocation_tests": 4
+    }
+  ],
+  "base_revision": "7240162291607825878c393d584092815f4c99ef",
+  "files": [
+    {
+      "bytes": 953,
+      "path": "allocation-tests.xml",
+      "sha256": "5e4129e67c226815ad3830bf69f24ccdf71510e7f975a0e6b3b8cc2c6afc7850"
+    },
+    {
+      "bytes": 3131,
+      "path": "build-attempt-01.failed.log",
+      "sha256": "5883a3176fae94a04173207c55e4eef0072f740147c9e4b695c7a1c6143b28ed"
+    },
+    {
+      "bytes": 6152,
+      "path": "build-attempt-02.pre-review-passed.log",
+      "sha256": "3b4148d683043629197a7a076682f6fe1edf37af68b61c2fab5edda2a4503f71"
+    },
+    {
+      "bytes": 2672,
+      "path": "build-attempt-03.failed.log",
+      "sha256": "da8dafaad653231d1f04feeead54989454db8647cf63b556ded12f4565610e1f"
+    },
+    {
+      "bytes": 6150,
+      "path": "build-attempt-04.passed.log",
+      "sha256": "1488c7fe3692b4e9f953686a63e7839f739582c47c93383f42326bc9daa8f05e"
+    },
+    {
+      "bytes": 65502,
+      "path": "compile-api-receipt.json",
+      "sha256": "619d2cb54be035b844fae603da08281119e1d04069fee1445d43be59db4f8e14"
+    },
+    {
+      "bytes": 114882,
+      "path": "compile-receipt.json",
+      "sha256": "01ff424995347d17c3a4a60eff128df182a1a3da30abc360a301c64ba08def45"
+    },
+    {
+      "bytes": 1892,
+      "path": "lifecycle-tests.xml",
+      "sha256": "65ff4aa873e6ae4d1e1c65c48f99ea93b3e8a923f252c52f3602d98e8cec427c"
+    },
+    {
+      "bytes": 955,
+      "path": "pre-review-attempt-02/allocation-tests.xml",
+      "sha256": "8c6f41acf48ee5ea36fa4d2941ff800e15b6b48d35030c549ceb1286c287b28d"
+    },
+    {
+      "bytes": 65502,
+      "path": "pre-review-attempt-02/compile-api-receipt.json",
+      "sha256": "619d2cb54be035b844fae603da08281119e1d04069fee1445d43be59db4f8e14"
+    },
+    {
+      "bytes": 114882,
+      "path": "pre-review-attempt-02/compile-receipt.json",
+      "sha256": "b4af17a80ddf91222ac6c50bcdf6da3d559f55de77a68697c8b1d96fe96b500e"
+    },
+    {
+      "bytes": 1370,
+      "path": "pre-review-attempt-02/lifecycle-tests.xml",
+      "sha256": "3c1902a9990a9bfaabb9e65a96b63110be7c138c01ea15f3c55b7f9d868d493f"
+    },
+    {
+      "bytes": 29842,
+      "path": "pre-review-attempt-02/runtime-adapter-compile-receipt.json",
+      "sha256": "fa8bda70e0172d87c70d147ccfc644d2dbc501c64e1e28d5952ccf2aa86e9428"
+    },
+    {
+      "bytes": 59557,
+      "path": "pre-review-attempt-02/source-only-stage-receipt.json",
+      "sha256": "76efe7361fa4624480155533e90ad155399fc46c95313d1662290d016f56cd85"
+    },
+    {
+      "bytes": 69518,
+      "path": "pre-review-attempt-02/source-receipt.json",
+      "sha256": "e72c59aec3a0b723dd860e0b93f97cf5aa5a2d112e3445a708e152acb613390f"
+    },
+    {
+      "bytes": 30070,
+      "path": "runtime-adapter-compile-receipt.json",
+      "sha256": "75b3577cf0f50ce521014ad565775f50e76e241c23cdb1a7e2ea0fcbaeefa228"
+    },
+    {
+      "bytes": 59557,
+      "path": "source-only-stage-receipt.json",
+      "sha256": "76efe7361fa4624480155533e90ad155399fc46c95313d1662290d016f56cd85"
+    },
+    {
+      "bytes": 69518,
+      "path": "source-receipt.json",
+      "sha256": "b8e1b076e351fdb09cc05a1f8e17601b54346358f334cb88d4d43fbab3ea7914"
+    }
+  ],
+  "module": "fastmachines",
+  "runtime_qualified": false,
+  "runtime_registered": false,
+  "schema": 1,
+  "source_pin": "695ac4e5a8a0b3dcfc114c97b6a4f43c6254d1b6",
+  "stage": "shared-host-adapter-compile-only"
+}
