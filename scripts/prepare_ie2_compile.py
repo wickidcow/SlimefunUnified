@@ -7,6 +7,7 @@ import re
 import shutil
 from ie2_lifecycle import adapt_lifecycle
 from ie2_policy import adapt_policy
+import scheduler_cancellation
 
 
 def checked_tree(root, relative):
@@ -627,6 +628,7 @@ def stage(core, addon):
 
     # Compile the same real access-policy sources used by the full assembler.
     project = Path(__file__).resolve().parents[1]
+    scheduler_plan = scheduler_cancellation.plan(core, project)
     policy_root = project / "src/main/java"
     policy_files = sorted((policy_root / "com/wickidcow/slimefununified/policy").glob("*.java"))
     runtime = "com/wickidcow/slimefununified/runtime/UnifiedRuntime.java"
@@ -691,6 +693,7 @@ repositories {
     }
     failOnDuplicateEntries = true''')
     text += '\n// Actual dependency bytes; optional providers are not packaged.\napply(from = "unified/ie2-runtime-receipt.gradle.kts")\n'
+    text += '\n// Shared scheduler cleanup regressions use the current production classes and API.\napply(from = "unified/scheduling/scheduler-tests.gradle.kts")\n'
 
     # The standalone sources compile against relocated packages in a released core JAR.
     # In a shared source set these libraries have their original pre-Shadow names.
@@ -748,6 +751,7 @@ repositories {
             shutil.copyfile(source, target)
     helper.parent.mkdir(parents=True, exist_ok=True)
     helper.write_text(ASSET_HELPER, encoding="utf-8")
+    scheduler_cancellation.apply_plan(core, scheduler_plan)
     build.write_text(text, encoding="utf-8")
     print(f"Staged {len(planned)} pinned IE2 source/resource/license files with shared-host lifecycle.")
 

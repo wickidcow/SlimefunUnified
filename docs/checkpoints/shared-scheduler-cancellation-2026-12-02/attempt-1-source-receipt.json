@@ -1,0 +1,37 @@
+{
+  "adapted_sha256": "fd50f81e1b308caf46cd1cb656e61532fc9ae22fd97c0385bebb502cec074694",
+  "core_pin": "f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8",
+  "inputs": [
+    {
+      "path": "src/main/java/io/github/thebusybiscuit/slimefun4/implementation/scheduling/PaperScheduler.java",
+      "sha256": "fd50f81e1b308caf46cd1cb656e61532fc9ae22fd97c0385bebb502cec074694"
+    },
+    {
+      "path": "unified/scheduling/TrackedTask.java.inc",
+      "sha256": "f74cf3ab72ffd3a3c9baeff194174b9a989cc154d868c64bd3b88b550633cc9a"
+    },
+    {
+      "path": "unified/scheduling/original/PaperScheduler.java",
+      "sha256": "46f63493989f652a83be49bb23c029d23f0317c607a20010ef8cdaa9d32c8120"
+    },
+    {
+      "path": "unified/scheduling/scheduler-tests.gradle.kts",
+      "sha256": "6613346739733681832b47454ba9ea943356058c70b8848ea30d32da9f19ce77"
+    },
+    {
+      "path": "unified/scheduling/tests/SchedulerCancellationSelfTest.java",
+      "sha256": "21caab70e075c571fb1651c3fc36e3d3f65de53099fbf8c4b1fbf1361aec0bcf"
+    },
+    {
+      "path": "unified/scheduling/verify-source.py",
+      "sha256": "8ae3fec480ee65c15c51019bdae24b5f6fad438c70bcebcd95f0139b826c575f"
+    }
+  ],
+  "module": "shared-core-scheduler",
+  "native_execution": "NOT_RUN",
+  "original_git_blob": "f510fcbca94cdc3f2d231058d89d5374645421cb",
+  "original_sha256": "46f63493989f652a83be49bb23c029d23f0317c607a20010ef8cdaa9d32c8120",
+  "runtime_qualified": false,
+  "schema": 1,
+  "scope": "cancellation ownership and retry; no platform routing or public API changes"
+}
