@@ -301,6 +301,125 @@ def adapt_host_owner(relative, code):
     return code
 
 
+def adapt_localization(code):
+    """Keep language priority, colored text and item identities without JavaPlugin.
+
+    Based on GuizhanLib Localization/MinecraftLocalization/SlimefunLocalization
+    by ybw0014 (2.5.0, edd5ecd84c822118279c06c3f12597d53d751264).
+    The IE2 module owns its files and never writes back parsed translations.
+    """
+    code = replace_once(code, "import net.guizhanss.guizhanlib.slimefun.addon.SlimefunLocalization\n",
+                        "import io.github.thebusybiscuit.slimefun4.api.items.SlimefunItemStack\n"
+                        "import io.github.thebusybiscuit.slimefun4.api.recipes.RecipeType\n"
+                        "import io.github.thebusybiscuit.slimefun4.utils.SlimefunUtils\n"
+                        "import org.bukkit.Material\n"
+                        "import org.bukkit.NamespacedKey\n"
+                        "import org.bukkit.configuration.file.YamlConfiguration\n"
+                        "import java.util.Locale\n"
+                        "import net.guizhanss.infinityexpansion2.utils.UnifiedAssets\n")
+    code = replace_once(code, "import net.guizhanss.infinityexpansion2.InfinityExpansion2\n", "")
+    code = replace_once(code, '''    private val plugin: InfinityExpansion2,
+    private val jarFile: File
+) : SlimefunLocalization(plugin) {
+
+    init {
+        extractTranslations()
+    }
+
+    private fun extractTranslations() {
+        val translationsFolder = File(plugin.dataFolder, FOLDER_NAME)
+        if (!translationsFolder.exists()) {
+            translationsFolder.mkdirs()
+        }
+        val translationFiles = listYmlFilesInJar(jarFile, FOLDER_NAME)
+        for (translationFile in translationFiles) {
+            val filePath = FOLDER_NAME + File.separator + translationFile
+            plugin.saveResource(filePath, true)
+        }
+    }''', '''    private val dataFolder: File,
+    jarFile: File
+) {
+    // Preserve GuizhanLib's first-language-wins lookup and historical IE_ IDs.
+    // Shipped defaults supplement, but never rewrite, administrator translations.
+    private val bundled = listYmlFilesInJar(jarFile, UnifiedAssets.ROOT + "/" + FOLDER_NAME).toSet()
+    private val languages = linkedMapOf<String, YamlConfiguration>()
+    var idPrefix = ""
+    var itemGroupKey = "categories"
+    var itemsKey = "items"
+    var recipesKey = "recipes"
+
+    init {
+        check("en.yml" in bundled) { "Missing IE2 default language in shared JAR" }
+        bundled.sorted().forEach { UnifiedAssets.installDefault(dataFolder, "$FOLDER_NAME/$it") }
+    }
+
+    fun addLanguage(lang: String) {
+        require(lang.matches(Regex("[A-Za-z0-9_-]+"))) { "Invalid IE2 language identifier" }
+        val filename = "$lang.yml"
+        val relative = "$FOLDER_NAME/$filename"
+        val file = File(dataFolder, relative)
+        if (filename in bundled) UnifiedAssets.installDefault(dataFolder, relative)
+        if (!file.exists()) return // unsupported configured language: use English fallback
+        val loaded = YamlConfiguration().apply { load(file) }
+        if (filename in bundled) {
+            val defaults = YamlConfiguration()
+            UnifiedAssets.open(relative).bufferedReader(Charsets.UTF_8).use { defaults.load(it) }
+            loaded.setDefaults(defaults)
+        }
+        languages[lang] = loaded
+    }
+
+    fun getString(path: String): String =
+        ChatUtil.color(languages.values.firstNotNullOfOrNull { it.getString(path) } ?: "")
+
+    fun getStringList(path: String): List<String> =
+        ChatUtil.color(languages.values.firstNotNullOfOrNull {
+            it.getStringList(path).takeIf { list -> list.isNotEmpty() }
+        } ?: emptyList<String>())
+
+    fun getStringArray(path: String): Array<String> = getStringList(path).toTypedArray()
+
+    fun getItemBy(key: String, id: String, item: ItemStack, vararg extraLore: String): SlimefunItemStack =
+        SlimefunItemStack(
+            (idPrefix + id).uppercase(Locale.ROOT),
+            item,
+            getString("$key.$id.name"),
+            *(getStringList("$key.$id.lore") + extraLore).toTypedArray()
+        )
+
+    fun getItemBy(key: String, id: String, material: Material, vararg extraLore: String) =
+        getItemBy(key, id, ItemStack(material), *extraLore)
+
+    fun getItemBy(key: String, id: String, texture: String, vararg extraLore: String) =
+        getItemBy(key, id, SlimefunUtils.getCustomHead(texture), *extraLore)
+
+    fun getItem(id: String, item: ItemStack, vararg extraLore: String) =
+        getItemBy(itemsKey, id, item, *extraLore)
+
+    fun getItem(id: String, material: Material, vararg extraLore: String) =
+        getItemBy(itemsKey, id, material, *extraLore)
+
+    fun getItem(id: String, texture: String, vararg extraLore: String) =
+        getItemBy(itemsKey, id, texture, *extraLore)
+
+    fun getItemGroupItem(id: String, item: ItemStack) = getItemBy(itemGroupKey, id, item)
+    fun getItemGroupItem(id: String, material: Material) = getItemBy(itemGroupKey, id, material)
+    fun getItemGroupItem(id: String, texture: String) = getItemBy(itemGroupKey, id, texture)
+
+    private fun recipeKey(id: String) =
+        requireNotNull(NamespacedKey.fromString("infinityexpansion2:$id"))
+
+    fun getRecipeType(id: String, item: ItemStack, vararg extraLore: String) =
+        RecipeType(recipeKey(id), getItemBy(recipesKey, id, item, *extraLore))
+
+    fun getRecipeType(id: String, material: Material, vararg extraLore: String) =
+        getRecipeType(id, ItemStack(material), *extraLore)
+
+    fun getRecipeType(id: String, texture: String, vararg extraLore: String) =
+        getRecipeType(id, SlimefunUtils.getCustomHead(texture), *extraLore)''')
+    return code
+
+
 def adapt_runtime_identity(relative, code):
     """Keep historical keys and route resources to IE2, not the shared core."""
     code = adapt_host_owner(relative, code)
@@ -374,6 +493,8 @@ def adapt_runtime_identity(relative, code):
                             "import net.guizhanss.infinityexpansion2.utils.UnifiedAssets\n")
         code = replace_once(code, "configService = ConfigService(this)",
                             "configService = ConfigService(UnifiedAssets.historicalDataFolder(this))")
+        code = replace_once(code, "LocalizationService(this, file)",
+                            "LocalizationService(UnifiedAssets.historicalDataFolder(this), file)")
         # Retain the scheduler handle until the shared-host lifecycle replaces
         # this standalone entry point. Never cancel other modules' tasks.
         code = replace_once(code, "    override fun disable() {\n        // no disable\n    }",
@@ -439,18 +560,12 @@ def adapt_runtime_identity(relative, code):
                             'UnifiedAssets.open("mob-simulation-modern.yml").use')
         code = replace_once(code, '        } ?: return\n\n        var changed', '        }\n\n        var changed')
     elif relative == IE2_PACKAGE + "core/services/LocalizationService.kt":
-        code = replace_once(code, "import net.guizhanss.infinityexpansion2.utils.listYmlFilesInJar\n",
-                            "import net.guizhanss.infinityexpansion2.utils.listYmlFilesInJar\n"
-                            "import net.guizhanss.infinityexpansion2.utils.UnifiedAssets\n")
-        code = replace_once(code, '''        val translationFiles = listYmlFilesInJar(jarFile, FOLDER_NAME)
-        for (translationFile in translationFiles) {
-            val filePath = FOLDER_NAME + File.separator + translationFile
-            plugin.saveResource(filePath, true)
-        }''', '''        val translationFiles = listYmlFilesInJar(jarFile, UnifiedAssets.ROOT + "/" + FOLDER_NAME)
-        check("en.yml" in translationFiles) { "Missing IE2 default language in shared JAR" }
-        for (translationFile in translationFiles) {
-            UnifiedAssets.installDefault(plugin.dataFolder, FOLDER_NAME + "/" + translationFile)
-        }''')
+        code = adapt_localization(code)
+    elif relative == IE2_PACKAGE + "core/services/IntegrationService.kt":
+        code = replace_once(code, 'File(plugin.dataFolder, "lang")',
+                            'File(net.guizhanss.infinityexpansion2.utils.UnifiedAssets.historicalDataFolder(plugin), "lang")')
+        code = replace_once(code, 'File(plugin.dataFolder, "lang" + File.separator + langFile)',
+                            'File(net.guizhanss.infinityexpansion2.utils.UnifiedAssets.historicalDataFolder(plugin), "lang" + File.separator + langFile)')
     return code
 
 

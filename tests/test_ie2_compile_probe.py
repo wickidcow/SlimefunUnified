@@ -146,6 +146,7 @@ dependencies {
         original = (
             "import java.util.logging.Level\n"
             "configService = ConfigService(this)\n"
+            "localization = LocalizationService(this, file)\n"
             "    override fun disable() {\n        // no disable\n    }\n"
             "    private fun setupTasks() {\n        InfinityMatrixTask()\n    }"
         )
@@ -274,6 +275,106 @@ class ConfigService(plugin: InfinityExpansion2) {
         self.assertIn('coerceIn(min, max)', primary)
         self.assertNotIn('.save(', primary)
         self.assertNotIn('AbstractAddon', primary)
+
+    def test_module_localization_is_not_plugin_bound_and_preserves_language_fallback(self):
+        original = '''package net.guizhanss.infinityexpansion2.core.services
+
+import net.guizhanss.guizhanlib.kt.slimefun.items.builder.MaterialType
+import net.guizhanss.guizhanlib.kt.slimefun.items.toItem
+import net.guizhanss.guizhanlib.minecraft.utils.ChatUtil
+import net.guizhanss.guizhanlib.slimefun.addon.SlimefunLocalization
+import net.guizhanss.infinityexpansion2.InfinityExpansion2
+import net.guizhanss.infinityexpansion2.utils.listYmlFilesInJar
+import net.guizhanss.infinityexpansion2.utils.toId
+import net.guizhanss.infinityexpansion2.utils.items.ModernText
+import org.bukkit.command.CommandSender
+import org.bukkit.entity.Player
+import org.bukkit.inventory.ItemStack
+import java.io.File
+import java.text.MessageFormat
+
+class LocalizationService(
+    private val plugin: InfinityExpansion2,
+    private val jarFile: File
+) : SlimefunLocalization(plugin) {
+
+    init {
+        extractTranslations()
+    }
+
+    private fun extractTranslations() {
+        val translationsFolder = File(plugin.dataFolder, FOLDER_NAME)
+        if (!translationsFolder.exists()) {
+            translationsFolder.mkdirs()
+        }
+        val translationFiles = listYmlFilesInJar(jarFile, FOLDER_NAME)
+        for (translationFile in translationFiles) {
+            val filePath = FOLDER_NAME + File.separator + translationFile
+            plugin.saveResource(filePath, true)
+        }
+    }
+
+    fun getString(key: String, vararg args: Any?): String = MessageFormat.format(getString(key), *args)
+
+    // items
+    fun getItemName(itemId: String, vararg args: Any?) = getString("items.${itemId.toId()}.name", *args)
+    fun getItemLore(itemId: String): List<String> = getStringList("items.${itemId.toId()}.lore")
+
+    // item groups (special items with prefix _IG_)
+    fun getItemGroupName(groupId: String) = getItemName("_IG_${groupId}")
+    fun getItemGroupItem(item: MaterialType, groupId: String) = getItem("_IG_${groupId.toId()}", item.convert())
+
+    // recipe types (special items with prefix _RECIPE_)
+    fun getRecipeTypeItem(item: MaterialType, recipeId: String) = getItem("_RECIPE_${recipeId.toId()}", item.convert())
+
+    // single line lore
+    fun getLore(loreId: String, vararg args: Any?): String = getString("lores.${loreId.lowercase()}", *args)
+
+    // research
+    fun getResearchName(researchId: String): String = getString("researches.${researchId.lowercase()}")
+
+    // gui items (special items with prefix _UI_)
+    fun getGuiItem(item: MaterialType, id: String, vararg extraLore: String): ItemStack =
+        getItem("_UI_${id.toId()}", item.convert(), *extraLore).toItem()
+
+    fun sendMessage(sender: CommandSender, key: String, vararg args: Any) {
+        ChatUtil.send(sender, MessageFormat.format(getString("messages.$key"), *args))
+    }
+
+    fun sendActionbarMessage(p: Player, key: String, vararg args: Any) {
+        val message = MessageFormat.format(getString("messages.$key"), *args)
+
+        p.sendActionBar(ModernText.actionBar(ChatUtil.color(message)))
+    }
+
+    companion object {
+
+        const val FOLDER_NAME = "lang"
+    }
+}
+'''
+        adapted = adapt_runtime_identity(IE2_PACKAGE + "core/services/LocalizationService.kt", original)
+        self.assertNotIn("SlimefunLocalization(plugin)", adapted)
+        self.assertNotIn("plugin.dataFolder", adapted)
+        self.assertNotIn("plugin.saveResource", adapted)
+        self.assertIn("private val dataFolder: File", adapted)
+        self.assertIn("linkedMapOf<String, YamlConfiguration>()", adapted)
+        self.assertIn("loaded.setDefaults(defaults)", adapted)
+        self.assertIn("firstNotNullOfOrNull", adapted)
+        self.assertIn("ChatUtil.color", adapted)
+        self.assertIn("(idPrefix + id).uppercase(Locale.ROOT)", adapted)
+        self.assertIn('NamespacedKey.fromString("infinityexpansion2:$id")', adapted)
+        self.assertNotIn(".save(", adapted)
+        with self.assertRaises(ValueError):
+            adapt_runtime_identity(IE2_PACKAGE + "core/services/LocalizationService.kt",
+                                   original.replace("plugin.saveResource(filePath, true)", "changed()"))
+
+    def test_optional_translation_reader_uses_historical_language_directory(self):
+        original = ('File(plugin.dataFolder, "lang")\n'
+                    'File(plugin.dataFolder, "lang" + File.separator + langFile)')
+        adapted = adapt_runtime_identity(IE2_PACKAGE + "core/services/IntegrationService.kt", original)
+        self.assertEqual(adapted.count("UnifiedAssets.historicalDataFolder(plugin)"), 2)
+        self.assertNotIn("plugin.dataFolder", adapted)
 
     def test_storage_position_uses_shared_dough_type(self):
         storage = self.kt.parent / "implementation/items/storage/StorageUnit.kt"
