@@ -1,0 +1,42 @@
+From /workspace/scratch/c25664404212/sources/core
+ * branch            f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8 -> FETCH_HEAD
+HEAD is now at f04d807 perf(core): reuse loaded chunk key across ticker cache lookups (#573)
+From /workspace/scratch/c25664404212/sources/ie2
+ * branch            5ef7e82dc745f0e27bfc33717ab55e012e9ce567 -> FETCH_HEAD
+HEAD is now at 5ef7e82 Merge pull request #90 from wickidcow/release/ie2-v2.0.23-v83
+From /workspace/scratch/c25664404212/sources/fastmachines-695ac4e
+ * branch            695ac4e5a8a0b3dcfc114c97b6a4f43c6254d1b6 -> FETCH_HEAD
+HEAD is now at 695ac4e ci: reject thin FastMachines plugin jars
+Staged 234 pinned IE2 source/resource/license files with shared-host lifecycle.
+Staged 72 pinned FastMachines Kotlin files, 1 test file(s) and 8 resources in :unifiedFastMachinesCompile.
+Runtime registration and artifact packaging remain disabled.
+Verified 96 exact FastMachines staged inputs before compilation.
+Verified 119 exact FastMachines staged inputs before compilation.
+FastMachines shared-host adapter staged; activation and artifact packaging remain disabled.
+PASS source-path owner exclusion (not feature-equivalence verification)
+[gradle-http-retry] attempt 1/3; log=/workspace/scratch/c25664404212/SlimefunUnified-fastmachines-runtime/build/gradle-attempts/fastmachines/gradle-k8w_ign8/attempt-01.log
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :compileKotlin FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileKotlin' (registered by plugin 'org.jetbrains.kotlin.jvm').
+> Could not resolve all files for configuration ':compileClasspath'.
+   > Could not resolve io.papermc.paper:paper-api:26.3.build.273.
+     Required by:
+         root project 'Slimefun'
+      > No cached version of io.papermc.paper:paper-api:26.3.build.273 available for offline mode.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 12s
+1 actionable task: 1 executed
+[gradle-http-retry] returning status 1: unrecognized, mixed or non-transient Gradle cause
+FastMachines source/compiler receipts retained at /workspace/scratch/c25664404212/fastmachines-runtime-compile-20261202-3

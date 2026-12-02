@@ -137,7 +137,7 @@
       "integrated_source_sha": null,
       "license_review": "GPLv3 original license and ybw0014 / AlbionMC credits retained; exact compile-only dependency/API review in licenses/fastmachines",
       "runtime_validation": "pending",
-      "notes": "72 pinned Kotlin implementation sources compiled into 133 Java25 classes against actual shared core and IE2 outputs; four unmodified upstream allocation tests passed. No runtime registration or artifact packaging; shared-host lifecycle, policy wiring, native world/restart and anti-dupe/scheduler gates remain pending.",
+      "notes": "72 pinned Kotlin implementation sources compiled into 133 Java25 classes against actual shared core and IE2 outputs; four unmodified upstream allocation tests passed. No runtime registration or artifact packaging; shared-host lifecycle, policy wiring, native world/restart and anti-dupe/scheduler gates remain pending. A separate dormant shared-host adapter genuinely compiles to 141 Java25 classes with nine lifecycle and four unchanged allocation tests; it retains historical data/config/namespace identity and scoped cleanup, but remains outside the product and unregistered. Its final and superseded receipts are retained separately.",
       "experimental_source_sha": "695ac4e5a8a0b3dcfc114c97b6a4f43c6254d1b6",
       "experimental_stage": "source-compile-verified-not-registered",
       "experimental_compile_evidence": {
@@ -157,6 +157,19 @@
           "file": "paper-api-26.3.build.273-stable.jar",
           "sha256": "11906d2b9252f426c55c95fde27f8b799dd603104e36eca4b2f2162673d9a227"
         },
+        "native_registration": false,
+        "artifact_built": false,
+        "runtime_qualified": false
+      },
+      "source_adapter_compile_milestone": {
+        "stage": "shared-host-adapter-compile-only",
+        "evidence": "docs/checkpoints/fastmachines-runtime-adapter-2026-12-02/runtime-adapter-compile-receipt.json",
+        "evidence_sha256": "75b3577cf0f50ce521014ad565775f50e76e241c23cdb1a7e2ea0fcbaeefa228",
+        "upstream_sources": 72,
+        "helpers": 5,
+        "compiled_classes": 141,
+        "lifecycle_tests_passed": 9,
+        "upstream_allocation_tests_passed": 4,
         "native_registration": false,
         "artifact_built": false,
         "runtime_qualified": false

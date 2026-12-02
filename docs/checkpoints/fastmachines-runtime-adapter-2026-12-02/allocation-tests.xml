@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="net.guizhanss.fastmachines.core.recipes.RecipeCraftingTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-02T21:24:05.634Z" hostname="52e0a07ce229" time="0.147">
+  <properties/>
+  <testcase name="multiple crafts produce an exact plan()" classname="net.guizhanss.fastmachines.core.recipes.RecipeCraftingTest" time="0.104"/>
+  <testcase name="mixed alternatives are allocated without duplication()" classname="net.guizhanss.fastmachines.core.recipes.RecipeCraftingTest" time="0.003"/>
+  <testcase name="alternative stacks combine for one ingredient()" classname="net.guizhanss.fastmachines.core.recipes.RecipeCraftingTest" time="0.0"/>
+  <testcase name="insufficient overlapping items are rejected()" classname="net.guizhanss.fastmachines.core.recipes.RecipeCraftingTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
