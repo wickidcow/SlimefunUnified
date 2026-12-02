@@ -58,7 +58,24 @@ dependencies {
         self.assertTrue((assets / "COPYING-GPLv3").is_file())
         self.assertFalse((self.core / "src/main/resources/config.yml").exists())
         self.assertIn("JVM_25", self.gradle.read_text())
+        self.assertIn('kotlin.setSrcDirs(listOf("src/main/kotlin/net/guizhanss/infinityexpansion2"))', self.gradle.read_text())
         self.assertNotIn("options.release.set(21)", self.gradle.read_text())
+
+    def test_storage_position_uses_shared_dough_type(self):
+        storage = self.kt.parent / "implementation/items/storage/StorageUnit.kt"
+        self.write(storage,
+            "import io.github.thebusybiscuit.slimefun4.libraries.dough.blocks.BlockPosition\n"
+            "import net.guizhanss.guizhanlib.kt.slimefun.extensions.position\n"
+            "import org.bukkit.block.Block\n"
+            "import me.mrCookieSlime.Slimefun.api.inventory.BlockMenu\n"
+        )
+        stage(self.core, self.addon)
+        text = (self.core / storage.relative_to(self.addon)).read_text()
+        self.assertIn("import io.github.bakedlibs.dough.blocks.BlockPosition", text)
+        self.assertNotIn("extensions.position", text)
+        self.assertIn("Block.position: BlockPosition get() = BlockPosition(this)", text)
+        self.assertIn("BlockMenu.position: BlockPosition get() = BlockPosition(location)", text)
+        self.assertIn("extensions.position", storage.read_text())
 
     def test_drift_does_not_copy_sources(self):
         self.gradle.write_text("unexpected build")

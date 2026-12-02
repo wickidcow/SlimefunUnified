@@ -80,6 +80,11 @@ def stage(core, addon):
     text = text.replace("options.release.set(21)", "options.release.set(25)")
     text = replace_once(text, "repositories {\n    mavenCentral()", """kotlin {
     jvmToolchain(25)
+    // The pinned Java-only core also contains a stray FastMachines Kotlin file.
+    // Compile only the reviewed IE2 package; do not activate unrelated addon code.
+    sourceSets.named("main") {
+        kotlin.setSrcDirs(listOf("src/main/kotlin/net/guizhanss/infinityexpansion2"))
+    }
     compilerOptions {
         javaParameters = true
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_25
@@ -119,6 +124,23 @@ repositories {
             code = source.read_text(encoding="utf-8")
             for old, new in mappings.items():
                 code = re.sub(r"(?m)^(import\s+)" + re.escape(prefix + old) + r"(?=\.)", lambda m: m.group(1) + new, code)
+            if target.relative_to(core).as_posix() == (
+                "src/main/kotlin/net/guizhanss/infinityexpansion2/"
+                "implementation/items/storage/StorageUnit.kt"
+            ):
+                # The external Kotlin extension returns the standalone core's
+                # relocated Dough class. Use the shared source-set type instead.
+                # BlockPosition's constructors are used by the pinned core itself.
+                code = replace_once(
+                    code,
+                    "import net.guizhanss.guizhanlib.kt.slimefun.extensions.position\n",
+                    "",
+                )
+                code += (
+                    "\n// Unified mixed-source adapter: identical block-coordinate identity.\n"
+                    "private val Block.position: BlockPosition get() = BlockPosition(this)\n"
+                    "private val BlockMenu.position: BlockPosition get() = BlockPosition(location)\n"
+                )
             target.write_text(code, encoding="utf-8")
         else:
             shutil.copyfile(source, target)
