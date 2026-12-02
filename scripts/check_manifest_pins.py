@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate historical addon roster and source-pin invariants without touching upstream."""
+import hashlib
 import json
 import re
 import sys
@@ -191,6 +192,27 @@ def validate(root):
             errors.append("MobDrops: staged source pin disagrees with historical baseline")
         if mobdrops[0].get("status") != "pending" or mobdrops[0].get("integrated_source_sha") is not None:
             errors.append("MobDrops: staged source must remain pending until assembled and verified")
+        if mobdrops[0].get("experimental_stage") is not None:
+            try:
+                review = json.loads((root / "licenses/mobdrops/sources.json").read_text(encoding="utf-8"))
+                source_bytes = (root / "docs/checkpoints/mobdrops-20261202/source-receipt.json").read_bytes()
+                compiled_bytes = (root / "docs/checkpoints/mobdrops-20261202/compile-receipt.json").read_bytes()
+                source, compiled = json.loads(source_bytes), json.loads(compiled_bytes)
+                recorded = mobdrops[0]["experimental_compile_evidence"]
+                if (mobdrops[0].get("experimental_source_sha") != staged_pin or
+                        mobdrops[0]["experimental_stage"] != "source-compile-verified-not-registered" or
+                        review["mobdrops"]["commit"] != staged_pin or source["commit"] != staged_pin or
+                        compiled["source_pin"] != staged_pin or compiled["compile_status"] != "passed" or
+                        compiled["java_release"] != 25 or compiled["configuration_snapshot_tests"] != "passed" or
+                        source["java_files"] != 7 or len(compiled["compiled_classes"]) != 7 or
+                        recorded["compile_receipt_sha256"] != hashlib.sha256(compiled_bytes).hexdigest() or
+                        compiled["source_receipt_sha256"] != hashlib.sha256(source_bytes).hexdigest() or
+                        recorded["source_receipt_sha256"] != compiled["source_receipt_sha256"] or
+                        compiled["runtime_registered"] is not False or compiled["artifact_built"] is not False or
+                        recorded["native_registration"] is not False or recorded["artifact_built"] is not False):
+                    raise ValueError("source pin, compiler receipt or pending boundary disagrees")
+            except (OSError, KeyError, TypeError, ValueError) as failure:
+                errors.append(f"MobDrops: invalid compiled-source milestone: {failure}")
     core_pin = (root / "upstream/legacy-core.sha").read_text(encoding="utf-8").strip()
     if not SHA.fullmatch(core_pin):
         errors.append("invalid core source pin")

@@ -327,9 +327,23 @@
       "baseline_source_sha": "8943594f006a443ce8a77113f76709c871d03697",
       "status": "pending",
       "integrated_source_sha": null,
-      "license_review": "MIT license at baseline 8943594f006a443ce8a77113f76709c871d03697 (Copyright 2020 Daniel Walsh); transitive bStats license and packaging not yet audited",
+      "license_review": "Exact MIT source/license reviewed (Copyright 2020 Daniel Walsh); original license, source Git blobs and adaptations recorded in licenses/mobdrops. No new runtime library; shared host retains existing bStats.",
       "runtime_validation": "pending",
-      "notes": "2026-11-08 source audit: original JavaPlugin dev.walshy.sfmobdrops.SfMobDrops uses bStats Metrics(this,11950), plugin.yml declares depend: [Slimefun] and /mobdrops command; config.yml has configurable mob drops. Requires single-plugin lifecycle facade, command/permission registration, namespaced config migration, bStats dependency/license check, event/drop duplication tests and Paper/Purpur runtime validation. NOT imported."
+      "notes": "Preparatory PRs reconciled. All seven pinned Java sources genuinely compile with the shared core and IE2; the shared-host facade preserves SFMobDrops/config.yml, commands, matching and drop semantics, with atomic reload snapshots. Not yet assembled or registered. See docs/checkpoints/2026-12-02-mobdrops-runtime.md; native death/reload/restart and policy-independence tests remain pending.",
+      "experimental_source_sha": "8943594f006a443ce8a77113f76709c871d03697",
+      "experimental_stage": "source-compile-verified-not-registered",
+      "experimental_compile_evidence": {
+        "kind": "local-source-compilation",
+        "unified_base": "9ddb9da03cf7d6ab852e6c22d54a14bb33c03054",
+        "java_release": 25,
+        "java_sources": 7,
+        "compiled_source_classes": 7,
+        "compile_receipt_sha256": "539b76bd1433791560be9b15408d4e65df0a96fdc3f72fe7ec61824d6cf34f9d",
+        "source_receipt_sha256": "1c689701c6ecd1cf4417c4a3b71808133f3063b4808c481aba35121803808346",
+        "configuration_snapshot_tests": "passed",
+        "native_registration": false,
+        "artifact_built": false
+      }
     },
     {
       "slug": "networksexp",

@@ -173,3 +173,23 @@ unavailable. The assembler runs the generated-source regressions and archive
 mutation gates before publishing `build/output/SlimefunUnified.jar`. The
 independent native registration/restart workflow must pass on the published
 candidate before a separate evidence-backed manifest promotion.
+
+## Publication and current-main reconciliation
+
+Runtime PR [#82](https://github.com/wickidcow/SlimefunUnified/pull/82) began at
+`1a4a66e21bff3bdd8035062fdb62d9f9b6c1b4b3`. Its first hosted compile/assembly
+attempts encountered Maven Central HTTP 429 and Paper repository HTTP 502
+dependency errors; these are failed attempts, not native evidence.
+
+MobDrops source-only PR [#80](https://github.com/wickidcow/SlimefunUnified/pull/80)
+was merged as `981fef93eb990e0d11ea047e20c336ce0a66bcf4` after all nine checks
+passed on `29da37e2949fa7c9ed7cc1729dab0dfd3a3eeb39`. The Networks candidate
+now retains that complete source/compiler milestone and its manifest tests,
+alongside the independent Networks native-promotion gate. MobDrops remains
+unregistered and is not counted as integrated.
+
+Separately owned draft PR #81 also adapts Networks Doctor providers and keys
+in the source-only staging layer. This runtime already handles those paths,
+including historical Locale.ROOT key normalization. The two anchored
+transformation layers must not be combined without explicit reconciliation;
+#81's branch is not edited by this implementation worker.

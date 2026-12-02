@@ -19,6 +19,9 @@ class ManifestPinsTest(unittest.TestCase):
             shutil.copy(ROOT / "upstream" / name, self.root / "upstream" / name)
         (self.root / "licenses/networksexp").mkdir(parents=True)
         shutil.copy(ROOT / "licenses/networksexp/sources.json", self.root / "licenses/networksexp/sources.json")
+        (self.root / "licenses/mobdrops").mkdir(parents=True)
+        shutil.copy(ROOT / "licenses/mobdrops/sources.json", self.root / "licenses/mobdrops/sources.json")
+        shutil.copytree(ROOT / "docs/checkpoints/mobdrops-20261202", self.root / "docs/checkpoints/mobdrops-20261202")
         evidence = ROOT / "integration/evidence"
         if evidence.is_dir():
             shutil.copytree(evidence, self.root / "integration/evidence")
@@ -101,6 +104,22 @@ class ManifestPinsTest(unittest.TestCase):
     def test_missing_staged_mobdrops_pin_rejected(self):
         (self.root / "upstream/mobdrops.sha").unlink()
         self.assertTrue(any("MobDrops: missing historical entry" in e for e in validate(self.root)))
+
+    def test_mobdrops_compiler_receipt_is_bound_to_original_source_receipt(self):
+        path = self.root / "docs/checkpoints/mobdrops-20261202/source-receipt.json"
+        path.write_text(path.read_text() + "\n")
+        self.assertTrue(any("MobDrops: invalid compiled-source milestone" in e for e in validate(self.root)))
+
+    def test_mobdrops_compile_evidence_cannot_claim_native_or_artifact_success(self):
+        path = self.root / "integration/addons.json"
+        original = path.read_text()
+        for field, value in (("native_registration", True), ("artifact_built", True),
+                             ("compile_receipt_sha256", "f" * 64)):
+            with self.subTest(field=field):
+                path.write_text(original)
+                self.mutate(lambda d: next(a for a in d["addons"] if a["slug"] == "mobdrops")
+                            ["experimental_compile_evidence"].update({field: value}))
+                self.assertTrue(any("MobDrops: invalid compiled-source milestone" in e for e in validate(self.root)))
 
     def test_networks_compile_pin_mismatch_rejected(self):
         (self.root / "upstream/networksexp.sha").write_text("a" * 40)
