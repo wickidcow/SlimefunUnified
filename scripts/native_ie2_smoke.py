@@ -51,15 +51,15 @@ def census(text):
         return None
     fields = dict(field.split("=", 1) for field in matches[-1].split("; "))
     for key in ("registered", "enabled", "duplicate-ids", "identity-mismatches", "mob-card-recipes",
-                "mob-card-duplicates", "mob-card-missing", "mob-card-disabled"):
+                "mob-card-duplicates", "mob-card-missing", "mob-card-disabled", "mob-card-invalid"):
         fields[key] = int(fields[key])
     if fields["registered"] <= 0 or fields["enabled"] <= 0:
         raise ValueError("IE2 did not register enabled items")
     if fields["duplicate-ids"] or fields["identity-mismatches"]:
         raise ValueError("IE2 registry identity conflicts")
     if fields["mob-card-recipes"] <= 0 or any(fields[key] for key in
-                                             ("mob-card-duplicates", "mob-card-missing", "mob-card-disabled")):
-        raise ValueError("IE2 mob-card recipes did not load exactly once for enabled cards")
+                                             ("mob-card-duplicates", "mob-card-missing", "mob-card-disabled", "mob-card-invalid")):
+        raise ValueError("IE2 mob-card recipes did not load exactly once for enabled cards: " + repr(fields))
     if fields.get("sentinels") != "4/4" or fields.get("closed") != "false" or fields.get("bound") != "true":
         raise ValueError("IE2 facade/sentinel registration incomplete")
     if not re.fullmatch(r"[0-9a-f]{64}", fields.get("ids-sha256", "")):
@@ -105,10 +105,14 @@ class Server:
         raise TimeoutError("Server did not reach the expected state")
 
     def stop(self):
-        if self.process.poll() is None:
-            self.send("save-all flush")
-            self.send("stop")
         try:
+            if self.process.poll() is None:
+                try:
+                    self.send("save-all flush")
+                    self.send("stop")
+                except (OSError, RuntimeError):
+                    # A process-exit race must still reach wait/reap and reader cleanup.
+                    pass
             code = self.process.wait(timeout=75)
         except subprocess.TimeoutExpired:
             self.process.terminate()
@@ -135,7 +139,8 @@ def probe(directory, java, reports, phase, policy_enabled):
             for command in COMMANDS:
                 server.send(command)
             block = server.wait_for(lambda text: "Previous clean shutdown:" in text and
-                                    "Addon callback failures observed:" in text and CENSUS.search(text), 15, start)
+                                    "Addon callback failures observed:" in text and CENSUS.search(text) and
+                                    "(MC: 26.3)" in text and "Paper" in text, 15, start)
             if all(token in block for token in REQUIRED_HEALTH):
                 observed = census(block)
                 break
@@ -158,6 +163,9 @@ def probe(directory, java, reports, phase, policy_enabled):
         if not all(token in final for token in REQUIRED_HEALTH) or census(final) != observed:
             raise RuntimeError("IE2 registry or runtime health changed after startup")
         (reports / (phase + "-diagnostics.txt")).write_text(block + final, encoding="utf-8")
+    except Exception:
+        print("Native " + phase + " log tail:\n" + "".join(server.lines[-160:]), flush=True)
+        raise
     finally:
         server.stop()
     failures = [line.strip() for line in server.lines if BAD_LOG.search(line)]
@@ -227,7 +235,7 @@ def main():
                           "  infinityexpansion2:\n    guide-visible: false\n    player-crafting: false\n", encoding="utf-8")
         receipt["restart"] = probe(directory, java, args.evidence, "restart", False)
         for key in ("registered", "enabled", "ids-sha256", "duplicate-ids", "identity-mismatches", "sentinels",
-                    "mob-card-recipes", "mob-card-duplicates", "mob-card-missing", "mob-card-disabled"):
+                    "mob-card-recipes", "mob-card-duplicates", "mob-card-missing", "mob-card-disabled", "mob-card-invalid"):
             if receipt["boot"][key] != receipt["restart"][key]:
                 raise RuntimeError("IE2 registration changed across restart: " + key)
         receipt["state"] = "BOOT_RESTART_REGISTRATION_PASSED"
