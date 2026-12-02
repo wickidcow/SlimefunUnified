@@ -94,7 +94,12 @@ dependencies {
     def test_matrix_checks_use_player_scheduler_and_concurrent_tracking(self):
         original = "package net.guizhanss.infinityexpansion2.implementation.tasks\n\nimport net.guizhanss.guizhanlib.kt.slimefun.extensions.isSlimefunItem\nimport net.guizhanss.infinityexpansion2.InfinityExpansion2\nimport net.guizhanss.infinityexpansion2.implementation.items.tools.InfinityMatrix\nimport org.bukkit.Bukkit\nimport org.bukkit.GameMode\nimport java.util.UUID\n\nclass InfinityMatrixTask : Runnable {\n\n    init {\n        InfinityExpansion2.scheduler().repeat(20 * 20, this)\n    }\n\n    override fun run() {\n        for (p in Bukkit.getOnlinePlayers()) {\n            val uuid = p.uniqueId\n\n            // only check for active players\n            if (!ACTIVE_PLAYERS.contains(uuid)) continue\n\n            // if active players are in creative or spectator mode, no need to track them\n            if (p.gameMode == GameMode.CREATIVE || p.gameMode == GameMode.SPECTATOR) {\n                ACTIVE_PLAYERS.remove(uuid)\n                continue\n            }\n\n            // check if player's inv still have matrix\n            var found = false\n            p.inventory.contents.firstOrNull { it.isSlimefunItem<InfinityMatrix>() }?.let { found = true }\n\n            // not found, disable flying\n            if (!found) {\n                ACTIVE_PLAYERS.remove(uuid)\n                InfinityExpansion2.localization.sendMessage(p, \"infinity-matrix.flight-disabled\")\n                p.allowFlight = false\n                p.isFlying = false\n            }\n        }\n    }\n\n    companion object {\n\n        val ACTIVE_PLAYERS = mutableSetOf<UUID>()\n    }\n}\n"
         adapted = adapt_runtime_identity(IE2_PACKAGE + "implementation/tasks/InfinityMatrixTask.kt", original)
-        self.assertIn("Bukkit.getGlobalRegionScheduler().runAtFixedRate", adapted)
+        self.assertIn("import java.util.UUID\nimport java.util.concurrent.ConcurrentHashMap", adapted)
+        self.assertNotIn(r"UUID\nimport", adapted)
+        self.assertIn("Bukkit.getGlobalRegionScheduler().runAtFixedRate(plugin,", adapted)
+        self.assertIn("private val plugin: org.bukkit.plugin.Plugin", adapted)
+        self.assertIn("periodicTask.cancel()", adapted)
+        self.assertIn("if (!closed) checkFlight(p)", adapted)
         self.assertIn("p.scheduler.run(plugin,", adapted)
         self.assertIn("if (task == null) PENDING_CHECKS.remove(uuid)", adapted)
         self.assertIn("finally {", adapted)
@@ -106,6 +111,18 @@ dependencies {
         with self.assertRaises(ValueError):
             adapt_runtime_identity(IE2_PACKAGE + "implementation/tasks/InfinityMatrixTask.kt",
                                    original.replace("mutableSetOf<UUID>()", "changed()"))
+
+    def test_matrix_task_handle_is_closed_by_lifecycle(self):
+        original = (
+            "    override fun disable() {\n        // no disable\n    }\n"
+            "    private fun setupTasks() {\n        InfinityMatrixTask()\n    }"
+        )
+        adapted = adapt_runtime_identity(IE2_PACKAGE + "InfinityExpansion2.kt", original)
+        self.assertIn("matrixTask?.close()", adapted)
+        self.assertIn("matrixTask = null", adapted)
+        self.assertIn("matrixTask = InfinityMatrixTask(this)", adapted)
+        self.assertIn("check(matrixTask == null)", adapted)
+        self.assertNotIn("cancelTasks", adapted)
 
     def test_identity_anchor_drift_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "anchor drift"):

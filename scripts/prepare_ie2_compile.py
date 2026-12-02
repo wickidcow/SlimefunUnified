@@ -119,16 +119,23 @@ def adapt_runtime_identity(relative, code):
     elif relative == IE2_PACKAGE + "implementation/tasks/InfinityMatrixTask.kt":
         # Global scheduler enumerates online players; only their own entity
         # scheduler may inspect inventory or change flight state on Folia.
-        code = replace_once(code, "import java.util.UUID", "import java.util.UUID\\nimport java.util.concurrent.ConcurrentHashMap")
+        code = replace_once(code, "import java.util.UUID", "import java.util.UUID\nimport java.util.concurrent.ConcurrentHashMap")
+        code = replace_once(code, "class InfinityMatrixTask : Runnable {", """class InfinityMatrixTask(
+    private val plugin: org.bukkit.plugin.Plugin = InfinityExpansion2.instance
+) : Runnable, AutoCloseable {""")
         code = replace_once(code, """    init {
         InfinityExpansion2.scheduler().repeat(20 * 20, this)
-    }""", """    init {
-        Bukkit.getGlobalRegionScheduler().runAtFixedRate(InfinityExpansion2.instance, { run() }, 400L, 400L)
+    }""", """    @Volatile private var closed = false
+    private val periodicTask = Bukkit.getGlobalRegionScheduler().runAtFixedRate(plugin, { run() }, 400L, 400L)
+
+    override fun close() {
+        closed = true
+        periodicTask.cancel()
     }""")
         code = replace_once(code, """        for (p in Bukkit.getOnlinePlayers()) {
             val uuid = p.uniqueId
 
-            // only check for active players""", """        val plugin = InfinityExpansion2.instance
+            // only check for active players""", """        if (closed) return
         for (p in Bukkit.getOnlinePlayers()) {
             val uuid = p.uniqueId
             if (!ACTIVE_PLAYERS.contains(uuid) || !PENDING_CHECKS.add(uuid)) continue
@@ -136,7 +143,7 @@ def adapt_runtime_identity(relative, code):
             // it must never touch a retired entity or world.
             val task = p.scheduler.run(plugin, {
                 try {
-                    checkFlight(p)
+                    if (!closed) checkFlight(p)
                 } finally {
                     PENDING_CHECKS.remove(uuid)
                 }
@@ -164,6 +171,15 @@ def adapt_runtime_identity(relative, code):
 
         val ACTIVE_PLAYERS: MutableSet<UUID> = ConcurrentHashMap.newKeySet()
         private val PENDING_CHECKS: MutableSet<UUID> = ConcurrentHashMap.newKeySet()""")
+    elif relative == IE2_PACKAGE + "InfinityExpansion2.kt":
+        # Retain the scheduler handle until the shared-host lifecycle replaces
+        # this standalone entry point. Never cancel other modules' tasks.
+        code = replace_once(code, "    override fun disable() {\n        // no disable\n    }",
+                            "    override fun disable() {\n        matrixTask?.close()\n        matrixTask = null\n    }")
+        code = replace_once(code, "    private fun setupTasks() {\n        InfinityMatrixTask()\n    }",
+                            "    private var matrixTask: InfinityMatrixTask? = null\n\n"
+                            "    private fun setupTasks() {\n        check(matrixTask == null)\n"
+                            "        matrixTask = InfinityMatrixTask(this)\n    }")
     elif relative == IE2_PACKAGE + "utils/tags/TagParser.kt":
         code = replace_once(code, "import net.guizhanss.infinityexpansion2.InfinityExpansion2",
                             "import net.guizhanss.infinityexpansion2.utils.UnifiedAssets")
