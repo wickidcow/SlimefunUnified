@@ -52,11 +52,18 @@ repositories {
         forRepository { maven("https://api.modrinth.com/maven") }
         filter { includeModule("maven.modrinth", "Bt25s2nb") }
     }
-    ivy {
-        url = uri("https://github.com/wickidcow/SF_JustEnoughGuide/releases/download")
-        patternLayout { artifact("v[revision]/[artifact][revision].jar") }
-        metadataSources { artifact() }
-        content { includeGroup("com.github.wickidcow.release") }
+    // This synthetic coordinate names an existing, checksum-pinned GitHub
+    // release asset. Never ask unrelated Maven hosts to resolve it: their
+    // authentication or transport failures can prevent the correct lookup.
+    exclusiveContent {
+        forRepository {
+            ivy {
+                url = uri("https://github.com/wickidcow/SF_JustEnoughGuide/releases/download")
+                patternLayout { artifact("v[revision]/[artifact][revision].jar") }
+                metadataSources { artifact() }
+            }
+        }
+        filter { includeModule("com.github.wickidcow.release", "SF_JustEnoughGuide") }
     }
 }
 

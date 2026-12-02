@@ -34,6 +34,8 @@ jobs:
           java-version: '25'
       - name: Check exact pins, source integrity and output isolation
         run: python3 -m unittest discover -s tests -p test_networks_compile_probe.py -v
+      - name: Reject retries for compiler, test and provenance failures
+        run: python3 -m unittest discover -s tests -p test_gradle_http_retry.py -v
       - name: Compile actual core, IE2 and pinned Networks sources (no artifact)
         env:
           NETWORKS_PROBE_WORK_DIR: ${{ runner.temp }}/unified-networks-compile
@@ -47,5 +49,13 @@ jobs:
             ${{ runner.temp }}/unified-networks-compile/core/.unified-networksexp/source-receipt.json
             ${{ runner.temp }}/unified-networks-compile/core/.unified-networksexp/build/compile-api/api-receipt.json
             ${{ runner.temp }}/unified-networks-compile/core/.unified-networksexp/build/reports/networksexp/compile-receipt.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Preserve bounded dependency download attempts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: networks-Gradle-dependency-attempt-logs
+          path: build/gradle-attempts/networksexp
           if-no-files-found: ignore
           retention-days: 14

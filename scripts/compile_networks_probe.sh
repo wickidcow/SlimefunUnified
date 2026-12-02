@@ -42,7 +42,8 @@ python3 "$ROOT/scripts/check_excluded_source.py" "$WORK/core"
 cd "$WORK/core"
 GRADLE="${NETWORKS_GRADLE_BIN:-./gradlew}"
 # Root and child use the same 26.3 selector; receipt records actual artifact bytes.
-"$GRADLE" --no-daemon -PpaperApiVersion="${NETWORKS_PAPER_API_VERSION:-26.3.build.+}" \
+python3 "$ROOT/scripts/gradle_http_retry.py" --log-dir "$ROOT/build/gradle-attempts/networksexp" -- \
+  "$GRADLE" --no-daemon -PpaperApiVersion="${NETWORKS_PAPER_API_VERSION:-26.3.build.+}" \
   :unifiedNetworksCompile:writeNetworksCompileReceipt
 test -f .unified-networksexp/build/reports/networksexp/compile-receipt.json
 echo "Networks source compilation passed; no runtime registration or plugin artifact."

@@ -56,6 +56,17 @@ def verify_stage(root, invalidate_receipt=False):
     shared_build = checked_file(root.parent, "build.gradle.kts").read_bytes()
     if hashlib.sha256(shared_build).hexdigest() != receipt["shared_root_build_sha256"]:
         raise ValueError("Shared root build changed after Networks staging")
+    # Runtime candidates additionally bind root packaging/descriptor inputs. Root
+    # Java goes through the existing formatter and its actual Gradle source task;
+    # its pre-format transform hashes remain separate provenance, not this guard.
+    if receipt.get("runtime_overlay"):
+        guarded = receipt.get("runtime_root_guarded_inputs")
+        if not guarded:
+            raise ValueError("Missing Networks runtime root wiring guard")
+        for entry in guarded:
+            data = checked_file(root.parent, entry["path"]).read_bytes()
+            if hashlib.sha256(data).hexdigest() != entry["sha256"]:
+                raise ValueError("Networks runtime root wiring changed: " + entry["path"])
     print(f"Verified {len(expected)} exact Networks staged inputs before compilation.")
 
 

@@ -349,14 +349,30 @@
       "slug": "networksexp",
       "repository": "wickidcow/SF_NetworksExp",
       "baseline_source_sha": "ea5777ce58c45c3c3cd4789bd155164ccbb5336b",
-      "status": "pending",
-      "integrated_source_sha": null,
+      "status": "integrated-compile-verified",
+      "integrated_source_sha": "9757e25a9e7f63588c7d94813dd02323bf3054d9",
       "license_review": "GPLv3 source and SefiLib reviewed; exact pins, full license text, dependency hashes and attribution in licenses/networksexp",
       "runtime_validation": "pending",
-      "notes": "375 pinned Java sources compiled on Java 25 against the real shared core/IE2 source output in an isolated child. No server artifact or Networks registration: integration and runtime qualification remain pending. Preserve historical IDs, networks namespaces and plugins/Networks data; see docs/checkpoints/2026-12-02-networks-source.md.",
+      "notes": "PR #82: actual pinned Networks source is compiled into the one shared JAR and registered through its own facade. Paper26.3build273 boot/restart passed at b9cabfd19f99a44109cd04e79847975ec07a6260 with 287 enabled owned items, four sentinels, zero duplicate/identity conflicts and unchanged IE2 248 items/88 mob-card recipes. Both module policy flags were false after restart; all three loaded world UUIDs and historical SQLite/config contents were preserved. Policy ID remains networks; source slug remains networksexp. Full saved-item/machine migration, player crafting/Guide, automation, anti-dupe, Purpur and Folia scheduler qualification remain pending. See the durable bootstrap receipt and docs/checkpoints/2026-12-02-networks-runtime.md. A separate fresh Paper run of the same b9cabfd artifact preserved a real drawer, 97 stored items in three identities, all 27 chest slots and raw SQLite template payloads across restart with both policy flags false; refused/reentrant verified-source deposits were rejected. This narrow API test is recorded separately and does not change full qualification.",
       "experimental_source_sha": "9757e25a9e7f63588c7d94813dd02323bf3054d9",
-      "experimental_stage": "source-compile-verified-not-registered",
+      "experimental_stage": "integrated-experimental-paper-bootstrap-passed",
       "experimental_compile_evidence": {
+        "revision": "b9cabfd19f99a44109cd04e79847975ec07a6260",
+        "assembly": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46951987401",
+        "source_compile": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46951987153",
+        "artifact": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46951987401/artifacts/15643218876",
+        "artifact_zip_sha256": "0b32e93c1dfb392c41176664e290e2d748a88ad59cc5bf53b3dadc71dd1d579e",
+        "unified_jar_sha256": "d1af07dc3ea5209222b0ee332d6b3c8c18f041d5f8b09f1fa87953154ffe1a67",
+        "java_release": 25,
+        "java_sources": 375,
+        "unified_helpers": 7,
+        "class_files": 540,
+        "source_receipt_sha256": "c0b0694c56b4f21012b354149d7a997ad0bde7d39b33823c70febc35c5c248b4",
+        "compile_receipt_sha256": "cb5b3fa1e7cfc41274fd09a4b22658121e34d38d99b3f6792ad439a6ee71abc7",
+        "native_registration": true,
+        "artifact_built": true
+      },
+      "source_compile_milestone": {
         "kind": "local-source-compilation",
         "unified_base": "5252930180929aaf6a80f660a60c4ce2fb3e9184",
         "java_release": 25,
@@ -365,7 +381,11 @@
         "compile_receipt_sha256": "fa3709abf9bafd31a7287fdc215692c612bc9d5887d6a8b4d1b01e77c79db80d",
         "native_registration": false,
         "artifact_built": false
-      }
+      },
+      "native_registration_evidence": "integration/evidence/networks-paper-26.3-bootstrap.json",
+      "partial_runtime_evidence": [
+        "test-probes/networks/evidence/paper-26.3-storage-roundtrip.json"
+      ]
     },
     {
       "slug": "relicsofcthonia",
