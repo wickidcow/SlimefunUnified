@@ -6,11 +6,56 @@ import re
 import sys
 from pathlib import Path
 
+if __package__:
+    from . import mobdrops_registration_evidence
+else:
+    import mobdrops_registration_evidence
+
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 EXCLUDED = "wickidcow/SF_MagicExpansion"
 ALLOWED_STATUSES = {"pending", "integrated-compile-verified", "excluded-by-owner"}
 DIGEST = re.compile(r"[0-9a-f]{64}\Z")
 NETWORKS_PROOF = "integration/evidence/networks-paper-26.3-bootstrap.json"
+
+
+def verify_mobdrops_source_milestone(root, addon, staged_pin, recorded):
+    """Keep the historical source-only receipts intact even after registration."""
+    review = json.loads((root / "licenses/mobdrops/sources.json").read_text(encoding="utf-8"))
+    source_bytes = (root / "docs/checkpoints/mobdrops-20261202/source-receipt.json").read_bytes()
+    compiled_bytes = (root / "docs/checkpoints/mobdrops-20261202/compile-receipt.json").read_bytes()
+    source, compiled = json.loads(source_bytes), json.loads(compiled_bytes)
+    if (addon.get("experimental_source_sha") != staged_pin or
+            review["mobdrops"]["commit"] != staged_pin or
+            review["mobdrops"]["repository"] != addon.get("repository") or
+            source["commit"] != staged_pin or compiled["source_pin"] != staged_pin or
+            compiled["compile_status"] != "passed" or compiled["java_release"] != 25 or
+            compiled["configuration_snapshot_tests"] != "passed" or
+            source["java_files"] != 7 or len(compiled["compiled_classes"]) != 7 or
+            recorded["kind"] != "local-source-compilation" or recorded["java_release"] != 25 or
+            recorded["java_sources"] != 7 or recorded["compiled_source_classes"] != 7 or
+            recorded["configuration_snapshot_tests"] != "passed" or
+            recorded["compile_receipt_sha256"] != hashlib.sha256(compiled_bytes).hexdigest() or
+            compiled["source_receipt_sha256"] != hashlib.sha256(source_bytes).hexdigest() or
+            recorded["source_receipt_sha256"] != compiled["source_receipt_sha256"] or
+            source["runtime_registered"] is not False or source["artifact_built"] is not False or
+            compiled["runtime_registered"] is not False or compiled["artifact_built"] is not False or
+            recorded["native_registration"] is not False or recorded["artifact_built"] is not False):
+        raise ValueError("source pin, compiler receipt or source-only boundary disagrees")
+
+
+def verify_mobdrops_registration(root, addon):
+    """Bind the promoted assembly claim to the complete, preserved native proof."""
+    if (addon.get("experimental_stage") != "integrated-experimental-paper-bootstrap-passed" or
+            addon.get("native_registration_evidence") != mobdrops_registration_evidence.PROOF_PATH.as_posix()):
+        raise ValueError("integrated stage and durable native registration evidence path required")
+    recorded = addon["experimental_compile_evidence"]
+    if (recorded["artifact_built"] is not True or recorded["native_registration"] is not True or
+            recorded["java_release"] != 25):
+        raise ValueError("primary evidence must record the compiled artifact and native registration")
+    proof = mobdrops_registration_evidence.verify(root, addon)
+    if (recorded["revision"] != proof["receipt"]["revision"] or
+            recorded["unified_jar_sha256"] != proof["receipt"]["unified_sha256"]):
+        raise ValueError("primary assembly revision/artifact differs from the native receipt")
 
 
 def verify_networks_registration(root, addon):
@@ -167,6 +212,35 @@ def validate(root):
             raise ValueError("source compilation must remain pending until assembled and registered")
     except (OSError, KeyError, TypeError, ValueError) as failure:
         errors.append(f"Networks: native registration or isolated source milestone invalid: {failure}")
+    # MobDrops' source-only milestone remains historical evidence. Actual
+    # promotion requires a separate, complete combined native registration proof.
+    mobdrops = [a for a in addons if a.get("repository") == "wickidcow/SF_MobDrops"]
+    staged_pin_path = root / "upstream/mobdrops.sha"
+    if len(mobdrops) != 1 or not staged_pin_path.is_file():
+        errors.append("MobDrops: missing historical entry or staged source pin")
+    else:
+        staged_pin = staged_pin_path.read_text(encoding="utf-8").strip()
+        if not SHA.fullmatch(staged_pin) or staged_pin != mobdrops[0].get("baseline_source_sha"):
+            errors.append("MobDrops: staged source pin disagrees with historical baseline")
+        addon = mobdrops[0]
+        integrated = addon.get("status") == "integrated-compile-verified"
+        milestone_key = "source_compile_milestone" if integrated else "experimental_compile_evidence"
+        source_verified = False
+        try:
+            verify_mobdrops_source_milestone(root, addon, staged_pin, addon[milestone_key])
+            source_verified = staged_pin == addon.get("baseline_source_sha")
+        except (OSError, KeyError, TypeError, ValueError) as failure:
+            errors.append(f"MobDrops: invalid compiled-source milestone: {failure}")
+        if integrated:
+            try:
+                verify_mobdrops_registration(root, addon)
+                if source_verified:
+                    pins["wickidcow/SF_MobDrops"] = "mobdrops.sha"
+            except (OSError, KeyError, TypeError, ValueError, AttributeError) as failure:
+                errors.append(f"MobDrops: native registration evidence required: {failure}")
+        elif (addon.get("status") != "pending" or addon.get("integrated_source_sha") is not None or
+                addon.get("experimental_stage") != "source-compile-verified-not-registered"):
+            errors.append("MobDrops: source compilation must remain pending until assembled and registered")
     # A manifest entry is not an integration until the one-JAR assembler has a source pin.
     # Reject phantom integrated modules that would inflate progress reporting.
     for addon in addons:
@@ -180,39 +254,6 @@ def validate(root):
         pin = (root / "upstream" / filename).read_text(encoding="utf-8").strip()
         if not SHA.fullmatch(pin) or matches[0].get("integrated_source_sha") != pin:
             errors.append(f"{repo}: manifest and build source pins disagree")
-    # MobDrops is deliberately staged but NOT assembled. Guard the reviewed pin
-    # against accidental drift without treating it as a completed integration.
-    mobdrops = [a for a in addons if a.get("repository") == "wickidcow/SF_MobDrops"]
-    staged_pin_path = root / "upstream/mobdrops.sha"
-    if len(mobdrops) != 1 or not staged_pin_path.is_file():
-        errors.append("MobDrops: missing historical entry or staged source pin")
-    else:
-        staged_pin = staged_pin_path.read_text(encoding="utf-8").strip()
-        if not SHA.fullmatch(staged_pin) or staged_pin != mobdrops[0].get("baseline_source_sha"):
-            errors.append("MobDrops: staged source pin disagrees with historical baseline")
-        if mobdrops[0].get("status") != "pending" or mobdrops[0].get("integrated_source_sha") is not None:
-            errors.append("MobDrops: staged source must remain pending until assembled and verified")
-        if mobdrops[0].get("experimental_stage") is not None:
-            try:
-                review = json.loads((root / "licenses/mobdrops/sources.json").read_text(encoding="utf-8"))
-                source_bytes = (root / "docs/checkpoints/mobdrops-20261202/source-receipt.json").read_bytes()
-                compiled_bytes = (root / "docs/checkpoints/mobdrops-20261202/compile-receipt.json").read_bytes()
-                source, compiled = json.loads(source_bytes), json.loads(compiled_bytes)
-                recorded = mobdrops[0]["experimental_compile_evidence"]
-                if (mobdrops[0].get("experimental_source_sha") != staged_pin or
-                        mobdrops[0]["experimental_stage"] != "source-compile-verified-not-registered" or
-                        review["mobdrops"]["commit"] != staged_pin or source["commit"] != staged_pin or
-                        compiled["source_pin"] != staged_pin or compiled["compile_status"] != "passed" or
-                        compiled["java_release"] != 25 or compiled["configuration_snapshot_tests"] != "passed" or
-                        source["java_files"] != 7 or len(compiled["compiled_classes"]) != 7 or
-                        recorded["compile_receipt_sha256"] != hashlib.sha256(compiled_bytes).hexdigest() or
-                        compiled["source_receipt_sha256"] != hashlib.sha256(source_bytes).hexdigest() or
-                        recorded["source_receipt_sha256"] != compiled["source_receipt_sha256"] or
-                        compiled["runtime_registered"] is not False or compiled["artifact_built"] is not False or
-                        recorded["native_registration"] is not False or recorded["artifact_built"] is not False):
-                    raise ValueError("source pin, compiler receipt or pending boundary disagrees")
-            except (OSError, KeyError, TypeError, ValueError) as failure:
-                errors.append(f"MobDrops: invalid compiled-source milestone: {failure}")
     core_pin = (root / "upstream/legacy-core.sha").read_text(encoding="utf-8").strip()
     if not SHA.fullmatch(core_pin):
         errors.append("invalid core source pin")

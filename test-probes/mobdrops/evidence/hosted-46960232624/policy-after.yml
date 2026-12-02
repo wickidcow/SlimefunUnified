@@ -1,0 +1,7 @@
+modules:
+  slimefun:
+    guide-visible: true
+    player-crafting: true
+  mobdrops:
+    guide-visible: false
+    player-crafting: false

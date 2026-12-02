@@ -10,10 +10,12 @@ activation bridge account for **10 compiled runtime classes**. The packaged
 MobDrops class bytes match the compiler receipt exactly. No test helper or
 nested addon JAR is present.
 
-**Latest MobDrops native status: FAILED at shutdown; repair awaiting a fresh run.**
-This activation delta does not promote the manifest or change integration counts.
-The separate native helper and evidence validator must run on the actual
-published candidate. Existing Networks/IE2 evidence is not MobDrops evidence.
+**Preserved hosted MobDrops native status: PAPER_DEATH_RELOAD_POLICY_RESTART_PASSED.**
+The immutable first hosted proof is for actual PR merge revision
+`051d886b84671873466eb7b0c7a8b68d751e65ea`, not a later candidate. The manifest
+promotion now records six experimental integrations, zero full runtime
+qualifications and 37 eligible integrations pending. New candidate checks remain
+mandatory. Existing Networks/IE2 evidence is not MobDrops evidence.
 
 | Input | Exact revision |
 | --- | --- |
@@ -40,7 +42,7 @@ checks the shared host, historical name/version and successful `mobdrops`
 policy binding. Startup failure invokes the scoped cleanup hook and fails
 activation; it cannot silently count a missing module as active.
 
-The existing source facade is unchanged. It retains `SFMobDrops`, version
+The adapted source facade retains `SFMobDrops`, version
 `1.0.4`, `plugins/SFMobDrops/config.yml`, all four command labels and their
 `sfmobdrops:` forms, OP-default `sfmobdrops.admin`, original data schemas,
 matching rules, probabilities, item cloning and world checks. An omitted drop
@@ -218,3 +220,53 @@ non-removable view iterators and verifies all eight aliases disappear while
 two sibling command mappings survive repeated cleanup. Fresh combined
 compilation and a new native run are required; this historical failure remains
 FAILED and full runtime qualification remains false.
+
+## Preserved hosted registration milestone and promotion
+
+All 14 triggered checks passed on MobDrops head
+`4faa950160cd5d829ada60bfccef1f1c5b8aa645`. The preserved
+[hosted run 46960232624](https://github.com/wickidcow/SlimefunUnified/actions/runs/46960232624)
+actually checked out PR merge revision
+`051d886b84671873466eb7b0c7a8b68d751e65ea`; both revisions have tree
+`2c84456b208abf03cd1141100007b57f42575f10`. Its unaltered receipt is retained
+under `test-probes/mobdrops/evidence/hosted-46960232624/`, with wrapper and
+tested-input inventory at `integration/evidence/mobdrops-paper-26.3-bootstrap.json`.
+The actual tested JAR SHA-256 is
+`4b6e74b52a9e8d26a0a81bbf291a733e8bd61ace6be7bdc70f7b1e291d283eae`;
+raw native receipt SHA-256 is
+`851a82d2649656a8330468c9eb5c70eb078e272db727dcda3914782ebf19d4ed`.
+Product artifact `15647982946` and native artifact `15648671278` were downloaded,
+ZIP-digest checked, and independently verified before preserving their evidence.
+
+The observer completed six suites covering twelve distinct actual entity deaths.
+Exact drops and all negative matches, invalid/empty/legacy/restored rule reloads,
+module-owned listener/command binding, clean stop/restart, configuration bytes
+and world UUID all passed. Both access-policy flags were false after restart
+without suppressing matching drops. Strict native error lists were empty.
+Earlier failed receipts remain FAILED; the later separate local success is not
+substituted for this hosted proof or relabeled as a newer candidate.
+
+The manifest gate now requires the complete native proof plus the unchanged
+historical source-only milestone. The latter remains separately stored with
+its original false artifact/native flags. The primary evidence binds the actual
+hosted revision and JAR hash, while platform targets remain UNTESTED for full
+qualification and `stable_ready` remains false. This candidate records
+**6 integrated experimental / 0 fully runtime-qualified / 37 eligible pending**.
+All 43 eligible addons still require their complete qualification gates.
+
+Networks PR #82 merged as `65250954240fcd73f7cc337648799edfc1e8690a` after
+all 11 exact-head checks passed at `73bcfe01e2405a808747a113bcb9c285b7659951`.
+MobDrops is reconciled with that main and PR #83 now targets main. Supreme #79
+and the independent FlowerPower #84 branch remain separately owned.
+
+An independent lifecycle review found one additional diagnostic defect:
+cleanup failure could hide the original startup exception. Startup now retains
+that cause, attaches a cleanup failure as suppressed and throws explicitly,
+while keeping the existing stop handle available for a cleanup retry. Valid
+startup/drop behavior and all historical identities are unchanged. The revised
+sources genuinely compiled and passed real parser/snapshot/command-cleanup
+tests, ShadowJar, and all core/IE2/Networks/MobDrops archive and mutation gates
+locally using existing verified dependency bytes. That subsequent local JAR is
+`0678af5e79204a76d2946b817381909fec7b12e434cb000bcba5725ad9f57934`.
+It is separate from the first hosted native artifact; the publication must
+pass its own current-head compilation and native suites before merge.

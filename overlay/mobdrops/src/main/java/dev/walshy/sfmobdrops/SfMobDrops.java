@@ -83,9 +83,16 @@ public final class SfMobDrops implements SlimefunAddon, Listener, AutoCloseable 
         try {
             addon.enable();
         } catch (IOException | InvalidConfigurationException | RuntimeException exception) {
-            addon.close();
+            try {
+                addon.close();
+            } catch (RuntimeException | LinkageError cleanupFailure) {
+                // Keep the original startup diagnosis and the retained stop
+                // handle so the shared bootstrap can retry incomplete cleanup.
+                if (cleanupFailure != exception) exception.addSuppressed(cleanupFailure);
+            }
             host.getLogger().log(Level.SEVERE,
                 "Unified MobDrops could not initialize; existing configuration was not overwritten", exception);
+            throw new IllegalStateException("Unified MobDrops initialization failed", exception);
         }
     }
 

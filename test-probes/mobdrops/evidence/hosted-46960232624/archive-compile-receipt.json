@@ -1,0 +1,371 @@
+{
+    "schema": 1,
+    "module": "mobdrops",
+    "source_pin": "8943594f006a443ce8a77113f76709c871d03697",
+    "compile_status": "passed",
+    "configuration_snapshot_tests": "passed",
+    "java_release": 25,
+    "runtime_registered": false,
+    "artifact_built": false,
+    "source_receipt_sha256": "ee663b2f243f80ddcd93eb9825957e04aa06922d62ecdb5824525add4b4f8baf",
+    "compiled_classes": [
+        {
+            "path": "build/classes/java/main/dev/walshy/sfmobdrops/Config.class",
+            "sha256": "c1d92d3129365febd478b51c2bdffe12b6e9d2864d50b320f1220f00cbb58116"
+        },
+        {
+            "path": "build/classes/java/main/dev/walshy/sfmobdrops/Constants.class",
+            "sha256": "6ce5e27f7f86848cbfcca0de4292820208e42ef7bc7b5dd7f8aa4876bfd20182"
+        },
+        {
+            "path": "build/classes/java/main/dev/walshy/sfmobdrops/Guis.class",
+            "sha256": "91a24f62805cac5ea1caea4fea1f7e5d834f7e3eea5c9865d90dd7bf701dbc46"
+        },
+        {
+            "path": "build/classes/java/main/dev/walshy/sfmobdrops/MobDropsCommand.class",
+            "sha256": "92545521f16e4042759d2daaab416dbf0cc7ed8b495ce34b60a6059050e1fb15"
+        },
+        {
+            "path": "build/classes/java/main/dev/walshy/sfmobdrops/SfMobDrops.class",
+            "sha256": "f53918f5b6d96ee25ab4c54b333638486dbde6be6c7159ec2d26644878a45ab8"
+        },
+        {
+            "path": "build/classes/java/main/dev/walshy/sfmobdrops/drops/Drop.class",
+            "sha256": "8395dacf2469c3e4dde71fa36f193f44d5b06623471535963fce1164da5a27be"
+        },
+        {
+            "path": "build/classes/java/main/dev/walshy/sfmobdrops/drops/MobDrop.class",
+            "sha256": "39dad80fc88f223e360d7c439affb00c7a453f5427d6afd1b5fdf76bb97d32aa"
+        }
+    ],
+    "compile_jars": [
+        {
+            "file": "HikariCP-5.1.0.jar",
+            "sha256": "a47a6ee62379694ee52c30036f0931b72f9aee2a801d590341ed82bd839e2134"
+        },
+        {
+            "file": "MorePersistentDataTypes-2.4.0.jar",
+            "sha256": "2aa763933223dcb965abfc42be007fb78a07c9c20f9862f03e62b2c6bef2c452"
+        },
+        {
+            "file": "SlimeHUD-1.3.0.jar",
+            "sha256": "cc69855322cae2ecf3fb7ff081364f59b5f011821b146ef56a504b7cc4b6fef5"
+        },
+        {
+            "file": "SlimefunCompLib-b7a2bd8.jar",
+            "sha256": "260f46a8fae37992867c39526f7f0759ceb1f70cd39fc8e80382f398da0a5f06"
+        },
+        {
+            "file": "SlimefunTranslation-e03b01a7b7.jar",
+            "sha256": "521d3c3dceb4e85bfc558594d6269bce0368506bb43d13f875ead4e41d01f856"
+        },
+        {
+            "file": "VaultAPI-1.7.1.jar",
+            "sha256": "46cbb044e6013b0f14e99b08c2afc273f5554b7da5320e36614ddb9d719cebcc"
+        },
+        {
+            "file": "adventure-api-5.2.0.jar",
+            "sha256": "7e52fe7190be3e87b3b3f71712cfa12315fcd27109f302a7b440c12f01fae827"
+        },
+        {
+            "file": "adventure-key-5.2.0.jar",
+            "sha256": "0184d173200e2eef8fbc791f622d1d58fd459f8930c616b5a4fe79e83eda6c55"
+        },
+        {
+            "file": "adventure-text-logger-slf4j-5.2.0.jar",
+            "sha256": "ae79b7f3846c5d973b37c7eec03190bd44e182918d1346e7705c5991a1b5dfb3"
+        },
+        {
+            "file": "adventure-text-minimessage-5.2.0.jar",
+            "sha256": "e1871aba1511dbe49cff211c10f85682886014161e5d629318aa69583c31a2c0"
+        },
+        {
+            "file": "adventure-text-serializer-gson-5.2.0.jar",
+            "sha256": "5b2ad1c8a65e7fa0811279b51a45d5fc574b6a6354097b545e4fdb5b68aaed73"
+        },
+        {
+            "file": "adventure-text-serializer-json-5.2.0.jar",
+            "sha256": "adb5410006175b9aa6343bfadd0bd11c4a6955ee2abc1a58abe2a3fa6cbd9ab5"
+        },
+        {
+            "file": "adventure-text-serializer-legacy-5.2.0.jar",
+            "sha256": "1231a0de417de66c59e2f2a3892ecca6b8d48621df6f1d9a2f81b01f57e328b7"
+        },
+        {
+            "file": "adventure-text-serializer-plain-5.2.0.jar",
+            "sha256": "f6424cc038a631b79cc4b74b6b353d5d007c99b38f9be482e0c2448a00eecd21"
+        },
+        {
+            "file": "annotations-26.1.0.jar",
+            "sha256": "ebc7aec252ed0c7d2d04c039d7f00e69f7b86b1f493c741d67b3ef31b986b054"
+        },
+        {
+            "file": "authlib-6.0.52.jar",
+            "sha256": "6e64f328765bd7dc70eb66341e02f5d84cff978c19bebff38c774b8a22e77538"
+        },
+        {
+            "file": "auto-service-annotations-1.1.1.jar",
+            "sha256": "16a76dd00a2650568447f5d6e3a9e2c809d9a42367d56b45215cfb89731f4d24"
+        },
+        {
+            "file": "biz.aQute.bnd.annotation-7.1.0.jar",
+            "sha256": "f69c2de3a695c113d125ac8053c92a680a3ce9d02ea25845095cf2d4626a7663"
+        },
+        {
+            "file": "brigadier-1.3.11.jar",
+            "sha256": "9d09cf4819de83dfcd38bcb212d5f2227131791cef3abbfca3321d6fb2b9a64d"
+        },
+        {
+            "file": "bstats-base-3.2.1.jar",
+            "sha256": "ea9af6291004e1e7b1ae820105c48803f513ffdd0229edfd5f2402ea7e8ff9a0"
+        },
+        {
+            "file": "bstats-bukkit-3.2.1.jar",
+            "sha256": "9506152619165f4aa7df9768d755f3c2c9ff8e95a3ccc5ded34cb49b87b50dd4"
+        },
+        {
+            "file": "bungeecord-chat-1.21-R0.2-deprecated+build.21.jar",
+            "sha256": "ce930b3ee048520a0ab538eb8d1627b301367fc1b300837235387aded6d89ba1"
+        },
+        {
+            "file": "checker-qual-4.2.3.jar",
+            "sha256": "f868f731f6e37db3e1c2140d06016477989959a2d13fc5bed9c46760cffd5ba0"
+        },
+        {
+            "file": "clearlag-core-3.1.6.jar",
+            "sha256": "c7ba1ad92b74b40eab8640509f0b8f29a39172ad44819046476c2dca54e262d5"
+        },
+        {
+            "file": "commons-codec-1.15.jar",
+            "sha256": "b3e9f6d63a790109bf0d056611fbed1cf69055826defeb9894a71369d246ed63"
+        },
+        {
+            "file": "commons-lang-2.6.jar",
+            "sha256": "50f11b09f877c294d56f24463f47d28f929cf5044f648661c0f0cfbae9a2f49c"
+        },
+        {
+            "file": "commons-lang3-3.12.0.jar",
+            "sha256": "d919d904486c037f8d193412da0c92e22a9fa24230b9d67a57855c5c31c7e94e"
+        },
+        {
+            "file": "commons-logging-1.2.jar",
+            "sha256": "daddea1ea0be0f56978ab3006b8ac92834afeefbd9b7e4e6316fca57df0fa636"
+        },
+        {
+            "file": "dough-api-1.3.1-SNAPSHOT.jar",
+            "sha256": "6b85b0f56aa003c4e6fd3d71702656d37eaa90af1cdd310597174db965dd75f5"
+        },
+        {
+            "file": "error_prone_annotations-2.48.0.jar",
+            "sha256": "b49c5c958316ed67a09c699dda9aa749caf434d51d863dea599ef36a49b9c855"
+        },
+        {
+            "file": "failureaccess-1.0.3.jar",
+            "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb"
+        },
+        {
+            "file": "fastutil-8.5.18.jar",
+            "sha256": "9094ae67d01d0ad246f886f11ad557fc2e79c72cbf3feed83e1512a8ae90a74a"
+        },
+        {
+            "file": "gson-2.14.0.jar",
+            "sha256": "2cbd119bf1961c28788310963dc80ba65f58cdeec1dd139c8bdb1240faa2c36f"
+        },
+        {
+            "file": "guava-33.6.0-jre.jar",
+            "sha256": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3"
+        },
+        {
+            "file": "guizhanlib-all-2.5.0.jar",
+            "sha256": "c01f1a95fee2e075fe4040a78ffae87c81d6287a34acbb12eee837c5ef142080"
+        },
+        {
+            "file": "guizhanlib-kt-all-0.2.0.jar",
+            "sha256": "98c18aca891f7971fae970166e5510bd528b90af6e09c173a6f33f34423be61a"
+        },
+        {
+            "file": "httpasyncclient-4.1.5.jar",
+            "sha256": "0c1877489a9d1ba4fa50f6cfcab11d1123618858cb31d56afaab5afdd5064d99"
+        },
+        {
+            "file": "httpclient-4.5.13.jar",
+            "sha256": "6fe9026a566c6a5001608cf3fc32196641f6c1e5e1986d1037ccdbd5f31ef743"
+        },
+        {
+            "file": "httpcore-4.4.13.jar",
+            "sha256": "e06e89d40943245fcfa39ec537cdbfce3762aecde8f9c597780d2b00c2b43424"
+        },
+        {
+            "file": "httpcore-nio-4.4.13.jar",
+            "sha256": "71fcfbe869002c48563cc5979fc734571c8d0d167ccce42970c932f337981f19"
+        },
+        {
+            "file": "httpmime-4.5.13.jar",
+            "sha256": "06e754d99245b98dcc2860dcb43d20e737d650da2bf2077a105f68accbd5c5cc"
+        },
+        {
+            "file": "itemsadder-api-3.6.1.jar",
+            "sha256": "96bba290c56671067d7bc4e4886ef0374a18eece87991843f1a802fb817a84ef"
+        },
+        {
+            "file": "j2objc-annotations-3.1.jar",
+            "sha256": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b"
+        },
+        {
+            "file": "javax.inject-1.jar",
+            "sha256": "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
+        },
+        {
+            "file": "joml-1.10.9.jar",
+            "sha256": "feca4db853371704338621c120acc5cc32300d8af635fa42414b6213301e216b"
+        },
+        {
+            "file": "jspecify-1.0.0.jar",
+            "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab"
+        },
+        {
+            "file": "jsr305-3.0.2.jar",
+            "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+        },
+        {
+            "file": "kotlin-reflect-2.3.21.jar",
+            "sha256": "33e37d9dfa86c7a29ab34e975b5f4a1287b458878611051f3485652220c1a2cb"
+        },
+        {
+            "file": "kotlin-stdlib-2.3.21.jar",
+            "sha256": "6f64eac736db9434dd6925b4a518b9d1d17177652320c37916cf9ba3ce7d7d7a"
+        },
+        {
+            "file": "listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
+            "sha256": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99"
+        },
+        {
+            "file": "log4j-api-2.26.0.jar",
+            "sha256": "820de7bbaf430eaf2e3e5ccb92f23e2085797c5ac4d4f7fc6c8b660fbefa1dbc"
+        },
+        {
+            "file": "log4j-core-2.24.1.jar",
+            "sha256": "00bcf388472ca80a687014181763b66d777177f22cbbf179fd60e1b1ac9bc9b0"
+        },
+        {
+            "file": "lombok-1.18.44.jar",
+            "sha256": "c6e91bfdc358bb1efb25ee185e95aaf9b600043e5f81d03bd76aefc01035bf86"
+        },
+        {
+            "file": "maven-artifact-3.9.6.jar",
+            "sha256": "ad7a0fb408f8e47585ccc0d0011e0b501d93bfc9888d369bbd4a043d19475073"
+        },
+        {
+            "file": "maven-builder-support-3.9.6.jar",
+            "sha256": "e1f4d2784459ce8a34b9dae1829a1999b569e483e21ee9faa7368691e729296e"
+        },
+        {
+            "file": "maven-model-3.9.6.jar",
+            "sha256": "4f8f07fdb6b8701fa89a23a2edf830808fd65892d90cce40c0e6df7c8f2fcb62"
+        },
+        {
+            "file": "maven-model-builder-3.9.6.jar",
+            "sha256": "5f96dafbc411ee4b1e8426368d0d31d05ab5a4dace69808143142a0017598721"
+        },
+        {
+            "file": "maven-repository-metadata-3.9.6.jar",
+            "sha256": "e047a67b204c434994253e2ab5bdff5fe8cb7ada9316ac3e754c39f900ea847b"
+        },
+        {
+            "file": "maven-resolver-api-1.9.18.jar",
+            "sha256": "ebfb9e1dfeea3c2017905184581e007874b4eaac9d28bfffcfe5133d70ac6339"
+        },
+        {
+            "file": "maven-resolver-impl-1.9.18.jar",
+            "sha256": "6bb9c90d007098004749c867da2eaf5785fc1139907718749c1097bdb2929bf8"
+        },
+        {
+            "file": "maven-resolver-named-locks-1.9.18.jar",
+            "sha256": "098de7bbc5b0b26c3eff74ac30ffba6680fdab9bf4aebab95c3f5e2fe9eaeea8"
+        },
+        {
+            "file": "maven-resolver-provider-3.9.6.jar",
+            "sha256": "73b00b244b7b9e285654a45e765892bf5d369da77d42b5b4b5429122ed198a33"
+        },
+        {
+            "file": "maven-resolver-spi-1.9.18.jar",
+            "sha256": "d364fce9a17b0e0b073c26efa92af95b29c00c42943dced4a1168a7923fd3fe1"
+        },
+        {
+            "file": "maven-resolver-util-1.9.18.jar",
+            "sha256": "2eb0ea667bc489384478231dda7516407d4b5b22a138077229871de9362a7ae2"
+        },
+        {
+            "file": "mcMMO-2.1.225.jar",
+            "sha256": "b6833e5fd2bc86102a3b76364134475ae32bc7c6b6c046ae485951c72c657d30"
+        },
+        {
+            "file": "option-1.1.0.jar",
+            "sha256": "97b69b4b17dfe02217c9131ad342564cbc9aebd04c75eb689639b5f78fd4b11c"
+        },
+        {
+            "file": "orebfuscator-api-5.3.0.jar",
+            "sha256": "33478836fd78195d26d7c5f6600d2afd88fab00244aee9d11d797c60a0dd0bf8"
+        },
+        {
+            "file": "org.eclipse.sisu.inject-0.9.0.M2.jar",
+            "sha256": "9b62bcfc352a2ec87da8b01e37c952a54d358bbb1af3f212648aeafe7ab2dbb5"
+        },
+        {
+            "file": "org.osgi.annotation.bundle-2.0.0.jar",
+            "sha256": "b9c9546ec5be3ebc2e85ba4919150ad76d64594805282fc895133a47d264a7ae"
+        },
+        {
+            "file": "org.osgi.annotation.versioning-1.1.2.jar",
+            "sha256": "f51f235e80df8ffbc30ef1b557b6ea38a696632d675404ec117e952978b8b863"
+        },
+        {
+            "file": "org.osgi.resource-1.0.0.jar",
+            "sha256": "81fc50f1f1d38a4af28e131907d4afe213249aab05060484edca0e60c4af9b4a"
+        },
+        {
+            "file": "org.osgi.service.serviceloader-1.0.0.jar",
+            "sha256": "8f876ce2a9aa4e95b1f1952950255103e2487425050a654f3285447ba601c154"
+        },
+        {
+            "file": "paper-api-26.3.build.273-stable.jar",
+            "sha256": "11906d2b9252f426c55c95fde27f8b799dd603104e36eca4b2f2162673d9a227"
+        },
+        {
+            "file": "placeholderapi-2.11.6.jar",
+            "sha256": "b20cb09db1cd79f76b9172e5114dfde6f34c558069e3bd7b72b14f718bc5dffd"
+        },
+        {
+            "file": "plexus-interpolation-1.26.jar",
+            "sha256": "b3b5412ce17889103ea564bcdfcf9fb3dfa540344ffeac6b538a73c9d7182662"
+        },
+        {
+            "file": "plexus-utils-3.5.1.jar",
+            "sha256": "86e0255d4c879c61b4833ed7f13124e8bb679df47debb127326e7db7dd49a07b"
+        },
+        {
+            "file": "postgresql-42.7.7.jar",
+            "sha256": "157963d60ae66d607e09466e8c0cdf8087e9cb20d0159899ffca96bca2528460"
+        },
+        {
+            "file": "slf4j-api-2.0.17.jar",
+            "sha256": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832"
+        },
+        {
+            "file": "snakeyaml-2.2.jar",
+            "sha256": "1467931448a0817696ae2805b7b8b20bfb082652bf9c4efaed528930dc49389b"
+        },
+        {
+            "file": "unirest-java-3.14.5.jar",
+            "sha256": "f0cc339221e9e759681bd1435f5918f460beadec4745c27a8719af6da26d45e5"
+        },
+        {
+            "file": "worldedit-bukkit-7.3.6.jar",
+            "sha256": "16eb28643c9e8834c16a6a95c07d1ca2d8a2e78405befa6395592fc24d8a970b"
+        },
+        {
+            "file": "worldedit-core-7.3.6.jar",
+            "sha256": "b620d01c36d8eaff77730ac8d9e152a4321d4dc6e62e54e1c5c8a47b250f936c"
+        }
+    ]
+}

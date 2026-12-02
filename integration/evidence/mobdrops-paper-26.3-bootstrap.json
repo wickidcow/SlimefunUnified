@@ -1,0 +1,533 @@
+{
+  "schema_version": 1,
+  "module": "mobdrops",
+  "source_sha": "8943594f006a443ce8a77113f76709c871d03697",
+  "source_pins": {
+    "legacy-core": "f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8",
+    "infinityexpansion2": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
+    "networksexp": "9757e25a9e7f63588c7d94813dd02323bf3054d9",
+    "mobdrops": "8943594f006a443ce8a77113f76709c871d03697"
+  },
+  "scope": "Hosted Paper 26.3 source registration, twelve real entity death observations, atomic reload behavior, configuration/world identity preservation and policy-disabled clean restart; not full runtime qualification.",
+  "receipt": {
+    "schema": 1,
+    "revision": "051d886b84671873466eb7b0c7a8b68d751e65ea",
+    "state": "PAPER_DEATH_RELOAD_POLICY_RESTART_PASSED",
+    "runtime_qualified": false,
+    "harness_sha256": "8eccbe31c6632619033781040a06d15aad4321e10dbc12ddb8ea99d4f664814a",
+    "server_helper_sha256": "13f5920572dbf1522f499846a7cbdefd2ec336982d73e30e74398b87b26044c4",
+    "not_tested": [
+      "actual player Guide/crafting UI and OP bypass",
+      "machine/storage item world round-trips",
+      "full migration",
+      "automation",
+      "comprehensive anti-dupe",
+      "Folia scheduler safety",
+      "Purpur and Folia native runs",
+      "other-addon gameplay"
+    ],
+    "boot": {
+      "baseline": {
+        "bound": true,
+        "cases": [
+          {
+            "case": "matching",
+            "death_events": 1,
+            "entity_uuid": "b1d5d655-3c89-428f-a30b-ccf01570628c",
+            "slimefun_drops": {
+              "MAGIC_LUMP_1": 3
+            }
+          },
+          {
+            "case": "wrong_entity",
+            "death_events": 1,
+            "entity_uuid": "7c8ddd8d-7902-4429-a92b-08fbd82d72e1",
+            "slimefun_drops": {}
+          },
+          {
+            "case": "wrong_name",
+            "death_events": 1,
+            "entity_uuid": "0482cc77-2559-4fb8-bdaf-79190ee7669b",
+            "slimefun_drops": {}
+          },
+          {
+            "case": "missing_tag",
+            "death_events": 1,
+            "entity_uuid": "7b0dacb9-48cf-40e1-a2c1-a107871a9097",
+            "slimefun_drops": {}
+          }
+        ],
+        "command_labels": 4,
+        "diagnostics": "Unified MobDrops registry: listeners=2/2; command-labels=4/4; rules=1; closed=false; bound=true; guide-visible=true; player-crafting=true",
+        "guide_visible": true,
+        "listeners": 2,
+        "minecraft_version": "26.3",
+        "nonce": "00c0ef74ee234c6e8a10cc947d6c9dbe",
+        "ok": true,
+        "player_crafting": true,
+        "rule_count": 1,
+        "rules_sha256": "7b176fb9bb7fc7622ebfe99ff9fe608b41441e558d6842467f483575276b7ac7",
+        "schema": 1,
+        "server_name": "Paper",
+        "server_version": "26.3-273-f9a9898 (MC: 26.3)",
+        "suite": "baseline",
+        "template_unchanged": true,
+        "world_uuid": "264eceaa-6ff8-4e8f-8cad-74b8b33f7906"
+      },
+      "retained": {
+        "bound": true,
+        "cases": [
+          {
+            "case": "matching",
+            "death_events": 1,
+            "entity_uuid": "52aefae1-f050-42b2-88ec-4365cae201f6",
+            "slimefun_drops": {
+              "MAGIC_LUMP_1": 3
+            }
+          }
+        ],
+        "command_labels": 4,
+        "diagnostics": "Unified MobDrops registry: listeners=2/2; command-labels=4/4; rules=1; closed=false; bound=true; guide-visible=true; player-crafting=true",
+        "guide_visible": true,
+        "listeners": 2,
+        "minecraft_version": "26.3",
+        "nonce": "c6e0413303a545a5a0fe45893d9d874f",
+        "ok": true,
+        "player_crafting": true,
+        "rule_count": 1,
+        "rules_sha256": "7b176fb9bb7fc7622ebfe99ff9fe608b41441e558d6842467f483575276b7ac7",
+        "schema": 1,
+        "server_name": "Paper",
+        "server_version": "26.3-273-f9a9898 (MC: 26.3)",
+        "suite": "retained",
+        "template_unchanged": true,
+        "world_uuid": "264eceaa-6ff8-4e8f-8cad-74b8b33f7906"
+      },
+      "empty": {
+        "bound": true,
+        "cases": [
+          {
+            "case": "matching",
+            "death_events": 1,
+            "entity_uuid": "3fd126d2-44df-4788-9b79-fc932fbf9927",
+            "slimefun_drops": {}
+          }
+        ],
+        "command_labels": 4,
+        "diagnostics": "Unified MobDrops registry: listeners=2/2; command-labels=4/4; rules=0; closed=false; bound=true; guide-visible=true; player-crafting=true",
+        "guide_visible": true,
+        "listeners": 2,
+        "minecraft_version": "26.3",
+        "nonce": "f420356cfa4348e8b918b8d2b3802377",
+        "ok": true,
+        "player_crafting": true,
+        "rule_count": 0,
+        "rules_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "schema": 1,
+        "server_name": "Paper",
+        "server_version": "26.3-273-f9a9898 (MC: 26.3)",
+        "suite": "empty",
+        "template_unchanged": true,
+        "world_uuid": "264eceaa-6ff8-4e8f-8cad-74b8b33f7906"
+      },
+      "legacy": {
+        "bound": true,
+        "cases": [
+          {
+            "case": "matching",
+            "death_events": 1,
+            "entity_uuid": "dd8baa8a-af75-4b11-8293-f9b098b8f00d",
+            "slimefun_drops": {
+              "MAGIC_LUMP_1": 3
+            }
+          }
+        ],
+        "command_labels": 4,
+        "diagnostics": "Unified MobDrops registry: listeners=2/2; command-labels=4/4; rules=1; closed=false; bound=true; guide-visible=true; player-crafting=true",
+        "guide_visible": true,
+        "listeners": 2,
+        "minecraft_version": "26.3",
+        "nonce": "f1b86de0abf8412681b7c945bdd9c349",
+        "ok": true,
+        "player_crafting": true,
+        "rule_count": 1,
+        "rules_sha256": "7b176fb9bb7fc7622ebfe99ff9fe608b41441e558d6842467f483575276b7ac7",
+        "schema": 1,
+        "server_name": "Paper",
+        "server_version": "26.3-273-f9a9898 (MC: 26.3)",
+        "suite": "legacy",
+        "template_unchanged": true,
+        "world_uuid": "264eceaa-6ff8-4e8f-8cad-74b8b33f7906"
+      },
+      "restored": {
+        "bound": true,
+        "cases": [
+          {
+            "case": "matching",
+            "death_events": 1,
+            "entity_uuid": "73149bb5-151a-45d2-9e85-a62632093b7e",
+            "slimefun_drops": {
+              "MAGIC_LUMP_1": 3
+            }
+          }
+        ],
+        "command_labels": 4,
+        "diagnostics": "Unified MobDrops registry: listeners=2/2; command-labels=4/4; rules=1; closed=false; bound=true; guide-visible=true; player-crafting=true",
+        "guide_visible": true,
+        "listeners": 2,
+        "minecraft_version": "26.3",
+        "nonce": "da31ff02c47249559d86b0049490cb86",
+        "ok": true,
+        "player_crafting": true,
+        "rule_count": 1,
+        "rules_sha256": "7b176fb9bb7fc7622ebfe99ff9fe608b41441e558d6842467f483575276b7ac7",
+        "schema": 1,
+        "server_name": "Paper",
+        "server_version": "26.3-273-f9a9898 (MC: 26.3)",
+        "suite": "restored",
+        "template_unchanged": true,
+        "world_uuid": "264eceaa-6ff8-4e8f-8cad-74b8b33f7906"
+      }
+    },
+    "restart": {
+      "restart": {
+        "bound": true,
+        "cases": [
+          {
+            "case": "matching",
+            "death_events": 1,
+            "entity_uuid": "69ac9c95-8c1e-40df-a451-03a3d00999b9",
+            "slimefun_drops": {
+              "MAGIC_LUMP_1": 3
+            }
+          },
+          {
+            "case": "wrong_entity",
+            "death_events": 1,
+            "entity_uuid": "ccf5562f-0d5f-4682-bba9-d8425be088c0",
+            "slimefun_drops": {}
+          },
+          {
+            "case": "wrong_name",
+            "death_events": 1,
+            "entity_uuid": "28dfca8f-4907-430d-b998-88d86f07bcf7",
+            "slimefun_drops": {}
+          },
+          {
+            "case": "missing_tag",
+            "death_events": 1,
+            "entity_uuid": "19a3557d-f054-4174-ab08-481b3fe3e82a",
+            "slimefun_drops": {}
+          }
+        ],
+        "command_labels": 4,
+        "diagnostics": "Unified MobDrops registry: listeners=2/2; command-labels=4/4; rules=1; closed=false; bound=true; guide-visible=false; player-crafting=false",
+        "guide_visible": false,
+        "listeners": 2,
+        "minecraft_version": "26.3",
+        "nonce": "134475ea3d1c420aa5edf491f2b9b811",
+        "ok": true,
+        "player_crafting": false,
+        "rule_count": 1,
+        "rules_sha256": "7b176fb9bb7fc7622ebfe99ff9fe608b41441e558d6842467f483575276b7ac7",
+        "schema": 1,
+        "server_name": "Paper",
+        "server_version": "26.3-273-f9a9898 (MC: 26.3)",
+        "suite": "restart",
+        "template_unchanged": true,
+        "world_uuid": "264eceaa-6ff8-4e8f-8cad-74b8b33f7906"
+      }
+    },
+    "java_version": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)",
+    "test_only_probe": {
+      "schema": 1,
+      "compiler": "javac 25.0.5.1",
+      "paper_api": {
+        "group": "io.papermc.paper",
+        "artifact": "paper-api",
+        "version": "26.3.build.273-stable",
+        "sha256": "11906d2b9252f426c55c95fde27f8b799dd603104e36eca4b2f2162673d9a227",
+        "java": 25,
+        "scope": "Provided API for the separate test-only probe; never packaged in Unified or the helper JAR."
+      },
+      "compile_inputs": [
+        {
+          "name": "paper-api-26.3.build.273-stable.jar",
+          "sha256": "11906d2b9252f426c55c95fde27f8b799dd603104e36eca4b2f2162673d9a227"
+        },
+        {
+          "name": "adventure-api-5.2.0.jar",
+          "sha256": "7e52fe7190be3e87b3b3f71712cfa12315fcd27109f302a7b440c12f01fae827"
+        },
+        {
+          "name": "adventure-key-5.2.0.jar",
+          "sha256": "0184d173200e2eef8fbc791f622d1d58fd459f8930c616b5a4fe79e83eda6c55"
+        },
+        {
+          "name": "annotations-26.1.0.jar",
+          "sha256": "ebc7aec252ed0c7d2d04c039d7f00e69f7b86b1f493c741d67b3ef31b986b054"
+        },
+        {
+          "name": "jsr305-3.0.2.jar",
+          "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+        },
+        {
+          "name": "guava-33.6.0-jre.jar",
+          "sha256": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3"
+        }
+      ],
+      "source_sha256": "77cf59ae69ccf2ced89a3d6352c89ccc2f9d8945596028cc4615c57656120318",
+      "descriptor_sha256": "f2043f7ebedbc37f78ec6a623df34608f99024ce359b73174b23c0ef71399b2e",
+      "jar_sha256": "5e8570a73375b88e6dbbe7828f3fef12711c4d9ebecb7a16c847f312bfb01d6c",
+      "test_only": true,
+      "native_execution": "NOT_RUN",
+      "packaged_implementation_dependencies": []
+    },
+    "unified_sha256": "4b6e74b52a9e8d26a0a81bbf291a733e8bd61ace6be7bdc70f7b1e291d283eae",
+    "server": {
+      "platform": "paper",
+      "minecraft": "26.3",
+      "build": 273,
+      "java": 25,
+      "name": "paper-26.3-273.jar",
+      "url": "https://fill-data.papermc.io/v1/objects/2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364/paper-26.3-273.jar",
+      "sha256": "2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364",
+      "size": 55322066,
+      "source_commit": "f9a9898347343ac23a52f51fa1ac31180b560177",
+      "api": "https://fill.papermc.io/v3/projects/paper/versions/26.3/builds",
+      "observed_utc": "2026-12-02",
+      "scope": "Isolated native boot/restart and registration probe only; not gameplay qualification."
+    },
+    "config_sha256": "6e34e257f994e329832fcaf1db557ad197a6b89e87f7bd35bc6497317da7146b",
+    "isolated_directory": "/home/runner/work/SlimefunUnified/SlimefunUnified/build/native-mobdrops/paper-26.3-sod2jf94"
+  },
+  "tested_inputs": {
+    "schema_version": 1,
+    "revision": "051d886b84671873466eb7b0c7a8b68d751e65ea",
+    "source_pins": {
+      "legacy-core": "f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8",
+      "infinityexpansion2": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
+      "networksexp": "9757e25a9e7f63588c7d94813dd02323bf3054d9",
+      "mobdrops": "8943594f006a443ce8a77113f76709c871d03697"
+    },
+    "receipt_canonical_sha256": "bfc458fdb67dbcb789690ee2dea04a1dc11c5a9b30516a6b0a00f7ad347d2559",
+    "source_files": {
+      "scripts/native_mobdrops_smoke.py": "8eccbe31c6632619033781040a06d15aad4321e10dbc12ddb8ea99d4f664814a",
+      "scripts/native_ie2_smoke.py": "13f5920572dbf1522f499846a7cbdefd2ec336982d73e30e74398b87b26044c4",
+      "test-probes/mobdrops/src/main/java/com/wickidcow/slimefununified/testprobe/MobDropsNativeProbe.java": "77cf59ae69ccf2ced89a3d6352c89ccc2f9d8945596028cc4615c57656120318",
+      "test-probes/mobdrops/src/main/resources/plugin.yml": "f2043f7ebedbc37f78ec6a623df34608f99024ce359b73174b23c0ef71399b2e"
+    },
+    "artifacts": {
+      "SlimefunUnified.jar": "4b6e74b52a9e8d26a0a81bbf291a733e8bd61ace6be7bdc70f7b1e291d283eae",
+      "TestOnly-MobDropsNativeProbe.jar": "5e8570a73375b88e6dbbe7828f3fef12711c4d9ebecb7a16c847f312bfb01d6c",
+      "paper-26.3-273.jar": "2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364"
+    },
+    "probe_compile_inputs": [
+      {
+        "name": "paper-api-26.3.build.273-stable.jar",
+        "sha256": "11906d2b9252f426c55c95fde27f8b799dd603104e36eca4b2f2162673d9a227"
+      },
+      {
+        "name": "adventure-api-5.2.0.jar",
+        "sha256": "7e52fe7190be3e87b3b3f71712cfa12315fcd27109f302a7b440c12f01fae827"
+      },
+      {
+        "name": "adventure-key-5.2.0.jar",
+        "sha256": "0184d173200e2eef8fbc791f622d1d58fd459f8930c616b5a4fe79e83eda6c55"
+      },
+      {
+        "name": "annotations-26.1.0.jar",
+        "sha256": "ebc7aec252ed0c7d2d04c039d7f00e69f7b86b1f493c741d67b3ef31b986b054"
+      },
+      {
+        "name": "jsr305-3.0.2.jar",
+        "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+      },
+      {
+        "name": "guava-33.6.0-jre.jar",
+        "sha256": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3"
+      }
+    ],
+    "native_outputs": {
+      "historical-config.yml": "6e34e257f994e329832fcaf1db557ad197a6b89e87f7bd35bc6497317da7146b",
+      "policy-before.yml": "8a7d62c59eefde3305256e64a0498fb1d36f15a37370c6382293e6fb16adccbf",
+      "policy-after.yml": "eb24fc6046cdece12a9c4cd5aebb5a7ccbae3dcee7a99b83168dfadf2de1f591"
+    }
+  },
+  "provenance": {
+    "workflow_run": {
+      "run_id": 46960232624,
+      "run_url": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46960232624",
+      "event": "pull_request",
+      "head_sha": "4faa950160cd5d829ada60bfccef1f1c5b8aa645",
+      "status": "completed",
+      "conclusion": "success",
+      "workflow_path": ".github/workflows/unified-core-prototype.yml",
+      "created_at": "2026-12-02T20:09:58Z",
+      "run_attempt": 1,
+      "tested_revision": "051d886b84671873466eb7b0c7a8b68d751e65ea",
+      "tested_tree": "2c84456b208abf03cd1141100007b57f42575f10",
+      "merge_parents": [
+        "33b55ec44cf6b641cf172eb871cd0124f0de68bf",
+        "4faa950160cd5d829ada60bfccef1f1c5b8aa645"
+      ],
+      "pull_request_head": "4faa950160cd5d829ada60bfccef1f1c5b8aa645",
+      "pull_request_head_tree": "2c84456b208abf03cd1141100007b57f42575f10",
+      "jobs": [
+        {
+          "id": 143745861488,
+          "name": "prototype-core",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143748601600,
+          "name": "paper-mobdrops-death-reload-restart",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143748601610,
+          "name": "paper-ie2-boot-restart",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 143748601789,
+          "name": "paper-networks-boot-restart",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 15648671278,
+          "name": "Paper-26.3-MobDrops-native-evidence-NOT-RUNTIME-QUALIFICATION",
+          "size_in_bytes": 35399,
+          "sha256": "fab7b9086522d6523f7592df85f6e951c63598b4bb576ed3cc888d65d80fc398",
+          "head_sha": "4faa950160cd5d829ada60bfccef1f1c5b8aa645",
+          "created_at": "2026-12-02T20:15:00Z"
+        },
+        {
+          "id": 15647982946,
+          "name": "SlimefunUnified-EXPERIMENTAL-NOT-PRODUCTION",
+          "size_in_bytes": 16115720,
+          "sha256": "b7651ffa5e0d58ca60ab6a09d3b21bf3d8535cf96d0c8b9cf58d1d8812df49ae",
+          "head_sha": "4faa950160cd5d829ada60bfccef1f1c5b8aa645",
+          "created_at": "2026-12-02T20:13:51Z"
+        }
+      ],
+      "independent_archive_gates": [
+        {
+          "script": "scripts/verify_unified_jar.py",
+          "exit_code": 0,
+          "output": "Validated experimental core JAR (18,074,519 bytes), exact upstream f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8"
+        },
+        {
+          "script": "scripts/verify_networks_jar.py",
+          "exit_code": 0,
+          "output": "Verified actual Networks shared-host candidate: 540 Java25 classes; native registration remains a separate gate."
+        },
+        {
+          "script": "scripts/verify_mobdrops_jar.py",
+          "exit_code": 0,
+          "output": "Verified 10 genuine MobDrops Java25 runtime classes; native behavior remains a separate gate."
+        },
+        {
+          "script": "scripts/check_owner_exclusion.py",
+          "exit_code": 0,
+          "output": "PASS archive-path exclusion gate (not source/feature equivalence verification)"
+        }
+      ],
+      "updated_at": "2026-12-02T20:15:14Z"
+    },
+    "actual_checkout_note": "The pull_request workflow checked out merge commit 051d886b84671873466eb7b0c7a8b68d751e65ea in both build and native jobs. That merge has the same tree as PR head 4faa950160cd5d829ada60bfccef1f1c5b8aa645 and local fe73168f2a9b808f21e2d97bfa1aea7778be8acd. The original merge revision remains unchanged in receipt and tested_inputs.",
+    "raw_receipt_path": "test-probes/mobdrops/evidence/hosted-46960232624/receipt.json",
+    "raw_receipt_sha256": "851a82d2649656a8330468c9eb5c70eb078e272db727dcda3914782ebf19d4ed",
+    "archive_receipts": {
+      "unified/addons/mobdrops/source-receipt.json": {
+        "path": "test-probes/mobdrops/evidence/hosted-46960232624/archive-source-receipt.json",
+        "sha256": "ee663b2f243f80ddcd93eb9825957e04aa06922d62ecdb5824525add4b4f8baf"
+      },
+      "unified/addons/mobdrops/compile-receipt.json": {
+        "path": "test-probes/mobdrops/evidence/hosted-46960232624/archive-compile-receipt.json",
+        "sha256": "14b305d87edc30691f278b1524618c1881c275b24496c1c8bd898f286190116d"
+      },
+      "unified/addons/mobdrops/runtime-receipt.json": {
+        "path": "test-probes/mobdrops/evidence/hosted-46960232624/archive-runtime-receipt.json",
+        "sha256": "99c94639826994e8207fd661e01d430cd7c2f624763f575d329046330ce5681f"
+      },
+      "unified/addons/networksexp/source-receipt.json": {
+        "sha256": "fa46bb485e1b4eaf5037727b7547079ed7f39b5ae961c9f10cd1caf1d29a3027"
+      },
+      "unified/addons/networksexp/compile-receipt.json": {
+        "sha256": "bdd48f454afad025700a1a230a937fb0761c84b1cca1f9c212bd87888205c838"
+      }
+    },
+    "raw_native_output_paths": {
+      "historical-config.yml": "test-probes/mobdrops/evidence/hosted-46960232624/historical-config.yml",
+      "policy-before.yml": "test-probes/mobdrops/evidence/hosted-46960232624/policy-before.yml",
+      "policy-after.yml": "test-probes/mobdrops/evidence/hosted-46960232624/policy-after.yml"
+    },
+    "native_logs": {
+      "boot": {
+        "artifact_member": "boot.log",
+        "sha256": "0f0ac02c83cfddbf5a91edefc1414472b615a79a1f389b22d5bd2c7697970815",
+        "bytes": 27108,
+        "strict_error_lines": [],
+        "clean_stop_observed": true,
+        "required_core_health_passed": true,
+        "health_sha256": "1a4741367806105695d019506128bdebee27a3e3dd1552d9e58ac549329bb68c",
+        "previous_clean_shutdown_acknowledged": true
+      },
+      "restart": {
+        "artifact_member": "restart.log",
+        "sha256": "6ff384e77f593676502ae647673342c65c793d09195b8189b4382418e847adc0",
+        "bytes": 21398,
+        "strict_error_lines": [],
+        "clean_stop_observed": true,
+        "required_core_health_passed": true,
+        "health_sha256": "10b50091f4b3c5bfea8eeb366268f4e34ad9ef472e556668c51ea1f4e83a9c32",
+        "previous_clean_shutdown_acknowledged": true
+      }
+    },
+    "server_verification": "Hosted runner validated exact locked Paper bytes before boot; the same official downloaded Paper 273 bytes were independently rehashed locally. The server JAR is not included in the native evidence ZIP.",
+    "observer_verification": "Downloaded helper JAR hash and descriptor matched the nested compiler receipt; only its two observer classes and plugin.yml were present. Six compiler input hashes matched the frozen tested-tree lock and separately verified provided API files.",
+    "source_build_verification": "Downloaded product passed independent core/IE2, Networks, MobDrops and exclusion archive validators. Embedded MobDrops source/compiler/runtime receipts and all ten actual runtime class hashes agree.",
+    "supplementary_local_failures": [
+      {
+        "path": "test-probes/mobdrops/evidence/local-failed-history/attempt-1-shutdown-receipt.json",
+        "sha256": "b1b32beca45218c3d4b23fcaf59cdb02ad7864ea9ed11b9a18e90e82a4d28dbc",
+        "state": "FAILED",
+        "used_for_hosted_pass": false
+      },
+      {
+        "path": "test-probes/mobdrops/evidence/local-failed-history/attempt-2-paper-fetch-receipt.json",
+        "sha256": "40d1531c3beb45d6d195a3cd614b80ee5e783603f64441fe56de6921f0654006",
+        "state": "FAILED",
+        "used_for_hosted_pass": false
+      }
+    ],
+    "additional_tested_source_files": {
+      "test-probes/mobdrops/compile-inputs.json": "1a2ecf6474cae93e5b775c3c96d3b5dcc63f45b139df23a0c74194f4510d395e",
+      "test-probes/mobdrops/paper-api-lock.json": "e5bd03935ff4966693c5b899cc50bbed145bbfa5be76c5806da40c9ed845ba57",
+      "integration/native/paper-26.3-273.json": "18ce9e1655c2ec5c8658ac28323bdfe1f35bd78b645c488f86f8c79f031f17c2",
+      "scripts/run_mobdrops_native_ci.py": "07b869ac45048c688d3561abe7299714a4827160f8474e2486518529bbfb08e6",
+      "scripts/assemble_unified.sh": "2d7eb524f8e172d68c3ec601379813e75c0c6bb91da812de3a914232be8b94d1",
+      "scripts/prepare_mobdrops_runtime.py": "01a74e759bb591befe8ff9dcb029ebe85605ba578776635cf2e27d8c7d9bc31a",
+      "scripts/verify_mobdrops_stage.py": "e7c4236de340707ef4101279c06b820e9766e53a990ba8a8281b35c9b21dee0e",
+      "overlay/mobdrops/src/main/java/dev/walshy/sfmobdrops/SfMobDrops.java": "971a58bc558b0adeec39daad67b5f023610280a3973e7a28f85e5116d9076b07"
+    }
+  },
+  "not_qualified": [
+    "actual player Guide/crafting UI and OP bypass",
+    "machine/storage item world round-trips",
+    "full migration",
+    "automation",
+    "comprehensive anti-dupe",
+    "Folia scheduler safety",
+    "Purpur and Folia native runs",
+    "other-addon gameplay"
+  ],
+  "stable_release_ready": false
+}

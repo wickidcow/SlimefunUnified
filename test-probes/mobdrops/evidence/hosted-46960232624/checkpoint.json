@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "native_evidence_status": "passed",
+  "manifest_status_unchanged": "pending",
+  "standalone_gate": "scripts/mobdrops_registration_evidence.py verify(root, projected_integrated_row) accepted; the projected row existed only in memory. No actual manifest/count change.",
+  "wrapper_path": "integration/evidence/mobdrops-paper-26.3-bootstrap.json",
+  "wrapper_sha256": "06d8556b77f50cf32a13e363ae65348194c7a92dd8daafc932a03d3c4284aeff",
+  "raw_files": {
+    "receipt.json": "851a82d2649656a8330468c9eb5c70eb078e272db727dcda3914782ebf19d4ed",
+    "probe-build-receipt.json": "93ca79e709ca4705610c72362da7d13229fbf417f1b9c9edc67aa0f53678e9ec",
+    "historical-config.yml": "6e34e257f994e329832fcaf1db557ad197a6b89e87f7bd35bc6497317da7146b",
+    "policy-before.yml": "8a7d62c59eefde3305256e64a0498fb1d36f15a37370c6382293e6fb16adccbf",
+    "policy-after.yml": "eb24fc6046cdece12a9c4cd5aebb5a7ccbae3dcee7a99b83168dfadf2de1f591",
+    "archive-source-receipt.json": "ee663b2f243f80ddcd93eb9825957e04aa06922d62ecdb5824525add4b4f8baf",
+    "archive-compile-receipt.json": "14b305d87edc30691f278b1524618c1881c275b24496c1c8bd898f286190116d",
+    "archive-runtime-receipt.json": "99c94639826994e8207fd661e01d430cd7c2f624763f575d329046330ce5681f"
+  },
+  "hosted_tested_revision": "051d886b84671873466eb7b0c7a8b68d751e65ea",
+  "hosted_head_revision": "4faa950160cd5d829ada60bfccef1f1c5b8aa645",
+  "hosted_tree": "2c84456b208abf03cd1141100007b57f42575f10",
+  "unified_sha256": "4b6e74b52a9e8d26a0a81bbf291a733e8bd61ace6be7bdc70f7b1e291d283eae",
+  "first_boot_scenarios": 5,
+  "restart_scenarios": 1,
+  "distinct_real_entity_deaths": 12,
+  "world_uuid": "264eceaa-6ff8-4e8f-8cad-74b8b33f7906",
+  "runtime_qualified": false,
+  "stable_release_ready": false,
+  "immutable_receipts_note": "Raw hosted receipt, compiler build receipt and archive receipts are copied byte-for-byte. Failed local receipts remain FAILED and are supplementary only.",
+  "remaining_limits": [
+    "actual player Guide/crafting UI and OP bypass",
+    "machine/storage item world round-trips",
+    "full migration",
+    "automation",
+    "comprehensive anti-dupe",
+    "Folia scheduler safety",
+    "Purpur and Folia native runs",
+    "other-addon gameplay"
+  ],
+  "raw_byte_preservation_note": "git diff --check reports original trailing spaces on archive-runtime-receipt.json line 54. The archived receipt is intentionally retained byte-for-byte so its SHA256 remains equal to the actual hosted JAR entry; it has not been reformatted."
+}
