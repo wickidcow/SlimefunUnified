@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Stage exact IE2 sources in a disposable core for a non-distributable mixed compile."""
+"""Stage exact IE2 sources and shared-host adapters in a disposable core."""
 import argparse
 import hashlib
 from pathlib import Path
 import re
 import shutil
 from ie2_lifecycle import adapt_lifecycle
+from ie2_policy import adapt_policy
 
 
 def checked_tree(root, relative):
@@ -624,6 +625,24 @@ def stage(core, addon):
         seen.add(target.relative_to(core).as_posix().casefold())
         planned.append((source, target))
 
+    # Compile the same real access-policy sources used by the full assembler.
+    project = Path(__file__).resolve().parents[1]
+    policy_root = project / "src/main/java"
+    policy_files = sorted((policy_root / "com/wickidcow/slimefununified/policy").glob("*.java"))
+    runtime = "com/wickidcow/slimefununified/runtime/UnifiedRuntime.java"
+    for source, target in [(f, core / "src/main/java" / f.relative_to(policy_root)) for f in policy_files] + [
+        (project / "overlay/src/main/java" / runtime, core / "src/main/java" / runtime)
+    ]:
+        if target.exists() or target.relative_to(core).as_posix().casefold() in seen:
+            raise ValueError(f"IE2 policy source collision: {target}")
+        seen.add(target.relative_to(core).as_posix().casefold())
+        planned.append((source, target))
+    receipt_source = overlay / "runtime-receipt.gradle.kts"
+    receipt_target = core / "unified/ie2-runtime-receipt.gradle.kts"
+    if receipt_target.exists():
+        raise ValueError("IE2 runtime receipt build script collision")
+    planned.append((receipt_source, receipt_target))
+
     build = core / "build.gradle.kts"
     text = build.read_text(encoding="utf-8")
     text = replace_once(text, '    java\n    `maven-publish`', '    java\n    kotlin("jvm") version "2.3.21"\n    `maven-publish`')
@@ -657,6 +676,21 @@ repositories {
     compileOnly("net.guizhanss:SlimefunTranslation:e03b01a7b7") { isTransitive = false }
     compileOnly("com.github.schntgaispock:SlimeHUD:1.3.0") { isTransitive = false }
     // Primary compatibility target:""")
+
+    # The aggregate embeds both pinned core GuizhanLib modules byte-for-byte.
+    for dependency in ("updater", "minecraft"):
+        text = replace_once(text, f"    implementation(libs.guizhanlib.{dependency})\n", "")
+    text = replace_once(text, '    relocate("org.bstats", "io.github.thebusybiscuit.slimefun4.libraries.bstats")', '''    relocate("org.bstats", "io.github.thebusybiscuit.slimefun4.libraries.bstats")
+    relocate("net.byteflux.libby", "io.github.thebusybiscuit.slimefun4.libraries.libby")
+    relocate("com.jeff_media.morepersistentdatatypes", "io.github.thebusybiscuit.slimefun4.libraries.morepersistentdatatypes")
+    // Reflection discovers IE2 item constructors. Keep Kotlin unrelocated and
+    // unminimized, with metadata and service providers intact.
+    mergeServiceFiles()
+    filesMatching("META-INF/services/**") {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    }
+    failOnDuplicateEntries = true''')
+    text += '\n// Actual dependency bytes; optional providers are not packaged.\napply(from = "unified/ie2-runtime-receipt.gradle.kts")\n'
 
     # The standalone sources compile against relocated packages in a released core JAR.
     # In a shared source set these libraries have their original pre-Shadow names.
@@ -708,6 +742,7 @@ repositories {
             else:
                 code = adapt_runtime_identity(relative, code)
                 code = adapt_lifecycle(relative, code)
+                code = adapt_policy(relative, code)
             target.write_text(code, encoding="utf-8")
         else:
             shutil.copyfile(source, target)

@@ -4,8 +4,9 @@ import zipfile
 from folia_gate import experimental_mode, validate_unified_descriptor
 from zip_entry_integrity import duplicate_entries
 from pathlib import Path
-if len(sys.argv) != 6:
-    raise SystemExit("Usage: verify_unified_jar.py <jar> <core-sha> <extraheads-sha> <souljars-sha> <slimytreetaps-sha>")
+from verify_ie2_jar import verify_ie2
+if len(sys.argv) != 7:
+    raise SystemExit("Usage: verify_unified_jar.py <jar> <core-sha> <extraheads-sha> <souljars-sha> <slimytreetaps-sha> <ie2-sha>")
 jar = Path(sys.argv[1])
 sha = sys.argv[2]
 extra_sha = sys.argv[3]
@@ -88,4 +89,5 @@ with zipfile.ZipFile(jar) as z:
             raise SystemExit("Historical SlimyTreeTaps key missing: "+repr(expected_key))
     if b"slimytreetaps:mirror_location" not in mirror_class:
         raise SystemExit("Historical MagicalMirror persistent identity missing")
+    verify_ie2(z, sys.argv[6])
 print(f"Validated experimental core JAR ({jar.stat().st_size:,} bytes), exact upstream {sha}")

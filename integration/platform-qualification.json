@@ -82,5 +82,16 @@
         }
       }
     }
+  ],
+  "experimental_candidates": [
+    {
+      "module": "infinityexpansion2",
+      "source_sha": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
+      "status": "UNVALIDATED",
+      "paper": "26.3 build 273 listed; download attempt returned HTTP 403; no boot",
+      "purpur": "26.3+ availability and native tests not established before workspace interruption",
+      "folia": "Matching 26.3+ availability and native tests not established; normal descriptor remains disabled",
+      "evidence": "docs/checkpoints/2026-12-02-ie2-shared-host.md"
+    }
   ]
 }

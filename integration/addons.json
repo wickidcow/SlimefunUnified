@@ -245,9 +245,11 @@
       "baseline_source_sha": "fdadfa67bc68fb18e34ccfed773a23ba2efbd4ef",
       "status": "pending",
       "integrated_source_sha": null,
-      "license_review": "pending",
+      "license_review": "GPLv3 source reviewed; exact dependency license texts and Git-blob receipts in licenses/ie2",
       "runtime_validation": "pending",
-      "notes": "Experimental compile-only pin 5ef7e82dc745f0e27bfc33717ab55e012e9ce567; mixed-source CI passed at d248c8e (PR #76). GPLv3 source notice staged; full dependency and resource review pending. Shared lifecycle, registration, packaging and runtime gates outstanding."
+      "notes": "PR #76: source-pinned shared-host lifecycle, independent task/listener/Doctor cleanup, late optional integrations, final-pass permission/texture/item loading, one-JAR assembly and Guide/manual-crafting policy adapters. Local intermediate lifecycle compilation passed; complete candidate CI/JAR/native gates pending. Do not count this experimental row integrated yet. Historical IDs/config/world migration preserved; Folia hazards remain. See docs/checkpoints/2026-12-02-ie2-shared-host.md.",
+      "experimental_source_sha": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
+      "experimental_stage": "shared-host-and-one-jar-wired-awaiting-exact-head-assembly-and-native-registration"
     },
     {
       "slug": "litexpansion",

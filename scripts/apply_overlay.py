@@ -178,6 +178,41 @@ patch(
     "plugin.getServer().getPluginManager().registerEvents(this, plugin.getJavaPlugin());",
 )
 
+# IE2 is source-compiled into the shared host, never a second JavaPlugin.
+patch(
+    "src/main/java/io/github/thebusybiscuit/slimefun4/implementation/Slimefun.java",
+    "        io.github.thebusybiscuit.slimytreetaps.TreeTaps.start(this);",
+    "        io.github.thebusybiscuit.slimytreetaps.TreeTaps.start(this);\n"
+    "        com.wickidcow.slimefununified.runtime.UnifiedRuntime.registerBundledAddon(\n"
+    "                \"infinityexpansion2\", net.guizhanss.infinityexpansion2.InfinityExpansion2.start(this, getFile()));",
+)
+patch(
+    "src/main/java/io/github/thebusybiscuit/slimefun4/implementation/Slimefun.java",
+    "    public void onDisable() {",
+    "    public void onDisable() {\n"
+    "        lifecycleService.runShutdownStep(\"unified-ie2\", net.guizhanss.infinityexpansion2.InfinityExpansion2::stop);",
+)
+patch("src/main/resources/plugin.yml", "api-version: '1.16'", "api-version: '26.3'")
+patch(
+    "src/main/resources/plugin.yml", "commands:\n  slimefun:",
+    "commands:\n  infinityexpansion2:\n    description: InfinityExpansion2 command\n"
+    "    aliases: [ie, ie2]\n  slimefun:",
+)
+patch(
+    "src/main/resources/plugin.yml", "permissions:\n  slimefununified.admin:",
+    "permissions:\n"
+    "  infinityexpansion2.command.doctor:\n    default: op\n"
+    "  infinityexpansion2.command.giverecipe:\n    default: op\n"
+    "  infinityexpansion2.command.guide:\n    default: true\n"
+    "  infinityexpansion2.command.printitem:\n    default: op\n"
+    "  infinityexpansion2.command.id:\n    default: op\n"
+    "  slimefununified.admin:",
+)
+patch(
+    "src/main/resources/plugin.yml", "loadBefore:\n  - ChestTerminal",
+    "loadBefore:\n  - SlimeCustomizer\n  - RykenSlimefunCustomizer\n  - SlimeFunRecipe\n  - ChestTerminal",
+)
+
 # The maintained SlimyTreeTaps sources used a retired Slimefun-shaded Dough import.
 # Only adapt imports in the disposable Unified build; original addon remains unchanged.
 patch(

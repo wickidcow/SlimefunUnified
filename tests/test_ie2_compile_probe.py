@@ -36,6 +36,11 @@ repositories {
 }
 dependencies {
     // Primary compatibility target:
+    implementation(libs.guizhanlib.updater)
+    implementation(libs.guizhanlib.minecraft)
+}
+tasks.named<ShadowJar>("shadowJar") {
+    relocate("org.bstats", "io.github.thebusybiscuit.slimefun4.libraries.bstats")
 }
 """)
         package = "net/guizhanss/infinityexpansion2"

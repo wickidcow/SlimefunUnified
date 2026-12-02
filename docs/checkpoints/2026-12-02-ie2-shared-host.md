@@ -25,3 +25,18 @@ Counts remain **3 integrated experimental addons / 43 eligible**, **0 runtime-va
 Next: complete one-JAR assembler/start-stop/policy wiring and dependency receipts/notices, pass exact-head source/JAR CI, then perform actual Paper/Purpur and matching available Folia 26.3+ boot/restart/world/anti-dupe tests. Normal artifacts must retain folia-supported: false. Known region hazards remain in migration scans/queues, VeinMiner, NetherStarReactor, cross-player give commands and asynchronous recipe registration. No stable claim, no release mutation.
 
 Owner priority remains IE2 → Networks Legacy → Supreme → remaining eligible addons.
+
+## Continued source recovery: assembled candidate
+
+Following the lifecycle commit `64e9d75a1209d22d5de384397a014fa2eb494beb`, the remaining reviewed local edits were reconstructed through GitHub after the workspace could not resume:
+
+- The assembler imports the same exact IE2 source into core, invokes start/stop at the shared-host lifecycle boundaries, binds the returned addon identity to UnifiedRuntime and preserves the original command aliases/permissions. Output is `SlimefunUnified.jar`, experimental version 0.5.0. No nested standalone JAR.
+- The shared descriptor now rejects runtimes below 26.3. Removed the obsolete pre-1.20.5 stack-size branch in staged IE2 Singularity Guide code; original standalone source is unchanged.
+- IE2's custom Guide gates categories, direct/history details, ID completions and clicks, masks hidden recipe icons without changing recipes, and clamps remembered pages after filtering. Native player/menu tests remain required.
+- Manual crafting checks the actual output before consumption/energy commitment in the crafting-machine base and AdvancedAnvil. Output identity remains the existing policy boundary: vanilla transformations, rune use, automation, withdrawals and existing machines retain their paths.
+- Keep Kotlin stdlib/reflect 2.3.21 complete, unrelocated and unminimized; add service merging, original-runtime inventory/byte receipts and complete staged license notices. Remove duplicate core GuizhanLib minecraft/updater inputs because the aggregate already includes those exact classes. Optional provider implementations are excluded.
+- Artifact checks require the IE2 facade, lifecycle hooks, historical namespace, source pin, module resources, license bytes and all Kotlin inventory entries. Reject nested JARs, extra descriptors, optional-provider classes and test libraries.
+
+These additions were **not locally assembled** because the execution environment is unavailable. They must pass this final head's CI; the earlier lifecycle compile and earlier prototype artifact are not evidence for the new artifact. The intermediate lifecycle commit's push `prototype-core` job succeeded in run [46929509203](https://github.com/wickidcow/SlimefunUnified/actions/runs/46929509203), but that run assembled the earlier three-addon distribution. IE2 mixed compilation now also runs on push so connector-driven branch updates receive that gate.
+
+Counts remain 3 integrated experimental / 43 eligible, 0 runtime-validated, 40 pending eligible (IE2 is an experimental candidate, not a fourth completed integration). No native boot/restart/world/anti-dupe claim and no merge or release is authorized by a missing or older check.

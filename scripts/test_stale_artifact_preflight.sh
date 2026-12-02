@@ -6,7 +6,7 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 mkdir -p "$TMP/scripts" "$TMP/upstream" "$TMP/build/output"
 cp "$ROOT/scripts/assemble_unified.sh" "$TMP/scripts/assemble_unified.sh"
-OUTPUT="$TMP/build/output/SlimefunUnified-0.4.0-prototype.jar"
+OUTPUT="$TMP/build/output/SlimefunUnified.jar"
 
 # The preflight must discard a previous build even when the source pin is invalid.
 printf '%s\n' 'invalid-pin' > "$TMP/upstream/legacy-core.sha"

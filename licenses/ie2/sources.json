@@ -1,0 +1,72 @@
+[
+  {
+    "file": "guizhanlib-GPLv3.txt",
+    "url": "https://github.com/ybw0014/guizhanlib/blob/edd5ecd84c822118279c06c3f12597d53d751264/LICENSE",
+    "git_blob_sha": "e920b308ca1e99064851e105344b1bc0f18aa3d5"
+  },
+  {
+    "file": "guizhanlib-kt-GPLv3.txt",
+    "url": "https://github.com/ybw0014/guizhanlib-kt/blob/67a8ca45134d191021e93c2a132f0f8d14ab2502/LICENSE",
+    "git_blob_sha": "11346d8454ce0e7a360353aeace5dcbcca5371da"
+  },
+  {
+    "file": "PaperLib-MIT.txt",
+    "url": "https://github.com/PaperMC/PaperLib/blob/5dbbdef14bb4aa174dfc03b609ade1a8040431ef/LICENSE",
+    "git_blob_sha": "12ccee1fb65e12e88d7c157864f1e560f30a503d"
+  },
+  {
+    "file": "Libby-MIT.txt",
+    "url": "https://github.com/AlessioDP/libby/blob/78a536ee2a7d2c1831c168788d242e6d53670f21/LICENSE",
+    "git_blob_sha": "9ca140b04868e96881ee5c369846cb845c835269"
+  },
+  {
+    "file": "sf4k-Apache-2.0.txt",
+    "url": "https://github.com/Seggan/sf4k/blob/d479935ca9cefc7f0dda92ef415ce8965a7e8113/LICENSE",
+    "git_blob_sha": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835"
+  },
+  {
+    "file": "kotlin-LICENSE.txt",
+    "url": "https://github.com/JetBrains/kotlin/blob/fea1ad8c18995b80d1ca0e3917056104613d23db/license/LICENSE.txt",
+    "git_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+  },
+  {
+    "file": "kotlin-COPYRIGHT.txt",
+    "url": "https://github.com/JetBrains/kotlin/blob/fea1ad8c18995b80d1ca0e3917056104613d23db/license/COPYRIGHT.txt",
+    "git_blob_sha": "8dc8226f64f07dc5134d3674371cbfe109465cd9"
+  },
+  {
+    "file": "kotlin-NOTICE.txt",
+    "url": "https://github.com/JetBrains/kotlin/blob/fea1ad8c18995b80d1ca0e3917056104613d23db/license/NOTICE.txt",
+    "git_blob_sha": "80dbbefa483f605b7e69a1458f9f66b277b61988"
+  },
+  {
+    "file": "kotlin-README.md",
+    "url": "https://github.com/JetBrains/kotlin/blob/fea1ad8c18995b80d1ca0e3917056104613d23db/license/README.md",
+    "git_blob_sha": "8d03f40bbfc16b9fe696ba452d9fae8537b5e8a5"
+  },
+  {
+    "file": "kotlin-gwt_license.txt",
+    "url": "https://github.com/JetBrains/kotlin/blob/fea1ad8c18995b80d1ca0e3917056104613d23db/license/third_party/gwt_license.txt",
+    "git_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+  },
+  {
+    "file": "kotlin-guava_license.txt",
+    "url": "https://github.com/JetBrains/kotlin/blob/fea1ad8c18995b80d1ca0e3917056104613d23db/license/third_party/guava_license.txt",
+    "git_blob_sha": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+  },
+  {
+    "file": "kotlin-threetenbp_license.txt",
+    "url": "https://github.com/JetBrains/kotlin/blob/fea1ad8c18995b80d1ca0e3917056104613d23db/license/third_party/threetenbp_license.txt",
+    "git_blob_sha": "bbed3563e938dd26bdc2daeb5f5cccdd0f03eb61"
+  },
+  {
+    "file": "kotlin-boost_LICENSE.txt",
+    "url": "https://github.com/JetBrains/kotlin/blob/fea1ad8c18995b80d1ca0e3917056104613d23db/license/third_party/boost_LICENSE.txt",
+    "git_blob_sha": "127a5bc39ba030c7cb99cc0aedc4f280ffe27310"
+  },
+  {
+    "file": "kotlin-protobuf_license.txt",
+    "url": "https://github.com/JetBrains/kotlin/blob/fea1ad8c18995b80d1ca0e3917056104613d23db/license/third_party/protobuf_license.txt",
+    "git_blob_sha": "705db579c94f7fe3e95528e9fb0d7de71d606369"
+  }
+]

@@ -5,8 +5,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # Fail closed even when the pin file is absent/invalid or Java 25 is unavailable.
 # Never leave a stale experimental JAR that appears to belong to this invocation.
 mkdir -p "$ROOT/build/output"
-OUTPUT="$ROOT/build/output/SlimefunUnified-0.4.0-prototype.jar"
-rm -f "$OUTPUT"
+OUTPUT="$ROOT/build/output/SlimefunUnified.jar"
+rm -f "$OUTPUT" "$ROOT/build/output/SlimefunUnified-0.4.0-prototype.jar"
 PIN="$(tr -d '\r\n[:space:]' < "$ROOT/upstream/legacy-core.sha")"
 if [[ ! "$PIN" =~ ^[[:xdigit:]]{40}$ ]]; then
   echo "Refusing an invalid Slimefun Legacy source SHA: $PIN" >&2
@@ -115,6 +115,21 @@ mkdir -p "$WORK/src/main/resources/unified/addons/slimytreetaps"
 cp "$TAPS_WORK/src/main/resources/config.yml" "$WORK/src/main/resources/unified/addons/slimytreetaps/config.yml"
 cp "$TAPS_WORK/LICENSE" "$WORK/src/main/resources/unified/addons/slimytreetaps/COPYING-MIT"
 printf '%s\n' "$TAPS_PIN" > "$WORK/src/main/resources/unified/addons/slimytreetaps/source.sha"
+# Compile pinned IE2 directly into the same source set and JAR.
+IE2_PIN="$(tr -d '[:space:]' < "$ROOT/upstream/infinityexpansion2.sha")"
+[[ "$IE2_PIN" =~ ^[0-9a-f]{40}$ ]] || { echo "Invalid IE2 pin" >&2; exit 1; }
+IE2_WORK="$ROOT/build/upstream/SF_InfinityExpansion2"
+if [[ ! -d "$IE2_WORK/.git" ]]; then
+  git clone --filter=blob:none --no-checkout https://github.com/wickidcow/SF_InfinityExpansion2.git "$IE2_WORK"
+fi
+git -C "$IE2_WORK" fetch --no-tags --depth=1 origin "$IE2_PIN"
+git -C "$IE2_WORK" checkout --force --detach "$IE2_PIN"
+git -C "$IE2_WORK" clean -ffdx
+[[ "$(git -C "$IE2_WORK" rev-parse HEAD)" == "$IE2_PIN" ]] || exit 1
+python3 "$ROOT/scripts/prepare_ie2_compile.py" "$WORK" "$IE2_WORK"
+printf '%s\n' "$IE2_PIN" > "$WORK/src/main/resources/unified/addons/infinityexpansion2/source.sha"
+mkdir -p "$WORK/src/main/resources/unified/licenses"
+cp -R "$ROOT/licenses/ie2" "$WORK/src/main/resources/unified/licenses/ie2"
 python3 "$ROOT/scripts/apply_overlay.py" --source "$WORK" --unified "$ROOT"
 # Fail before compilation if an excluded module path entered the assembled tree.
 python3 "$ROOT/scripts/check_excluded_source.py" "$WORK"
@@ -126,21 +141,21 @@ COMMIT_DATE="$(git -C "$WORK" show -s --format=%ct HEAD)"
 (
   cd "$WORK"
   SOURCE_COMMIT="$PIN" SOURCE_DATE_EPOCH="$COMMIT_DATE" \
-    ./gradlew --no-daemon -PprojectVersion=Unified-0.4.0-prototype spotlessApply shadowJar
+    ./gradlew --no-daemon -PprojectVersion=Unified-0.5.0-experimental -PpaperApiVersion=26.3.build.+ spotlessApply shadowJar
 )
-JAR="$(find "$WORK/build/libs" -maxdepth 1 -name 'Slimefun-Unified-0.4.0-prototype.jar' -type f -print -quit)"
-if [[ -z "$JAR" ]]; then
+JAR="$WORK/build/libs/Slimefun-Unified-0.5.0-experimental.jar"
+if [[ ! -f "$JAR" ]]; then
   echo "Expected pinned-source build output not found" >&2
   ls -lh "$WORK/build/libs" >&2 || true
   exit 1
 fi
 # Never leave a previously published artifact looking current after a failed build.
 # Stage the new output privately and publish only after BOTH gates pass.
-STAGED="$(mktemp "$ROOT/build/output/.SlimefunUnified-0.4.0-prototype.XXXXXX.jar")"
+STAGED="$(mktemp "$ROOT/build/output/.SlimefunUnified.XXXXXX.jar")"
 trap 'rm -f "$STAGED"' EXIT
 cp "$JAR" "$STAGED"
-python3 "$ROOT/scripts/verify_unified_jar.py" "$STAGED" "$PIN" "$EXTRA_PIN" "$SOUL_PIN" "$TAPS_PIN"
+python3 "$ROOT/scripts/verify_unified_jar.py" "$STAGED" "$PIN" "$EXTRA_PIN" "$SOUL_PIN" "$TAPS_PIN" "$IE2_PIN"
 python3 "$ROOT/scripts/check_owner_exclusion.py" "$STAGED"
 mv -f "$STAGED" "$OUTPUT"
 trap - EXIT
-echo "PROTOTYPE assembled: $OUTPUT"
+echo "EXPERIMENTAL assembled (runtime qualification pending): $OUTPUT"

@@ -58,3 +58,20 @@ bash scripts/assemble_unified.sh
 CI uploads a time-limited **experimental artifact only after compilation and validation**; no stable release is authorized without live safety evidence. See [pinned source integration](docs/core-source-integration.md), [first addon](docs/first-addon-extraheads.md), [roadmap](docs/roadmap.md), [creator credits](docs/credits-and-licenses.md).
 
 This community project is not an official Minecraft/Slimefun release and is not approved or affiliated with Mojang or Microsoft.
+
+## Active IE2 integration candidate (2026-12-02)
+
+PR [#76](https://github.com/wickidcow/SlimefunUnified/pull/76) adds source-pinned
+InfinityExpansion2 to the shared-host assembler, with separate Guide/manual-crafting
+policy, original data paths and identity, and complete dependency notices.
+The candidate output is `SlimefunUnified.jar`; its descriptor requires Minecraft
+26.3+, and it is explicitly experimental.
+
+The verified manifest remains **3 integrated experimental addons out of 43 eligible,
+0 runtime-validated** until the new complete candidate compiles and registers.
+IE2 is recorded separately as an experimental candidate; **40 eligible integrations
+remain pending**, including IE2. The excluded historical module is not counted.
+See the [implementation checkpoint](docs/checkpoints/2026-12-02-ie2-shared-host.md)
+for exact pins, local intermediate compilation, the workspace interruption, current
+CI requirements and remaining native gates. Paper/Purpur and matching available
+Folia 26.3+ boot/restart/world/anti-dupe/scheduler validation are still required.

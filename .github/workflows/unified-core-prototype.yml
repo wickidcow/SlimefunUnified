@@ -6,6 +6,7 @@ on:
       - 'scripts/**'
       - 'src/**'
       - 'overlay/**'
+      - 'licenses/**'
       - 'LICENSE'
       - '.github/workflows/unified-core-prototype.yml'
   pull_request:
@@ -31,7 +32,7 @@ jobs:
         run: bash scripts/assemble_unified.sh
       - uses: actions/upload-artifact@v4
         with:
-          name: SlimefunUnified-CORE-3ADDONS-PROTOTYPE-NOT-PRODUCTION
-          path: build/output/SlimefunUnified-0.4.0-prototype.jar
+          name: SlimefunUnified-EXPERIMENTAL-NOT-PRODUCTION
+          path: build/output/SlimefunUnified.jar
           if-no-files-found: error
           retention-days: 7
