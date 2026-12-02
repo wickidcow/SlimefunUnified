@@ -15,8 +15,11 @@ class ManifestPinsTest(unittest.TestCase):
         (self.root / "integration").mkdir()
         (self.root / "upstream").mkdir()
         shutil.copy(ROOT / "integration/addons.json", self.root / "integration/addons.json")
-        for name in ("legacy-core.sha", "extraheads.sha", "souljars.sha", "slimytreetaps.sha", "mobdrops.sha"):
+        for name in ("legacy-core.sha", "extraheads.sha", "souljars.sha", "slimytreetaps.sha", "mobdrops.sha", "infinityexpansion2.sha"):
             shutil.copy(ROOT / "upstream" / name, self.root / "upstream" / name)
+        evidence = ROOT / "integration/evidence"
+        if evidence.is_dir():
+            shutil.copytree(evidence, self.root / "integration/evidence")
 
     def tearDown(self):
         self.temp.cleanup()
@@ -67,6 +70,23 @@ class ManifestPinsTest(unittest.TestCase):
     def test_source_pin_mismatch_rejected(self):
         (self.root / "upstream/extraheads.sha").write_text("b" * 40)
         self.assertTrue(any("disagree" in e for e in validate(self.root)))
+
+    def test_ie2_cannot_claim_integration_without_native_receipt(self):
+        pin = (self.root / "upstream/infinityexpansion2.sha").read_text().strip()
+        self.mutate(lambda d: next(a for a in d["addons"] if a["slug"] == "infinityexpansion2").update(
+            status="integrated-compile-verified", integrated_source_sha=pin))
+        (self.root / "integration/evidence/ie2-paper-26.3-bootstrap.json").unlink(missing_ok=True)
+        self.assertTrue(any("native registration evidence required" in e for e in validate(self.root)))
+
+    def test_ie2_receipt_rejects_registration_loss_or_duplicate_recipes(self):
+        path = self.root / "integration/evidence/ie2-paper-26.3-bootstrap.json"
+        original = json.loads(path.read_text())
+        for field, value in (("registered", 1), ("mob-card-duplicates", 1), ("guide-visible", "true")):
+            with self.subTest(field=field):
+                proof = json.loads(json.dumps(original))
+                proof["receipt"]["restart"][field] = value
+                path.write_text(json.dumps(proof))
+                self.assertTrue(any("native registration evidence required" in e for e in validate(self.root)))
 
     def test_slimytreetaps_source_pin_mismatch_rejected(self):
         (self.root / "upstream/slimytreetaps.sha").write_text("a" * 40)

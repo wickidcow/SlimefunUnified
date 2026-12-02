@@ -243,11 +243,23 @@
       "slug": "infinityexpansion2",
       "repository": "wickidcow/SF_InfinityExpansion2",
       "baseline_source_sha": "fdadfa67bc68fb18e34ccfed773a23ba2efbd4ef",
-      "status": "pending",
-      "integrated_source_sha": null,
-      "license_review": "pending",
+      "status": "integrated-compile-verified",
+      "integrated_source_sha": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
+      "license_review": "GPLv3 source reviewed; exact dependency license texts and Git-blob receipts in licenses/ie2",
       "runtime_validation": "pending",
-      "notes": null
+      "notes": "PR #76: exact-source implementation compiled into SlimefunUnified.jar and registered under its own facade. Paper26.3build273 clean boot/restart passed at 1de2b9598b7583d69059601dadb865c5737c9488: 248 owned enabled items, 88 mob-card recipes, identical canonical-ID census with both player-policy flags disabled on restart. Native gameplay, saved-item/machine round-trips, migration, anti-dupe, Purpur and Folia scheduler qualification remain pending. Historical IDs/namespaces/config paths preserved. See the durable bootstrap receipt and docs/checkpoints/2026-12-02-ie2-shared-host.md.",
+      "experimental_source_sha": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
+      "experimental_stage": "integrated-experimental-paper-bootstrap-passed",
+      "experimental_compile_evidence": {
+        "revision": "1de2b9598b7583d69059601dadb865c5737c9488",
+        "assembly": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46934557136",
+        "mixed_source_compile": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46934557144",
+        "artifact": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46934557136/artifacts/15637225121",
+        "artifact_zip_sha256": "96484503d93ade6ce69791599cb8b1c657ccd9e5d634031d5211ad300c9b0bc7",
+        "unified_jar_sha256": "e9c92a60e9aaf4d949071032a08292a5c9038ec3890769a467550a5234071ce7",
+        "native_registration": true
+      },
+      "native_registration_evidence": "integration/evidence/ie2-paper-26.3-bootstrap.json"
     },
     {
       "slug": "litexpansion",

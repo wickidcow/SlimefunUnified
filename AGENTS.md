@@ -18,3 +18,7 @@
 - **Explicit owner exclusion:** Do NOT import, embed, register, or reimplement `wickidcow/SF_MagicExpansion` (`MagicExpansion`, also referred to as "magic plugin") in SlimefunUnified. Keep its original repository untouched. Mark it `excluded-by-owner` in the 44-row historical source manifest, targeting **43 eligible addons**. Do not count the excluded addon as unfinished, or mistake it for another addon such as Magic8Ball.
 
 - Minimum supported Minecraft server version is 26.3. Preserve historical item identities and saved data for migration, not older runtime support.
+
+- Current owner source-integration priority: InfinityExpansion2, then Networks Legacy, then Supreme, then other eligible addons. Preserve completed integrations. Experimental branch wiring does not advance the manifest until the exact candidate genuinely compiles and registers; runtime validation is recorded separately.
+- IE2 shares the core JavaPlugin but retains its SlimefunAddon identity, historical data directory and namespaces. Never cancel all host tasks/services/listeners when closing one module. Normal artifacts require a 26.3 descriptor and remain experimental.
+- IE2's recorded integration includes a durable Paper 26.3 registration/restart receipt under `integration/evidence/`; it is not full gameplay qualification. Preserve the evidence and exact source pins when reporting four experimental integrations / zero fully runtime-validated. Networks Legacy is the next source-integration priority, followed by Supreme.

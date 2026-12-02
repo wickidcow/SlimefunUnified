@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "module": "infinityexpansion2",
+  "source_sha": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
+  "assembly_and_native_run": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46934557136",
+  "mixed_source_run": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46934557144",
+  "artifacts": [
+    {
+      "id": 15637280128,
+      "name": "Paper-26.3-IE2-bootstrap-evidence-NOT-RUNTIME-QUALIFICATION",
+      "zip_sha256": "2efcdacf64bd9dd250419f9bf1cb79072d2540719679d1469763eb0a323c4811",
+      "url": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46934557136/artifacts/15637280128"
+    },
+    {
+      "id": 15637225121,
+      "name": "SlimefunUnified-EXPERIMENTAL-NOT-PRODUCTION",
+      "zip_sha256": "96484503d93ade6ce69791599cb8b1c657ccd9e5d634031d5211ad300c9b0bc7",
+      "url": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46934557136/artifacts/15637225121"
+    }
+  ],
+  "scope": "Source integration plus native Paper bootstrap and policy-disabled restart; not full runtime qualification.",
+  "receipt": {
+    "revision": "1de2b9598b7583d69059601dadb865c5737c9488",
+    "unified_sha256": "e9c92a60e9aaf4d949071032a08292a5c9038ec3890769a467550a5234071ce7",
+    "server": {
+      "platform": "paper",
+      "minecraft": "26.3",
+      "build": 273,
+      "java": 25,
+      "name": "paper-26.3-273.jar",
+      "url": "https://fill-data.papermc.io/v1/objects/2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364/paper-26.3-273.jar",
+      "sha256": "2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364",
+      "size": 55322066,
+      "source_commit": "f9a9898347343ac23a52f51fa1ac31180b560177",
+      "api": "https://fill.papermc.io/v3/projects/paper/versions/26.3/builds",
+      "observed_utc": "2026-12-02",
+      "scope": "Isolated native boot/restart and registration probe only; not gameplay qualification."
+    },
+    "java_version": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)",
+    "state": "BOOT_RESTART_REGISTRATION_PASSED",
+    "boot": {
+      "registered": 248,
+      "enabled": 248,
+      "duplicate-ids": 0,
+      "identity-mismatches": 0,
+      "sentinels": "4/4",
+      "closed": "false",
+      "bound": "true",
+      "guide-visible": "true",
+      "player-crafting": "true",
+      "mob-card-recipes": 88,
+      "mob-card-duplicates": 0,
+      "mob-card-missing": 0,
+      "mob-card-disabled": 0,
+      "mob-card-invalid": 0,
+      "ids-sha256": "78538f588c6ddd12aaa79de9e6ff8832020ef938b8332934c801e51ec5f16d59"
+    },
+    "restart": {
+      "registered": 248,
+      "enabled": 248,
+      "duplicate-ids": 0,
+      "identity-mismatches": 0,
+      "sentinels": "4/4",
+      "closed": "false",
+      "bound": "true",
+      "guide-visible": "false",
+      "player-crafting": "false",
+      "mob-card-recipes": 88,
+      "mob-card-duplicates": 0,
+      "mob-card-missing": 0,
+      "mob-card-disabled": 0,
+      "mob-card-invalid": 0,
+      "ids-sha256": "78538f588c6ddd12aaa79de9e6ff8832020ef938b8332934c801e51ec5f16d59"
+    },
+    "runtime_qualified": false,
+    "not_tested": [
+      "world item/machine round-trips",
+      "migration",
+      "player Guide/crafting behavior",
+      "automation",
+      "anti-dupe",
+      "Folia scheduler safety",
+      "Purpur"
+    ],
+    "isolated_directory": "/home/runner/work/SlimefunUnified/SlimefunUnified/build/native-ie2/paper-26.3-58tbk5po"
+  }
+}
