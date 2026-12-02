@@ -101,7 +101,7 @@ def adapt_lifecycle(relative, code):
 
 def adapt_integrations(code):
     code = once(code, "class IntegrationService(private val plugin: InfinityExpansion2) {",
-                "class IntegrationService(private val plugin: InfinityExpansion2) : org.bukkit.event.Listener, AutoCloseable {")
+                "class IntegrationService(private val plugin: InfinityExpansion2) : AutoCloseable {")
     code = once(code, '    var slimefunTranslationEnabled = isPluginEnabled("SlimefunTranslation")',
                 '    var slimefunTranslationEnabled = false')
     code = once(code, '    var slimeHudEnabled = isPluginEnabled("SlimeHUD")',
@@ -112,9 +112,12 @@ def adapt_integrations(code):
         }
     }""", """    private var translationListener: org.bukkit.event.Listener? = null
     private var closed = false
+    private val lifecycleListener = net.guizhanss.infinityexpansion2.utils.UnifiedIntegrationListener(this)
 
     init {
-        plugin.registerListener(this)
+        // Bukkit reflects every declared method, including Kotlin synthetic lambdas.
+        // Keep optional provider types off the class registered as a Listener.
+        plugin.registerListener(lifecycleListener)
     }
 
     fun activateAvailable() {
@@ -146,12 +149,10 @@ def adapt_integrations(code):
         }
     }
 
-    @org.bukkit.event.EventHandler(priority = org.bukkit.event.EventPriority.MONITOR)
     fun onPluginEnable(event: org.bukkit.event.server.PluginEnableEvent) {
         if (event.plugin.name == "SlimefunTranslation" || event.plugin.name == "SlimeHUD") activateAvailable()
     }
 
-    @org.bukkit.event.EventHandler(priority = org.bukkit.event.EventPriority.MONITOR)
     fun onPluginDisable(event: org.bukkit.event.server.PluginDisableEvent) {
         if (event.plugin.name == "SlimefunTranslation") detachTranslations()
         if (event.plugin.name == "SlimeHUD" && slimeHudEnabled) {
@@ -170,6 +171,7 @@ def adapt_integrations(code):
 
     override fun close() {
         closed = true
+        org.bukkit.event.HandlerList.unregisterAll(lifecycleListener)
         detachTranslations()
         if (slimeHudEnabled) SlimeHUDIntegration.detach()
         slimeHudEnabled = false

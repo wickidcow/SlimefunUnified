@@ -36,7 +36,18 @@ class NativeReceiptTest(unittest.TestCase):
 
     def test_health_errors_are_not_hidden_by_ready_text(self):
         self.assertTrue(probe.BAD_LOG.search('[Server thread/ERROR]: Item "test" has caused an Error!'))
+        self.assertTrue(probe.BAD_LOG.search('[17:32:32 ERROR]: Failed to register events for class IntegrationService'))
+        self.assertFalse(probe.BAD_LOG.search('[17:32:32 WARN]: Optional plugin was not found'))
         self.assertIsNone(probe.census("Readiness: READY\nRegistry: Finalized"))
+
+    def test_native_version_requires_matching_server_and_api(self):
+        line = ('This server is running Paper version 26.3-273-main@f9a9898 '
+                '(2026-12-01T09:41:35Z) (Implementing API version 26.3.build.273-stable)')
+        self.assertTrue(probe.PAPER_VERSION.search(line))
+        for invalid in (line.replace('Paper', 'Purpur'), line.replace('26.3-273', '26.2-273'),
+                        line.replace('26.3.build', '26.2.build'), 'Paper (MC: 26.3)'):
+            with self.subTest(invalid=invalid):
+                self.assertFalse(probe.PAPER_VERSION.search(invalid))
 
 
 if __name__ == "__main__":

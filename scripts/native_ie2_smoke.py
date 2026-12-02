@@ -22,8 +22,12 @@ ROOT = Path(__file__).resolve().parent.parent
 USER_AGENT = "SlimefunUnified-native-probe/1 (https://github.com/wickidcow/SlimefunUnified)"
 ANSI = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]|\u00a7[0-9a-fk-or]", re.IGNORECASE)
 CENSUS = re.compile(r"Unified IE2 registry: ([^\r\n]+)")
+PAPER_VERSION = re.compile(
+    r"This server is running Paper version 26\.3-\d+[^\r\n]*"
+    r"\(Implementing API version 26\.3(?:[.\-][^\r\n)]*)?\)"
+)
 BAD_LOG = re.compile(
-    r"/(?:ERROR|SEVERE)\]|\bSEVERE\b|has caused an Error!|Registering .+ has failed!|"
+    r"\b(?:ERROR|SEVERE)\]|\bSEVERE\b|has caused an Error!|Registering .+ has failed!|"
     r"Failed to (?:properly load this Item|load newly registered IE2 item)|"
     r"NoClassDefFoundError|ExceptionInInitializerError|NoSuchMethodError|"
     r"Error occurred while (?:enabling|disabling)|Exception in thread"
@@ -140,14 +144,14 @@ def probe(directory, java, reports, phase, policy_enabled):
                 server.send(command)
             block = server.wait_for(lambda text: "Previous clean shutdown:" in text and
                                     "Addon callback failures observed:" in text and CENSUS.search(text) and
-                                    "(MC: 26.3)" in text and "Paper" in text, 15, start)
+                                    PAPER_VERSION.search(text), 15, start)
             if all(token in block for token in REQUIRED_HEALTH):
                 observed = census(block)
                 break
             time.sleep(3)
         if observed is None:
             raise RuntimeError("Core did not reach finalized healthy readiness")
-        if "(MC: 26.3)" not in block or "Paper" not in block:
+        if not PAPER_VERSION.search(block):
             raise RuntimeError("Native server identity is not Paper 26.3")
         if phase == "restart" and "Previous clean shutdown: Yes" not in block:
             raise RuntimeError("Core did not recognize previous clean shutdown")

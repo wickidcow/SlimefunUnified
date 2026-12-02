@@ -15,6 +15,7 @@ def verify_ie2(z, pin):
         root + "utils/UnifiedScheduler.class", root + "utils/UnifiedMessages.class",
         root + "utils/UnifiedGuidePolicy.class",
         root + "utils/UnifiedDiagnostics.class", root + "utils/UnifiedItemLoading.class",
+        root + "utils/UnifiedIntegrationListener.class",
         "kotlin/jvm/internal/Intrinsics.class", "kotlin/reflect/jvm/internal/ReflectionFactoryImpl.class",
         "kotlin/reflect/full/KClasses.class",
         "io/github/thebusybiscuit/slimefun4/libraries/guizhanlib/kt/slimefun/items/builder/ItemRegistry.class",
