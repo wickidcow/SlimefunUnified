@@ -1,0 +1,33 @@
+{
+  "mobdrops": {
+    "adapted_java_files": [
+      "dev/walshy/sfmobdrops/SfMobDrops.java",
+      "dev/walshy/sfmobdrops/Config.java",
+      "dev/walshy/sfmobdrops/MobDropsCommand.java"
+    ],
+    "commit": "8943594f006a443ce8a77113f76709c871d03697",
+    "java_files": 7,
+    "license": "MIT",
+    "license_git_blob": "daee94e739ac7e32c5c9829aa810bc701e4ad4b8",
+    "license_sha256": "27f3a0c190ed1a07a577f49ce72a73c8b5d35edc49f45130ab000372e4a0c75c",
+    "new_runtime_dependencies": [],
+    "repository": "wickidcow/SF_MobDrops",
+    "source_blobs": {
+      "LICENSE": "daee94e739ac7e32c5c9829aa810bc701e4ad4b8",
+      "README.md": "0ceb5a2c4004de10c0026ce6e2edc3ac2f89e11f",
+      "pom.xml": "181906250249fdc8996c55160dea4a05aa9af855",
+      "src/main/java/dev/walshy/sfmobdrops/Config.java": "e072efd939a6a93b497ebbddc1157a71dca0e5f1",
+      "src/main/java/dev/walshy/sfmobdrops/Constants.java": "11e3c2df68c241f288ce8b5ea6c28c7c54c9a470",
+      "src/main/java/dev/walshy/sfmobdrops/Guis.java": "f45d60c41d376b1337ce9769b910dbc0b9b16f68",
+      "src/main/java/dev/walshy/sfmobdrops/MobDropsCommand.java": "3d6f855b41aea1d48983dfc81745aa452b57b782",
+      "src/main/java/dev/walshy/sfmobdrops/SfMobDrops.java": "f98365da579ecca66cebc23a56d8e29d32259a95",
+      "src/main/java/dev/walshy/sfmobdrops/drops/Drop.java": "8de2fad7d18a19c8103a9b223cdee83144fb5135",
+      "src/main/java/dev/walshy/sfmobdrops/drops/MobDrop.java": "f80902c164325bfc67fe766896b6e63e5b32fbf7",
+      "src/main/resources/config.yml": "4303b6042664003c32db9083307e5979cd43a61a",
+      "src/main/resources/plugin.yml": "ef7761bcd8d1849bfda33248e36722cac4e5cf0d"
+    },
+    "standalone_metrics_adaptation": "Do not start addon bStats ID 11950; the shared host owns existing telemetry.",
+    "tree": "60b601bd7e116f9cfecde2fefa8438bb26103cb2"
+  },
+  "schema": 1
+}

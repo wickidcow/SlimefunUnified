@@ -1,0 +1,186 @@
+{
+  "addon_name": "MobDrops",
+  "artifact_built": false,
+  "commit": "8943594f006a443ce8a77113f76709c871d03697",
+  "compile_status": "not-run",
+  "core_source_pin": "f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8",
+  "files": [
+    {
+      "adapted": false,
+      "git_blob": "daee94e739ac7e32c5c9829aa810bc701e4ad4b8",
+      "staged_path": "src/main/resources/unified/addons/mobdrops/COPYING-MIT",
+      "staged_sha256": "27f3a0c190ed1a07a577f49ce72a73c8b5d35edc49f45130ab000372e4a0c75c",
+      "upstream_path": "LICENSE",
+      "upstream_sha256": "27f3a0c190ed1a07a577f49ce72a73c8b5d35edc49f45130ab000372e4a0c75c"
+    },
+    {
+      "adapted": false,
+      "git_blob": "0ceb5a2c4004de10c0026ce6e2edc3ac2f89e11f",
+      "staged_path": ".unified-mobdrops/upstream/README.md",
+      "staged_sha256": "a9cddc0069b79d681101377011d53eb887c4730847b33a2cd7edbd8e32dc3c0c",
+      "upstream_path": "README.md",
+      "upstream_sha256": "a9cddc0069b79d681101377011d53eb887c4730847b33a2cd7edbd8e32dc3c0c"
+    },
+    {
+      "adapted": false,
+      "git_blob": "181906250249fdc8996c55160dea4a05aa9af855",
+      "staged_path": ".unified-mobdrops/upstream/pom.xml",
+      "staged_sha256": "2ef8b9f957206adbca750c99c43dedcaa568f753659723709a6e26a15ae8ccf4",
+      "upstream_path": "pom.xml",
+      "upstream_sha256": "2ef8b9f957206adbca750c99c43dedcaa568f753659723709a6e26a15ae8ccf4"
+    },
+    {
+      "adapted": true,
+      "git_blob": "e072efd939a6a93b497ebbddc1157a71dca0e5f1",
+      "staged_path": "src/main/java/dev/walshy/sfmobdrops/Config.java",
+      "staged_sha256": "d208c9326e71dce799b11d52b481b8e3cbaa8b58bdbd4718599a121998919768",
+      "upstream_path": "src/main/java/dev/walshy/sfmobdrops/Config.java",
+      "upstream_sha256": "2d42ac50fbee70052a6fc9ebed2d0d922b712473e0c230e8f12b090889dd180d"
+    },
+    {
+      "adapted": false,
+      "git_blob": "11e3c2df68c241f288ce8b5ea6c28c7c54c9a470",
+      "staged_path": "src/main/java/dev/walshy/sfmobdrops/Constants.java",
+      "staged_sha256": "d2e5f2bef39773ced2f1d7ed739cd4a36d18168a9c7c770a942cc01bddedf5b5",
+      "upstream_path": "src/main/java/dev/walshy/sfmobdrops/Constants.java",
+      "upstream_sha256": "d2e5f2bef39773ced2f1d7ed739cd4a36d18168a9c7c770a942cc01bddedf5b5"
+    },
+    {
+      "adapted": false,
+      "git_blob": "f45d60c41d376b1337ce9769b910dbc0b9b16f68",
+      "staged_path": "src/main/java/dev/walshy/sfmobdrops/Guis.java",
+      "staged_sha256": "6d8130dd5f3506c12459fb7e7a79203fc535764d080eb10390c7e0f9403ea066",
+      "upstream_path": "src/main/java/dev/walshy/sfmobdrops/Guis.java",
+      "upstream_sha256": "6d8130dd5f3506c12459fb7e7a79203fc535764d080eb10390c7e0f9403ea066"
+    },
+    {
+      "adapted": true,
+      "git_blob": "3d6f855b41aea1d48983dfc81745aa452b57b782",
+      "staged_path": "src/main/java/dev/walshy/sfmobdrops/MobDropsCommand.java",
+      "staged_sha256": "b12e84d9faaa8636b6efd84dd23d831a2a7ad2868e6eb0ea5787671fb945ffa5",
+      "upstream_path": "src/main/java/dev/walshy/sfmobdrops/MobDropsCommand.java",
+      "upstream_sha256": "2db16528b0127435f941fca943c6e76f2f01419f4ed06d0362d605876d33c62a"
+    },
+    {
+      "adapted": true,
+      "git_blob": "f98365da579ecca66cebc23a56d8e29d32259a95",
+      "staged_path": "src/main/java/dev/walshy/sfmobdrops/SfMobDrops.java",
+      "staged_sha256": "24c792f6a16b6f8a443621ef1634eab34bc75ef5aabf7cdd84e9efa78cfd3866",
+      "upstream_path": "src/main/java/dev/walshy/sfmobdrops/SfMobDrops.java",
+      "upstream_sha256": "22e653d8c93fa91f7c900122fd1c6a26dddc88b8554eb512b4441762320c1dc6"
+    },
+    {
+      "adapted": false,
+      "git_blob": "8de2fad7d18a19c8103a9b223cdee83144fb5135",
+      "staged_path": "src/main/java/dev/walshy/sfmobdrops/drops/Drop.java",
+      "staged_sha256": "11213702f212fbb14a1f5953ef6e17937f1ba16f4464033e8ceb05487a677168",
+      "upstream_path": "src/main/java/dev/walshy/sfmobdrops/drops/Drop.java",
+      "upstream_sha256": "11213702f212fbb14a1f5953ef6e17937f1ba16f4464033e8ceb05487a677168"
+    },
+    {
+      "adapted": false,
+      "git_blob": "f80902c164325bfc67fe766896b6e63e5b32fbf7",
+      "staged_path": "src/main/java/dev/walshy/sfmobdrops/drops/MobDrop.java",
+      "staged_sha256": "dd72f22cb2e88d543e4829d71674e51b8cd81baea2941eada5a5cb4a8549b189",
+      "upstream_path": "src/main/java/dev/walshy/sfmobdrops/drops/MobDrop.java",
+      "upstream_sha256": "dd72f22cb2e88d543e4829d71674e51b8cd81baea2941eada5a5cb4a8549b189"
+    },
+    {
+      "adapted": false,
+      "git_blob": "4303b6042664003c32db9083307e5979cd43a61a",
+      "staged_path": "src/main/resources/unified/addons/mobdrops/config.yml",
+      "staged_sha256": "7bd849fe3d9a833bc7e3f7896c8faa83550ff055174d0df678c22ef56245ea08",
+      "upstream_path": "src/main/resources/config.yml",
+      "upstream_sha256": "7bd849fe3d9a833bc7e3f7896c8faa83550ff055174d0df678c22ef56245ea08"
+    },
+    {
+      "adapted": false,
+      "git_blob": "ef7761bcd8d1849bfda33248e36722cac4e5cf0d",
+      "staged_path": ".unified-mobdrops/upstream/src/main/resources/plugin.yml",
+      "staged_sha256": "3910f3d243044c390ca5996222a9e92d44be1942b9b7c07be91b02aaa271ea16",
+      "upstream_path": "src/main/resources/plugin.yml",
+      "upstream_sha256": "3910f3d243044c390ca5996222a9e92d44be1942b9b7c07be91b02aaa271ea16"
+    }
+  ],
+  "historical_plugin_name": "SFMobDrops",
+  "java_files": 7,
+  "module": "mobdrops",
+  "runtime_registered": false,
+  "schema": 1,
+  "shared_build_sha256": "782dea282381d8b0d1a9183b1816f891b7051d7128260350069d99fd788dbbac",
+  "staged_files": [
+    {
+      "path": "src/main/resources/unified/addons/mobdrops/COPYING-MIT",
+      "sha256": "27f3a0c190ed1a07a577f49ce72a73c8b5d35edc49f45130ab000372e4a0c75c"
+    },
+    {
+      "path": ".unified-mobdrops/upstream/README.md",
+      "sha256": "a9cddc0069b79d681101377011d53eb887c4730847b33a2cd7edbd8e32dc3c0c"
+    },
+    {
+      "path": ".unified-mobdrops/upstream/pom.xml",
+      "sha256": "2ef8b9f957206adbca750c99c43dedcaa568f753659723709a6e26a15ae8ccf4"
+    },
+    {
+      "path": "src/main/java/dev/walshy/sfmobdrops/Config.java",
+      "sha256": "d208c9326e71dce799b11d52b481b8e3cbaa8b58bdbd4718599a121998919768"
+    },
+    {
+      "path": "src/main/java/dev/walshy/sfmobdrops/Constants.java",
+      "sha256": "d2e5f2bef39773ced2f1d7ed739cd4a36d18168a9c7c770a942cc01bddedf5b5"
+    },
+    {
+      "path": "src/main/java/dev/walshy/sfmobdrops/Guis.java",
+      "sha256": "6d8130dd5f3506c12459fb7e7a79203fc535764d080eb10390c7e0f9403ea066"
+    },
+    {
+      "path": "src/main/java/dev/walshy/sfmobdrops/MobDropsCommand.java",
+      "sha256": "b12e84d9faaa8636b6efd84dd23d831a2a7ad2868e6eb0ea5787671fb945ffa5"
+    },
+    {
+      "path": "src/main/java/dev/walshy/sfmobdrops/SfMobDrops.java",
+      "sha256": "24c792f6a16b6f8a443621ef1634eab34bc75ef5aabf7cdd84e9efa78cfd3866"
+    },
+    {
+      "path": "src/main/java/dev/walshy/sfmobdrops/drops/Drop.java",
+      "sha256": "11213702f212fbb14a1f5953ef6e17937f1ba16f4464033e8ceb05487a677168"
+    },
+    {
+      "path": "src/main/java/dev/walshy/sfmobdrops/drops/MobDrop.java",
+      "sha256": "dd72f22cb2e88d543e4829d71674e51b8cd81baea2941eada5a5cb4a8549b189"
+    },
+    {
+      "path": "src/main/resources/unified/addons/mobdrops/config.yml",
+      "sha256": "7bd849fe3d9a833bc7e3f7896c8faa83550ff055174d0df678c22ef56245ea08"
+    },
+    {
+      "path": ".unified-mobdrops/upstream/src/main/resources/plugin.yml",
+      "sha256": "3910f3d243044c390ca5996222a9e92d44be1942b9b7c07be91b02aaa271ea16"
+    },
+    {
+      "path": "src/main/java/com/wickidcow/slimefununified/mobdrops/DropSnapshotStore.java",
+      "sha256": "ca5eccd5a2935d45a9b4302c2fa36a42891c25d69ff083a51da4d5e4e213115b"
+    },
+    {
+      "path": "src/main/resources/unified/addons/mobdrops/source.sha",
+      "sha256": "a667fc7389418c9bb9bf5fbe51fe5ce670485276782b5c75fb3905fad0009263"
+    },
+    {
+      "path": "src/main/resources/unified/addons/mobdrops/NOTICE.md",
+      "sha256": "538554b6a07bc7d4d53db0fcb30f0a5a6a5a2bf62cf9beb8406d4ec7add26f54"
+    },
+    {
+      "path": ".unified-mobdrops/compile-receipt.gradle.kts",
+      "sha256": "8acc75ec7a6b2549bafc4167d88e2f3ca7bcf99eede6d4ae6bbe2ef3fd389e0d"
+    },
+    {
+      "path": ".unified-mobdrops/verify-staged-source.py",
+      "sha256": "011db785d7819ed930d879cc9fd09d3645adba438d0028751da4b78f4ba6bebd"
+    },
+    {
+      "path": ".unified-mobdrops/tests/dev/walshy/sfmobdrops/MobDropsConfigSelfTest.java",
+      "sha256": "acdfc7c2c05fab8e1f9b003247548a11da597c673f268ead5320bfd223b9354b"
+    }
+  ],
+  "tree": "60b601bd7e116f9cfecde2fefa8438bb26103cb2"
+}
