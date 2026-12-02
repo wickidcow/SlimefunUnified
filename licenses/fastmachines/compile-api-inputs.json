@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "usage": "Isolated Kotlin compile API views only; never a runtime or distributable dependency. All transitives disabled.",
+  "mappings": {
+    "io/github/thebusybiscuit/slimefun4/libraries/dough": "io/github/bakedlibs/dough",
+    "io/github/thebusybiscuit/slimefun4/libraries/paperlib": "io/papermc/lib",
+    "io/github/thebusybiscuit/slimefun4/libraries/commons/lang": "org/apache/commons/lang"
+  },
+  "files": {
+    "InfinityExpansion-bebf0bd0f9.jar": {
+      "coordinate": "com.github.SlimefunGuguProject:InfinityExpansion:bebf0bd0f9",
+      "sha256": "0151d176d3ea2de30ee02cf7e9b1a92ccc9596b47af9b8b660dc906121dc029e",
+      "retained_class_prefixes": [
+        "io/github/mooy1/infinityexpansion/"
+      ]
+    },
+    "SlimeFrame-8af2379a01.jar": {
+      "coordinate": "com.github.VoperAD:SlimeFrame:8af2379a01",
+      "sha256": "733aa65865489caa509cf408fa71399638d7e91e84a41e0fe999db90c1256471",
+      "retained_class_prefixes": [
+        "me/voper/slimeframe/"
+      ]
+    },
+    "SlimefunTranslation-e03b01a7b7.jar": {
+      "coordinate": "net.guizhanss:SlimefunTranslation:e03b01a7b7",
+      "sha256": "521d3c3dceb4e85bfc558594d6269bce0368506bb43d13f875ead4e41d01f856",
+      "retained_class_prefixes": [
+        "net/guizhanss/slimefuntranslation/"
+      ]
+    }
+  }
+}

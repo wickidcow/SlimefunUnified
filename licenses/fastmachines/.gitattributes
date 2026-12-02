@@ -1,0 +1,2 @@
+# Preserve the exact reviewed upstream license blob, including CRLF endings.
+SlimeFrame-GPLv3.txt -text whitespace=cr-at-eol

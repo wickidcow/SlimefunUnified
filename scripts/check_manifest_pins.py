@@ -8,8 +8,10 @@ from pathlib import Path
 
 if __package__:
     from . import mobdrops_registration_evidence
+    from .fastmachines_compile_evidence import verify as verify_fastmachines_compile
 else:
     import mobdrops_registration_evidence
+    from fastmachines_compile_evidence import verify as verify_fastmachines_compile
 
 SHA = re.compile(r"[0-9a-f]{40}\Z")
 EXCLUDED = "wickidcow/SF_MagicExpansion"
@@ -212,6 +214,11 @@ def validate(root):
             raise ValueError("source compilation must remain pending until assembled and registered")
     except (OSError, KeyError, TypeError, ValueError) as failure:
         errors.append(f"Networks: native registration or isolated source milestone invalid: {failure}")
+    fastmachines = next((a for a in addons if a.get("slug") == "fastmachines"), {})
+    try:
+        verify_fastmachines_compile(root, fastmachines)
+    except (OSError, KeyError, TypeError, ValueError) as failure:
+        errors.append(f"FastMachines: invalid compiled-source milestone: {failure}")
     # MobDrops' source-only milestone remains historical evidence. Actual
     # promotion requires a separate, complete combined native registration proof.
     mobdrops = [a for a in addons if a.get("repository") == "wickidcow/SF_MobDrops"]

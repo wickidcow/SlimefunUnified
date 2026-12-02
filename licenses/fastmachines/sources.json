@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "fastmachines": {
+    "repository": "wickidcow/SF_FastMachines",
+    "commit": "695ac4e5a8a0b3dcfc114c97b6a4f43c6254d1b6",
+    "tree": "c2187aad6368d2f2163b95c9a78374beff4d0bc6",
+    "license": "GPL-3.0",
+    "license_git_blob": "07e921d3dbbcbeface9437552351ba239a914df0",
+    "creators": [
+      "ybw0014",
+      "AlbionMC"
+    ],
+    "credits": [
+      "Final_Root / FinalTECH",
+      "GuizhanCraft/FastMachines",
+      "Slimefun community",
+      "Sefiraat / Networks (ItemExt.kt attribution)"
+    ],
+    "kotlin_files": 72,
+    "test_kotlin_files": 1,
+    "resources": [
+      "config.yml",
+      "lang/en-US.yml",
+      "lang/hu.yml",
+      "lang/ja.yml",
+      "lang/vi.yml",
+      "lang/zh-Hans.yml",
+      "lang/zh-Hant.yml",
+      "plugin.yml"
+    ],
+    "adapted_import_counts": {
+      "dough": 3
+    },
+    "runtime_registered": false,
+    "artifact_built": false,
+    "removed_legacy_potion_branches": 1,
+    "shared_position_adapters": 1
+  },
+  "shared_inputs": {
+    "core": "f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8",
+    "infinityexpansion2": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
+    "kotlin_compiler": "2.3.21",
+    "java_release": 25,
+    "paper_api_selector": "26.3.build.+"
+  },
+  "optional_api_sources": [
+    {
+      "repository": "VoperAD/SlimeFrame",
+      "commit": "8af2379a0142c4c7235c74338891e84805145d06",
+      "license": "GPL-3.0",
+      "license_file": "SlimeFrame-GPLv3.txt",
+      "license_git_blob": "3877ae0a7ff6f94ac222fd704e112723db776114",
+      "usage": "compile-only API, no source import or runtime distribution"
+    },
+    {
+      "repository": "SlimefunGuguProject/InfinityExpansion",
+      "commit": "bebf0bd0f9b11bd1a1a4fd9253f0e91bfc4273b3",
+      "license": "GPL-3.0",
+      "license_file": "InfinityExpansion-GPLv3.txt",
+      "license_git_blob": "e72bfddabc15be5718a7cc061ac10e47741d8219",
+      "usage": "compile-only API, no source import or runtime distribution"
+    },
+    {
+      "repository": "GuizhanCraft/SlimefunTranslation",
+      "upstream_declared_commit": "e6da231617cc84d6b1ee54f59d1e6efc2080ece1",
+      "compile_only_commit": "e03b01a7b7fc62ccb36fa2e7ef7d6193d7f28ee8",
+      "license": "GPL-3.0",
+      "license_file": "SlimefunTranslation-GPLv3.txt",
+      "license_git_blob": "839434228434a76c5b4fd803e31da76d66cbf130",
+      "usage": "Reuse exact shared IE2 API only; no bundled implementation. Six used public APIs retain their signatures. TranslationConfiguration differs in one return comment and extra item-name registration body; behavior is not substituted at runtime.",
+      "source_comparison": [
+        {
+          "source_path": "src/main/java/net/guizhanss/slimefuntranslation/api/config/TranslationConfiguration.java",
+          "declared_git_blob": "e2498b0c4bde05f8b4f8667c66f57cb562950bf0",
+          "shared_git_blob": "2668030f6f18921c19e0caff5c90e2977c5428a2",
+          "byte_identical": false
+        },
+        {
+          "source_path": "src/main/java/net/guizhanss/slimefuntranslation/api/config/TranslationConfigurationDefaults.java",
+          "declared_git_blob": "6a990384c774917dd2e6235a8680549375cc73a7",
+          "shared_git_blob": "6a990384c774917dd2e6235a8680549375cc73a7",
+          "byte_identical": true
+        },
+        {
+          "source_path": "src/main/java/net/guizhanss/slimefuntranslation/api/config/TranslationConfigurationFields.java",
+          "declared_git_blob": "75b065005c3d806fb17311f923cd8806f5d3c913",
+          "shared_git_blob": "75b065005c3d806fb17311f923cd8806f5d3c913",
+          "byte_identical": true
+        },
+        {
+          "source_path": "src/main/java/net/guizhanss/slimefuntranslation/api/events/TranslationsLoadEvent.java",
+          "declared_git_blob": "6ff5092e7392249fa8a16875f0eba7733ae32458",
+          "shared_git_blob": "6ff5092e7392249fa8a16875f0eba7733ae32458",
+          "byte_identical": true
+        },
+        {
+          "source_path": "src/main/java/net/guizhanss/slimefuntranslation/core/factories/MessageFactory.java",
+          "declared_git_blob": "1502f0e5b44a4a400000b64986bb667da013fd79",
+          "shared_git_blob": "1502f0e5b44a4a400000b64986bb667da013fd79",
+          "byte_identical": true
+        },
+        {
+          "source_path": "src/main/java/net/guizhanss/slimefuntranslation/utils/FileUtils.java",
+          "declared_git_blob": "0ee33c40f55c40bdf2ad1712ad0bfad048fe395a",
+          "shared_git_blob": "0ee33c40f55c40bdf2ad1712ad0bfad048fe395a",
+          "byte_identical": true
+        }
+      ]
+    }
+  ],
+  "shared_library_review": "licenses/ie2/sources.json and NOTICE.md retain GuizhanLib 2.5.0, GuizhanLib-KT 0.2.0, Kotlin and Libby license/source provenance; shared bStats remains core 3.2.1. No additional runtime library is introduced.",
+  "test_tools": [
+    {
+      "coordinate": "org.jetbrains.kotlin:kotlin-test-junit5:2.3.21",
+      "license": "Apache-2.0",
+      "scope": "test only; no runtime or artifact packaging",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/jetbrains/kotlin/kotlin-test-junit5/2.3.21/kotlin-test-junit5-2.3.21.pom"
+    },
+    {
+      "coordinate": "org.junit.jupiter:junit-jupiter-api:5.10.1",
+      "license": "EPL-2.0",
+      "scope": "test only; engine5.10.1 and platform1.10.1 resolved by the official Kotlin test metadata",
+      "pom_url": "https://repo.maven.apache.org/maven2/org/junit/jupiter/junit-jupiter-api/5.10.1/junit-jupiter-api-5.10.1.pom"
+    }
+  ]
+}
