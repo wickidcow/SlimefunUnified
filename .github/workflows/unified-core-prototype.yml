@@ -32,6 +32,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
+          cache: gradle
+          cache-dependency-path: |
+            upstream/*.sha
+            overlay/**/*.gradle.kts
+            licenses/**/compile-api-inputs.json
       - name: Validate policy separately
         run: bash scripts/test.sh
       - name: Reject altered Networks runtime staging inputs
@@ -147,5 +152,40 @@ jobs:
         with:
           name: Paper-26.3-MobDrops-native-evidence-NOT-RUNTIME-QUALIFICATION
           path: build/mobdrops-native-evidence
+          if-no-files-found: error
+          retention-days: 14
+  paper-networks-storage-roundtrip:
+    needs: prototype-core
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Reject altered inputs, incomplete storage receipts and lost process cleanup
+        run: |
+          python3 -m unittest discover -s tests -p test_networks_storage_native_ci.py -v
+          python3 -m unittest discover -s tests -p test_native_networks_storage_smoke.py -v
+          python3 -m unittest discover -s tests -p test_native_probe_downloads.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: SlimefunUnified-EXPERIMENTAL-NOT-PRODUCTION
+          path: build/output
+      - name: Actual populated drawer, physical source inventory and policy-disabled restart
+        run: >-
+          python3 scripts/run_networks_storage_native_ci.py
+          --jar build/output/SlimefunUnified.jar
+          --evidence build/networks-storage-native-evidence
+          --revision "${{ github.sha }}"
+          --accept-eula
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Paper-26.3-Networks-populated-storage-evidence-NOT-RUNTIME-QUALIFICATION
+          path: build/networks-storage-native-evidence
           if-no-files-found: error
           retention-days: 14
