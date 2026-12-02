@@ -1,0 +1,27 @@
+# IE2 shared-host implementation checkpoint — 2026-12-02
+
+Base main: `2655656f2467268f210d157e340aba1b827818e6`. Continuing existing draft PR #76 from head `860efac704fdb58f79b0d77f5c5ea7d9ae69b062`; no concurrent branch writer or separate active event-driven writer observed. Scheduled Unified worker owns this implementation. Only SlimefunUnified is writable.
+
+## Implemented
+
+- Replace IE2's standalone AbstractAddon entrypoint with a pin-checked SlimefunAddon facade under the real shared Slimefun host. Preserve InfinityExpansion2, module version 2.0.23, item registrations, historical data folder/resources, commands and original authors.
+- Own listeners, migration task handles, exact Doctor providers, command bindings and flight checker independently; shutdown must not cancel or unregister by shared host.
+- Activate optional SlimefunTranslation/SlimeHUD after their dependency on core has enabled them. Preserve translation registration and lookup under InfinityExpansion2 rather than Slimefun. Provider APIs have no general per-addon unregister operation; close IE2 listeners and release HUD delegates without clearing shared maps.
+- Retry dynamic items at the original LOWEST finalized-registry event; initialize new items' permission/texture caches and load only new enabled IE2 items once. Preserve the HIGHEST legacy alias pass. One failing new recipe must not skip all subsequent loads.
+- IE2 source pin remains `5ef7e82dc745f0e27bfc33717ab55e012e9ce567` (GPLv3); core remains `f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8`. Original standalone sources, workflows and releases are unchanged.
+
+## Validation and environment interruption
+
+Before the execution workspace became unavailable, the starting PR source and the first shared-host lifecycle implementation both passed local Java/Kotlin 25 compilation against Paper 26.3. The lifecycle build reported BUILD SUCCESSFUL (1m27s). All 21 existing IE2 staging tests also passed. These are local intermediate receipts, not exact-head CI or gameplay validation.
+
+The workspace then disconnected before the complete assembler, license packaging, Guide/crafting adapters and native validation could execute. The reviewed lifecycle changes were recovered through GitHub using an expected-head ref update. This commit still uses the compile-only probe: it does not activate IE2 in the distributable artifact. Recheck this exact commit's CI; do not use an older green head.
+
+Paper 26.3 build 273 was listed by the official API (server SHA-256 `2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364`); the attempted server download returned HTTP 403 before interruption. No server was booted. Purpur/Folia availability and native tests were not established in this interrupted run.
+
+## Counts and next gate
+
+Counts remain **3 integrated experimental addons / 43 eligible**, **0 runtime-validated**, **40 pending eligible integrations**, including IE2. The 44th historical row is permanently owner-excluded and contributes to neither pending nor completed counts. This lifecycle milestone alone is not integration.
+
+Next: complete one-JAR assembler/start-stop/policy wiring and dependency receipts/notices, pass exact-head source/JAR CI, then perform actual Paper/Purpur and matching available Folia 26.3+ boot/restart/world/anti-dupe tests. Normal artifacts must retain folia-supported: false. Known region hazards remain in migration scans/queues, VeinMiner, NetherStarReactor, cross-player give commands and asynchronous recipe registration. No stable claim, no release mutation.
+
+Owner priority remains IE2 → Networks Legacy → Supreme → remaining eligible addons.

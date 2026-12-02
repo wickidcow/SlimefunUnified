@@ -5,6 +5,7 @@ import hashlib
 from pathlib import Path
 import re
 import shutil
+from ie2_lifecycle import adapt_lifecycle
 
 
 def checked_tree(root, relative):
@@ -611,6 +612,18 @@ def stage(core, addon):
     if helper.exists() or helper.relative_to(core).as_posix().casefold() in seen:
         raise ValueError(f"IE2 asset helper collision: {helper}")
 
+    overlay = Path(__file__).resolve().parents[1] / "overlay/ie2"
+    overlay_root, overlay_files = checked_tree(overlay, "src/main/kotlin")
+    entrypoint = overlay_root / "net/guizhanss/infinityexpansion2/InfinityExpansion2.kt"
+    for source in overlay_files:
+        if source == entrypoint:
+            continue
+        target = core / "src/main/kotlin" / source.relative_to(overlay_root)
+        if source.suffix != ".kt" or target.exists() or target.relative_to(core).as_posix().casefold() in seen:
+            raise ValueError(f"IE2 lifecycle source collision: {target}")
+        seen.add(target.relative_to(core).as_posix().casefold())
+        planned.append((source, target))
+
     build = core / "build.gradle.kts"
     text = build.read_text(encoding="utf-8")
     text = replace_once(text, '    java\n    `maven-publish`', '    java\n    kotlin("jvm") version "2.3.21"\n    `maven-publish`')
@@ -687,15 +700,21 @@ repositories {
                 )
             relative = target.relative_to(core).as_posix()
             if relative == IE2_PACKAGE + "InfinityExpansion2.kt":
-                code = adapt_bootstrap(code)
-            code = adapt_runtime_identity(relative, code)
+                data = source.read_bytes()
+                blob = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+                if blob != "4dde3093802be5e8a8054d95ed2e6655545858c6":
+                    raise ValueError("Pinned IE2 entrypoint changed; review shared lifecycle before staging")
+                code = entrypoint.read_text(encoding="utf-8")
+            else:
+                code = adapt_runtime_identity(relative, code)
+                code = adapt_lifecycle(relative, code)
             target.write_text(code, encoding="utf-8")
         else:
             shutil.copyfile(source, target)
     helper.parent.mkdir(parents=True, exist_ok=True)
     helper.write_text(ASSET_HELPER, encoding="utf-8")
     build.write_text(text, encoding="utf-8")
-    print(f"Staged {len(planned)} pinned IE2 source/resource/license files; compile only, not registered.")
+    print(f"Staged {len(planned)} pinned IE2 source/resource/license files with shared-host lifecycle.")
 
 
 if __name__ == "__main__":

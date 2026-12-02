@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - 'scripts/prepare_ie2_compile.py'
+      - 'scripts/ie2_lifecycle.py'
+      - 'overlay/ie2/**'
       - 'scripts/compile_ie2_probe.sh'
       - 'tests/test_ie2_compile_probe.py'
       - 'upstream/infinityexpansion2.sha'
