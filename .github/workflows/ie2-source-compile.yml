@@ -4,6 +4,7 @@ on:
     paths:
       - 'scripts/prepare_ie2_compile.py'
       - 'scripts/compile_ie2_probe.sh'
+      - 'tests/test_ie2_compile_probe.py'
       - 'upstream/infinityexpansion2.sha'
       - 'upstream/legacy-core.sha'
       - '.github/workflows/ie2-source-compile.yml'
@@ -23,5 +24,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
+      - name: Test source staging and namespace isolation
+        run: python3 -m unittest discover -s tests -p test_ie2_compile_probe.py -v
       - name: Compile pinned core and IE2 Java/Kotlin together (no artifact)
         run: bash scripts/compile_ie2_probe.sh

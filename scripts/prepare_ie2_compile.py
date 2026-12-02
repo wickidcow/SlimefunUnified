@@ -118,7 +118,7 @@ repositories {
         if source.suffix in (".kt", ".java"):
             code = source.read_text(encoding="utf-8")
             for old, new in mappings.items():
-                code = re.sub(r"(?m)^(import\\s+)" + re.escape(prefix + old) + r"(?=\\.)", lambda m: m.group(1) + new, code)
+                code = re.sub(r"(?m)^(import\s+)" + re.escape(prefix + old) + r"(?=\.)", lambda m: m.group(1) + new, code)
             target.write_text(code, encoding="utf-8")
         else:
             shutil.copyfile(source, target)
