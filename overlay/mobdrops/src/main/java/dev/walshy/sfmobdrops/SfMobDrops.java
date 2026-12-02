@@ -15,9 +15,11 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.logging.Level;
@@ -63,6 +65,7 @@ public final class SfMobDrops implements SlimefunAddon, Listener, AutoCloseable 
     private final HostCommand command = new HostCommand();
     private Permission ownedPermission;
     private volatile boolean closed;
+    private boolean cleanupComplete;
 
     private SfMobDrops(Slimefun host) {
         this.host = host;
@@ -246,14 +249,14 @@ public final class SfMobDrops implements SlimefunAddon, Listener, AutoCloseable 
 
     @Override
     public synchronized void close() {
-        if (closed) return;
+        if (cleanupComplete) return;
         closed = true;
         // Remove only this facade's registrations. Never unregister the host's
         // other listeners, tasks, commands or permissions.
         HandlerList.unregisterAll((Listener) this);
         HandlerList.unregisterAll(guis);
         CommandMap commands = host.getServer().getCommandMap();
-        commands.getKnownCommands().entrySet().removeIf(entry -> entry.getValue() == command);
+        removeOwnedCommandLabels(commands.getKnownCommands(), command);
         command.unregister(commands);
         if (ownedPermission != null
             && host.getServer().getPluginManager().getPermission(ADMIN_PERMISSION) == ownedPermission) {
@@ -263,6 +266,17 @@ public final class SfMobDrops implements SlimefunAddon, Listener, AutoCloseable 
         // already captured immutable list rather than observing partial rules.
         snapshots.clear();
         if (instance == this) instance = null;
+        cleanupComplete = true;
+    }
+
+    static void removeOwnedCommandLabels(Map<String, Command> knownCommands, Command owned) {
+        // Paper 26.3 forwards this map to Brigadier. Its view iterators do not
+        // support removal; use a snapshot and the supported map operation.
+        for (String label : new ArrayList<>(knownCommands.keySet())) {
+            if (knownCommands.get(label) == owned) {
+                knownCommands.remove(label, owned);
+            }
+        }
     }
 
     @Nonnull

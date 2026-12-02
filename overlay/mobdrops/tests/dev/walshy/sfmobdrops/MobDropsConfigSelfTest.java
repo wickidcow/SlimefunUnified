@@ -7,9 +7,15 @@ import java.io.ByteArrayInputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.AbstractMap;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.logging.Logger;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.EntityType;
 
@@ -44,6 +50,7 @@ public final class MobDropsConfigSelfTest {
         """;
 
     public static void main(String[] args) throws Exception {
+        commandCleanup();
         Set<MobDrop> modern = parse(MODERN);
         require(modern.size() == 1, "Current drop schema lost its rule");
         MobDrop first = modern.iterator().next();
@@ -121,6 +128,49 @@ public final class MobDropsConfigSelfTest {
         List<MobDrop> beforeClose = store.snapshot();
         store.clear();
         require(store.snapshot().isEmpty() && beforeClose.size() == 1, "Shutdown mutated an in-flight snapshot");
-        System.out.println("MobDrops real parser/snapshot tests passed; no server or gameplay validation claimed.");
+        System.out.println("MobDrops real parser/snapshot/command cleanup tests passed; no server or gameplay validation claimed.");
+    }
+
+    private static void commandCleanup() {
+        Command owned = new TestCommand("mobdrops");
+        Command sibling = new TestCommand("slimefun");
+        Map<String, Command> backing = new LinkedHashMap<>();
+        for (String label : List.of("mobdrops", "sfmobdrops", "mobdrop", "sfmd")) {
+            backing.put(label, owned);
+            backing.put("sfmobdrops:" + label, owned);
+        }
+        backing.put("slimefun", sibling);
+        backing.put("other:mobdrops", sibling);
+        Map<String, Command> forwarding = new AbstractMap<>() {
+            @Override
+            public Set<Entry<String, Command>> entrySet() {
+                return Collections.unmodifiableMap(backing).entrySet();
+            }
+
+            @Override
+            public Command remove(Object key) {
+                return backing.remove(key);
+            }
+        };
+        try {
+            forwarding.entrySet().removeIf(entry -> entry.getValue() == owned);
+            throw new AssertionError("Fixture must reject the observed Paper iterator removal");
+        } catch (UnsupportedOperationException expected) { }
+        SfMobDrops.removeOwnedCommandLabels(forwarding, owned);
+        require(backing.equals(Map.of("slimefun", sibling, "other:mobdrops", sibling)),
+            "Command cleanup lost a sibling or retained an owned alias");
+        SfMobDrops.removeOwnedCommandLabels(forwarding, owned);
+        require(backing.size() == 2, "Repeated command cleanup must preserve siblings");
+    }
+
+    private static final class TestCommand extends Command {
+        private TestCommand(String name) {
+            super(name);
+        }
+
+        @Override
+        public boolean execute(CommandSender sender, String label, String[] args) {
+            return true;
+        }
     }
 }
