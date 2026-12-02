@@ -270,7 +270,7 @@
       "integrated_source_sha": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
       "license_review": "GPLv3 source reviewed; exact dependency license texts and Git-blob receipts in licenses/ie2",
       "runtime_validation": "pending",
-      "notes": "PR #76: exact-source implementation compiled into SlimefunUnified.jar and registered under its own facade. Paper26.3build273 clean boot/restart passed at 1de2b9598b7583d69059601dadb865c5737c9488: 248 owned enabled items, 88 mob-card recipes, identical canonical-ID census with both player-policy flags disabled on restart. Native gameplay, saved-item/machine round-trips, migration, anti-dupe, Purpur and Folia scheduler qualification remain pending. Historical IDs/namespaces/config paths preserved. See the durable bootstrap receipt and docs/checkpoints/2026-12-02-ie2-shared-host.md.",
+      "notes": "PR #76: exact-source implementation compiled into SlimefunUnified.jar and registered under its own facade. Paper26.3build273 clean boot/restart passed at 1de2b9598b7583d69059601dadb865c5737c9488: 248 owned enabled items, 88 mob-card recipes, identical canonical-ID census with both player-policy flags disabled on restart. Native gameplay, saved-item/machine round-trips, migration, anti-dupe, Purpur and Folia scheduler qualification remain pending. Historical IDs/namespaces/config paths preserved. See the durable bootstrap receipt and docs/checkpoints/2026-12-02-ie2-shared-host.md. A separate local Purpur26.3build2661 run of main 55d5c5177730e00bc7156f079566deed73897ddf preserved all 248 items, 88 recipes and three world UUIDs with both policy flags false after restart. The original product/server hashes and unfiltered logs are retained separately; full gameplay qualification remains pending.",
       "experimental_source_sha": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
       "experimental_stage": "integrated-experimental-paper-bootstrap-passed",
       "experimental_compile_evidence": {
@@ -282,7 +282,10 @@
         "unified_jar_sha256": "e9c92a60e9aaf4d949071032a08292a5c9038ec3890769a467550a5234071ce7",
         "native_registration": true
       },
-      "native_registration_evidence": "integration/evidence/ie2-paper-26.3-bootstrap.json"
+      "native_registration_evidence": "integration/evidence/ie2-paper-26.3-bootstrap.json",
+      "partial_runtime_evidence": [
+        "test-probes/ie2-purpur/evidence/purpur-2661-main-55d5c517/receipt.json"
+      ]
     },
     {
       "slug": "litexpansion",

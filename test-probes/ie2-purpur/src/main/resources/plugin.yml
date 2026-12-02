@@ -1,0 +1,10 @@
+name: UnifiedPurpurBootstrapProbe
+version: '1'
+main: com.wickidcow.slimefununified.testprobe.PurpurBootstrapProbe
+api-version: '26.3'
+folia-supported: false
+depend: [Slimefun]
+description: Read-only isolated Purpur bootstrap observer; never part of Unified.jar
+commands:
+  unifiedpurpurprobe:
+    description: Console-only test server identity and loaded-world UUID observation

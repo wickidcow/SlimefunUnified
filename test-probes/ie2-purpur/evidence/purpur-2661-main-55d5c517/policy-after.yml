@@ -1,0 +1,7 @@
+modules:
+  slimefun:
+    guide-visible: true
+    player-crafting: true
+  infinityexpansion2:
+    guide-visible: false
+    player-crafting: false

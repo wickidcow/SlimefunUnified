@@ -189,3 +189,38 @@ jobs:
           path: build/networks-storage-native-evidence
           if-no-files-found: error
           retention-days: 14
+  purpur-ie2-boot-restart:
+    needs: prototype-core
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Reject false Purpur identity, stale observations and altered preserved evidence
+        run: python3 -m unittest discover -s tests -p test_native_ie2_purpur_smoke.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: SlimefunUnified-EXPERIMENTAL-NOT-PRODUCTION
+          path: build/output
+      - name: Purpur 26.3 registration and policy-disabled same-world restart
+        run: |
+          product_sha256="$(sha256sum build/output/SlimefunUnified.jar | cut -d ' ' -f 1)"
+          timeout --signal=INT --kill-after=100s 1000s \
+            python3 scripts/native_ie2_purpur_smoke.py \
+            --jar build/output/SlimefunUnified.jar \
+            --jar-sha256 "$product_sha256" \
+            --revision "${{ github.sha }}" \
+            --evidence build/purpur-ie2-native-evidence \
+            --accept-eula
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Purpur-26.3-IE2-bootstrap-evidence-NOT-RUNTIME-QUALIFICATION
+          path: build/purpur-ie2-native-evidence
+          if-no-files-found: error
+          retention-days: 14

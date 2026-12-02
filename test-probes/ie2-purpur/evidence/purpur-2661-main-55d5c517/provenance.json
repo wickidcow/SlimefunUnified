@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "kind": "local-purpur-bootstrap-of-hosted-main-product",
+  "product": {
+    "repository": "wickidcow/SlimefunUnified",
+    "revision": "55d5c5177730e00bc7156f079566deed73897ddf",
+    "tree": "240307c625e31ee55cd8a9f1f5a094fc20e816b8",
+    "workflow_run": 46966932505,
+    "workflow_url": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46966932505",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "build_job_id": 143770395027,
+    "artifact_id": 15652732038,
+    "artifact_name": "SlimefunUnified-EXPERIMENTAL-NOT-PRODUCTION",
+    "artifact_api_url": "https://api.github.com/repos/wickidcow/SlimefunUnified/actions/artifacts/15652732038",
+    "artifact_zip_sha256": "5c2b3c62e04c60010beb8080a076fb72f2739b149a6b9293739ff492ecb9147e",
+    "artifact_zip_bytes": 16115847,
+    "unified_sha256": "06a3b7937f1cd0b4788ee1b2c05670d871e3febc7ec0c527693284a63c596b59",
+    "unified_bytes": 18074625,
+    "checkout_log_observation": "2026-12-02T20:45:54.6458607Z 55d5c5177730e00bc7156f079566deed73897ddf"
+  },
+  "ownership": {
+    "base_revision": "55d5c5177730e00bc7156f079566deed73897ddf",
+    "branch": "test/ie2-purpur-bootstrap-20261202",
+    "pr77": {
+      "head": "a2f109e442728f9701cc82e217e9495f9319abd6",
+      "updated_at": "2026-12-02T17:17:55Z",
+      "issue_comments": 0,
+      "note": "Read live head, activity, body and checkpoint before work. No exclusive active claim for this independent current-main Purpur target was present. PR77 remains untouched."
+    }
+  },
+  "native_execution": {
+    "location": "local isolated authorized execution environment",
+    "hosted_native_ci": false,
+    "product_revision_semantics": "receipt.revision identifies the prebuilt main product. The new separately executed harness/observer are bound by file SHA256, not falsely attributed to that earlier product commit.",
+    "state": "PURPUR_BOOT_RESTART_REGISTRATION_PASSED",
+    "runtime_qualified": false,
+    "stable_release_ready": false,
+    "integration_count_changed": false,
+    "world_uuids": {
+      "NORMAL": "a548bf0b-5af2-4788-8578-0e297aed85cf",
+      "NETHER": "2d2bafaa-2379-4ec4-a327-7c0470d06b17",
+      "THE_END": "4554c03e-6505-461c-a7a4-e1d89b69b739"
+    },
+    "registered_ie2_items": 248,
+    "mob_card_recipes": 88,
+    "strict_error_lines": [],
+    "observer_jar_sha256": "f02aa22bcbdc7dee7fcd165f745047affa1388527ce9bfe71f6938b95d403058",
+    "helper_dependency_jars_packaged_into_product": [],
+    "server_descriptor_mutation": false,
+    "native_servers_stopped": true
+  },
+  "independent_archive_gates": [
+    {
+      "script": "scripts/verify_unified_jar.py",
+      "exit_code": 0,
+      "result": "Validated experimental core JAR (18,074,625 bytes), exact upstream f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8"
+    },
+    {
+      "script": "scripts/verify_networks_jar.py",
+      "exit_code": 0,
+      "result": "540 actual Networks Java25 classes and archive receipts verified"
+    },
+    {
+      "script": "scripts/verify_mobdrops_jar.py",
+      "exit_code": 0,
+      "result": "10 actual MobDrops Java25 classes and archive receipts verified"
+    },
+    {
+      "script": "scripts/check_owner_exclusion.py",
+      "exit_code": 0,
+      "result": "Archive-path exclusion gate passed; not feature-equivalence verification"
+    }
+  ],
+  "validation": {
+    "new_boundary_tests": 15,
+    "failed_tests": 0,
+    "actual_observer_java_release": 25,
+    "independent_read_only_review": "No concrete false-pass, cleanup, or provenance blocker identified; reviewer independently checked raw logs, nonces, world/census/flags and artifact/server/helper/source hashes."
+  },
+  "preserved_files": {
+    "receipt.json": {
+      "sha256": "4f9411984c89fdff844aab5f03d172ef0d9509cb4f0bd250954c853543ce9b90",
+      "bytes": 13295,
+      "origin": "unchanged original native run bytes"
+    },
+    "official-build-metadata.json": {
+      "sha256": "6e5fb5508f72a39bbffe2dafcc82315515d206e8018c94d94c941655f0bfd290",
+      "bytes": 2198,
+      "origin": "unchanged original native run bytes"
+    },
+    "probe-build-receipt.json": {
+      "sha256": "4278f8f1bfa6d3d29421e76aa1ef17e3f379081567db8fb35ad38401380a2414",
+      "bytes": 1354,
+      "origin": "unchanged original native run bytes"
+    },
+    "policy-before.yml": {
+      "sha256": "de82d62ba1feccbcced4f230ea7d6337f22358f05de378b21ba54a2684e41d32",
+      "bytes": 143,
+      "origin": "unchanged original native run bytes"
+    },
+    "policy-after.yml": {
+      "sha256": "4c38466a50ffe9687603e7344536c0a2eddd105207ef4c6cf97fc2d62ec70440",
+      "bytes": 145,
+      "origin": "unchanged original native run bytes"
+    },
+    "boot.log.gz": {
+      "sha256": "bdb1556c841cd06f1cde7a5744bed943c6433a78f7db1f66dae348449f67a929",
+      "bytes": 7004,
+      "uncompressed_sha256": "9e45412f45512feddb3227eecdcbb5c385173f1bd2a15a52538dac43c62d35d4",
+      "uncompressed_bytes": 39510,
+      "origin": "original native log bytes, losslessly gzip-compressed without filtering"
+    },
+    "restart.log.gz": {
+      "sha256": "7eb168f1b54fe173418a5d2b99e853e4ef854868a624fe740d21e63d6ecc1ae3",
+      "bytes": 6878,
+      "uncompressed_sha256": "b3198430674aa04b9c881dc46086451fae0aa960a0591c63b1cd74302929ea88",
+      "uncompressed_bytes": 38613,
+      "origin": "original native log bytes, losslessly gzip-compressed without filtering"
+    },
+    "boot-diagnostics.txt.gz": {
+      "sha256": "0ac53c32c87687877450ffead80feee3d1e0b32377bfec44a38a85c461a29a86",
+      "bytes": 1935,
+      "uncompressed_sha256": "72bd59c470e0fdf59da9a6cfa2aba976ee46e56d0174e0bcc1b4156f97812bae",
+      "uncompressed_bytes": 9132,
+      "origin": "original native log bytes, losslessly gzip-compressed without filtering"
+    },
+    "restart-diagnostics.txt.gz": {
+      "sha256": "5c3828905fc6b697737cbfeb817f299fdeff623d1444a99fac9c0afc8d588037",
+      "bytes": 1999,
+      "uncompressed_sha256": "48f521910903713336ad11bfdf4dd5eeefe6e811ba4ad59e0e946dadadf58040",
+      "uncompressed_bytes": 9136,
+      "origin": "original native log bytes, losslessly gzip-compressed without filtering"
+    }
+  },
+  "executed_source_files": {
+    "scripts/native_ie2_purpur_smoke.py": "0f5707332e552b28394047a10476495c7881f7fbebb7bf24cddd6dac4570a352",
+    "scripts/native_ie2_smoke.py": "13f5920572dbf1522f499846a7cbdefd2ec336982d73e30e74398b87b26044c4",
+    "scripts/check_excluded_source.py": "c8e1a4c337a603ef91dca7d3959b85100fa465b37f923f9fde3186c62d52b3f8",
+    "scripts/run_mobdrops_native_ci.py": "07b869ac45048c688d3561abe7299714a4827160f8474e2486518529bbfb08e6",
+    "test-probes/mobdrops/compile-inputs.json": "1a2ecf6474cae93e5b775c3c96d3b5dcc63f45b139df23a0c74194f4510d395e",
+    "integration/native/purpur-26.3-2661.json": "674c97a7984f7e3fe564311476e689e77d13c32cc817d9eeb49c00fb0d56a2f6",
+    "integration/native/purpur-26.3-2661.metadata.json": "6e5fb5508f72a39bbffe2dafcc82315515d206e8018c94d94c941655f0bfd290",
+    "integration/evidence/ie2-paper-26.3-bootstrap.json": "903d5a274a6a2f15d65ee9968fa15228ff2a811cfb8358dc96646868cb2967c4",
+    "test-probes/ie2-purpur/src/main/java/com/wickidcow/slimefununified/testprobe/PurpurBootstrapProbe.java": "23adfca2b7ab49347deb52de6b944e807d9d2df06291c0e60ee8dda317e3783b",
+    "test-probes/ie2-purpur/src/main/resources/plugin.yml": "249a17ad7dd7b6489f4d6a9ed8961a614df99400923f0b2c78be6e5bb29c8a18"
+  }
+}

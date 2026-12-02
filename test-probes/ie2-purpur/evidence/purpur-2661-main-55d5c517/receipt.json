@@ -1,0 +1,289 @@
+{
+  "schema": 1,
+  "module": "infinityexpansion2",
+  "revision": "55d5c5177730e00bc7156f079566deed73897ddf",
+  "unified_sha256": "06a3b7937f1cd0b4788ee1b2c05670d871e3febc7ec0c527693284a63c596b59",
+  "state": "PURPUR_BOOT_RESTART_REGISTRATION_PASSED",
+  "runtime_qualified": false,
+  "harness_sha256": "0f5707332e552b28394047a10476495c7881f7fbebb7bf24cddd6dac4570a352",
+  "server_helper_sha256": "13f5920572dbf1522f499846a7cbdefd2ec336982d73e30e74398b87b26044c4",
+  "baseline_sha256": "903d5a274a6a2f15d65ee9968fa15228ff2a811cfb8358dc96646868cb2967c4",
+  "boot": {
+    "first": {
+      "identity": {
+        "schema": 1,
+        "nonce": "190ce4f952b7452d98cff6e92db00ef4",
+        "server_name": "Purpur",
+        "minecraft_version": "26.3",
+        "server_version": "26.3-2661-86a804a (MC: 26.3)",
+        "bukkit_version": "26.3.build.2661-stable",
+        "worlds": [
+          {
+            "name": "unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd",
+            "uuid": "a548bf0b-5af2-4788-8578-0e297aed85cf",
+            "environment": "NORMAL",
+            "folder": "/workspace/scratch/c25664404212/SlimefunUnified-ie2-purpur-native/build/native-ie2-purpur/purpur-26.3-les8nrnq/./unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd/dimensions/minecraft/overworld"
+          },
+          {
+            "name": "unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd_nether",
+            "uuid": "2d2bafaa-2379-4ec4-a327-7c0470d06b17",
+            "environment": "NETHER",
+            "folder": "/workspace/scratch/c25664404212/SlimefunUnified-ie2-purpur-native/build/native-ie2-purpur/purpur-26.3-les8nrnq/./unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd/dimensions/minecraft/the_nether"
+          },
+          {
+            "name": "unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd_the_end",
+            "uuid": "4554c03e-6505-461c-a7a4-e1d89b69b739",
+            "environment": "THE_END",
+            "folder": "/workspace/scratch/c25664404212/SlimefunUnified-ie2-purpur-native/build/native-ie2-purpur/purpur-26.3-les8nrnq/./unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd/dimensions/minecraft/the_end"
+          }
+        ]
+      },
+      "registry": {
+        "registered": 248,
+        "enabled": 248,
+        "duplicate-ids": 0,
+        "identity-mismatches": 0,
+        "sentinels": "4/4",
+        "closed": "false",
+        "bound": "true",
+        "guide-visible": "true",
+        "player-crafting": "true",
+        "mob-card-recipes": 88,
+        "mob-card-duplicates": 0,
+        "mob-card-missing": 0,
+        "mob-card-disabled": 0,
+        "mob-card-invalid": 0,
+        "ids-sha256": "78538f588c6ddd12aaa79de9e6ff8832020ef938b8332934c801e51ec5f16d59"
+      }
+    },
+    "final": {
+      "identity": {
+        "schema": 1,
+        "nonce": "f1e225cbfeb1436cab22cdb5e6e9331a",
+        "server_name": "Purpur",
+        "minecraft_version": "26.3",
+        "server_version": "26.3-2661-86a804a (MC: 26.3)",
+        "bukkit_version": "26.3.build.2661-stable",
+        "worlds": [
+          {
+            "name": "unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd",
+            "uuid": "a548bf0b-5af2-4788-8578-0e297aed85cf",
+            "environment": "NORMAL",
+            "folder": "/workspace/scratch/c25664404212/SlimefunUnified-ie2-purpur-native/build/native-ie2-purpur/purpur-26.3-les8nrnq/./unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd/dimensions/minecraft/overworld"
+          },
+          {
+            "name": "unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd_nether",
+            "uuid": "2d2bafaa-2379-4ec4-a327-7c0470d06b17",
+            "environment": "NETHER",
+            "folder": "/workspace/scratch/c25664404212/SlimefunUnified-ie2-purpur-native/build/native-ie2-purpur/purpur-26.3-les8nrnq/./unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd/dimensions/minecraft/the_nether"
+          },
+          {
+            "name": "unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd_the_end",
+            "uuid": "4554c03e-6505-461c-a7a4-e1d89b69b739",
+            "environment": "THE_END",
+            "folder": "/workspace/scratch/c25664404212/SlimefunUnified-ie2-purpur-native/build/native-ie2-purpur/purpur-26.3-les8nrnq/./unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd/dimensions/minecraft/the_end"
+          }
+        ]
+      },
+      "registry": {
+        "registered": 248,
+        "enabled": 248,
+        "duplicate-ids": 0,
+        "identity-mismatches": 0,
+        "sentinels": "4/4",
+        "closed": "false",
+        "bound": "true",
+        "guide-visible": "true",
+        "player-crafting": "true",
+        "mob-card-recipes": 88,
+        "mob-card-duplicates": 0,
+        "mob-card-missing": 0,
+        "mob-card-disabled": 0,
+        "mob-card-invalid": 0,
+        "ids-sha256": "78538f588c6ddd12aaa79de9e6ff8832020ef938b8332934c801e51ec5f16d59"
+      }
+    },
+    "strict_errors": [],
+    "exit_code": 0,
+    "log_sha256": "9e45412f45512feddb3227eecdcbb5c385173f1bd2a15a52538dac43c62d35d4",
+    "clean_stop_observed": true
+  },
+  "restart": {
+    "first": {
+      "identity": {
+        "schema": 1,
+        "nonce": "6b70b7f1731845c4a57c542a2b32b3dc",
+        "server_name": "Purpur",
+        "minecraft_version": "26.3",
+        "server_version": "26.3-2661-86a804a (MC: 26.3)",
+        "bukkit_version": "26.3.build.2661-stable",
+        "worlds": [
+          {
+            "name": "unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd",
+            "uuid": "a548bf0b-5af2-4788-8578-0e297aed85cf",
+            "environment": "NORMAL",
+            "folder": "/workspace/scratch/c25664404212/SlimefunUnified-ie2-purpur-native/build/native-ie2-purpur/purpur-26.3-les8nrnq/./unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd/dimensions/minecraft/overworld"
+          },
+          {
+            "name": "unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd_nether",
+            "uuid": "2d2bafaa-2379-4ec4-a327-7c0470d06b17",
+            "environment": "NETHER",
+            "folder": "/workspace/scratch/c25664404212/SlimefunUnified-ie2-purpur-native/build/native-ie2-purpur/purpur-26.3-les8nrnq/./unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd/dimensions/minecraft/the_nether"
+          },
+          {
+            "name": "unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd_the_end",
+            "uuid": "4554c03e-6505-461c-a7a4-e1d89b69b739",
+            "environment": "THE_END",
+            "folder": "/workspace/scratch/c25664404212/SlimefunUnified-ie2-purpur-native/build/native-ie2-purpur/purpur-26.3-les8nrnq/./unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd/dimensions/minecraft/the_end"
+          }
+        ]
+      },
+      "registry": {
+        "registered": 248,
+        "enabled": 248,
+        "duplicate-ids": 0,
+        "identity-mismatches": 0,
+        "sentinels": "4/4",
+        "closed": "false",
+        "bound": "true",
+        "guide-visible": "false",
+        "player-crafting": "false",
+        "mob-card-recipes": 88,
+        "mob-card-duplicates": 0,
+        "mob-card-missing": 0,
+        "mob-card-disabled": 0,
+        "mob-card-invalid": 0,
+        "ids-sha256": "78538f588c6ddd12aaa79de9e6ff8832020ef938b8332934c801e51ec5f16d59"
+      }
+    },
+    "final": {
+      "identity": {
+        "schema": 1,
+        "nonce": "4c217f9c4807415b840bd855e68c08fc",
+        "server_name": "Purpur",
+        "minecraft_version": "26.3",
+        "server_version": "26.3-2661-86a804a (MC: 26.3)",
+        "bukkit_version": "26.3.build.2661-stable",
+        "worlds": [
+          {
+            "name": "unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd",
+            "uuid": "a548bf0b-5af2-4788-8578-0e297aed85cf",
+            "environment": "NORMAL",
+            "folder": "/workspace/scratch/c25664404212/SlimefunUnified-ie2-purpur-native/build/native-ie2-purpur/purpur-26.3-les8nrnq/./unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd/dimensions/minecraft/overworld"
+          },
+          {
+            "name": "unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd_nether",
+            "uuid": "2d2bafaa-2379-4ec4-a327-7c0470d06b17",
+            "environment": "NETHER",
+            "folder": "/workspace/scratch/c25664404212/SlimefunUnified-ie2-purpur-native/build/native-ie2-purpur/purpur-26.3-les8nrnq/./unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd/dimensions/minecraft/the_nether"
+          },
+          {
+            "name": "unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd_the_end",
+            "uuid": "4554c03e-6505-461c-a7a4-e1d89b69b739",
+            "environment": "THE_END",
+            "folder": "/workspace/scratch/c25664404212/SlimefunUnified-ie2-purpur-native/build/native-ie2-purpur/purpur-26.3-les8nrnq/./unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd/dimensions/minecraft/the_end"
+          }
+        ]
+      },
+      "registry": {
+        "registered": 248,
+        "enabled": 248,
+        "duplicate-ids": 0,
+        "identity-mismatches": 0,
+        "sentinels": "4/4",
+        "closed": "false",
+        "bound": "true",
+        "guide-visible": "false",
+        "player-crafting": "false",
+        "mob-card-recipes": 88,
+        "mob-card-duplicates": 0,
+        "mob-card-missing": 0,
+        "mob-card-disabled": 0,
+        "mob-card-invalid": 0,
+        "ids-sha256": "78538f588c6ddd12aaa79de9e6ff8832020ef938b8332934c801e51ec5f16d59"
+      }
+    },
+    "strict_errors": [],
+    "exit_code": 0,
+    "log_sha256": "b3198430674aa04b9c881dc46086451fae0aa960a0591c63b1cd74302929ea88",
+    "clean_stop_observed": true
+  },
+  "not_tested": [
+    "saved item/machine world round-trips",
+    "migration from existing server data",
+    "player Guide/manual-crafting UI and OP bypass",
+    "automation",
+    "anti-dupe",
+    "crash recovery",
+    "Folia scheduler safety",
+    "other-addon gameplay"
+  ],
+  "source_pins": {
+    "unified/legacy-source.sha": "f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8",
+    "unified/addons/extraheads/source.sha": "b1e8a1f11692b44d359eec863f3be5be0f061516",
+    "unified/addons/infinityexpansion2/source.sha": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
+    "unified/addons/mobdrops/source.sha": "8943594f006a443ce8a77113f76709c871d03697",
+    "unified/addons/slimytreetaps/source.sha": "ac1680260503ae7ba8070797069923f983d080c6",
+    "unified/addons/souljars/source.sha": "8fbd6befc477bbbf9970afc79e538c6b1f028cd3",
+    "unified/addons/networksexp/source.sha": "9757e25a9e7f63588c7d94813dd02323bf3054d9"
+  },
+  "server": {
+    "schema": 1,
+    "platform": "purpur",
+    "minecraft": "26.3",
+    "build": 2661,
+    "java": 25,
+    "name": "purpur-26.3-2661.jar",
+    "url": "https://api.purpurmc.org/v2/purpur/26.3/2661/download",
+    "metadata_url": "https://api.purpurmc.org/v2/purpur/26.3/2661",
+    "metadata_sha256": "6e5fb5508f72a39bbffe2dafcc82315515d206e8018c94d94c941655f0bfd290",
+    "md5": "555bf273fec88a7d0912c4de918b1f3f",
+    "sha256": "2497b774580107ff0b9bc14fed86e87282162f9971fdaa3dd6836304b03dbcc5",
+    "sha256_origin": "Computed from the official HTTPS download after matching the publisher's MD5; the API does not publish SHA-256.",
+    "size": 58186754,
+    "source_commit": "86a804a61427a8a194a52971a4bdcf78f908450a",
+    "observed_utc": "2026-12-02",
+    "scope": "Isolated native Purpur bootstrap, IE2 registration and same-world restart only; not full runtime qualification."
+  },
+  "official_metadata_sha256": "6e5fb5508f72a39bbffe2dafcc82315515d206e8018c94d94c941655f0bfd290",
+  "java_version": "Picked up JAVA_TOOL_OPTIONS: -Dhttp.proxyHost=127.0.0.1 -Dhttp.proxyPort=39831 -Dhttps.proxyHost=127.0.0.1 -Dhttps.proxyPort=39831\nopenjdk version \"25.0.5.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)",
+  "test_only_probe": {
+    "schema": 1,
+    "compiler": "javac 25.0.5.1",
+    "test_only": true,
+    "native_execution": "NOT_RUN",
+    "source_sha256": "23adfca2b7ab49347deb52de6b944e807d9d2df06291c0e60ee8dda317e3783b",
+    "descriptor_sha256": "249a17ad7dd7b6489f4d6a9ed8961a614df99400923f0b2c78be6e5bb29c8a18",
+    "jar_sha256": "f02aa22bcbdc7dee7fcd165f745047affa1388527ce9bfe71f6938b95d403058",
+    "compile_lock_sha256": "1a2ecf6474cae93e5b775c3c96d3b5dcc63f45b139df23a0c74194f4510d395e",
+    "compile_inputs": [
+      {
+        "name": "paper-api-26.3.build.273-stable.jar",
+        "sha256": "11906d2b9252f426c55c95fde27f8b799dd603104e36eca4b2f2162673d9a227"
+      },
+      {
+        "name": "adventure-api-5.2.0.jar",
+        "sha256": "7e52fe7190be3e87b3b3f71712cfa12315fcd27109f302a7b440c12f01fae827"
+      },
+      {
+        "name": "adventure-key-5.2.0.jar",
+        "sha256": "0184d173200e2eef8fbc791f622d1d58fd459f8930c616b5a4fe79e83eda6c55"
+      },
+      {
+        "name": "annotations-26.1.0.jar",
+        "sha256": "ebc7aec252ed0c7d2d04c039d7f00e69f7b86b1f493c741d67b3ef31b986b054"
+      },
+      {
+        "name": "jsr305-3.0.2.jar",
+        "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+      },
+      {
+        "name": "guava-33.6.0-jre.jar",
+        "sha256": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3"
+      }
+    ],
+    "packaged_implementation_dependencies": []
+  },
+  "isolated_directory": "/workspace/scratch/c25664404212/SlimefunUnified-ie2-purpur-native/build/native-ie2-purpur/purpur-26.3-les8nrnq",
+  "world_name": "unified_purpur_897cf5bc421e4407ba7e8cf3be89ffcd"
+}

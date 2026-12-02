@@ -28,7 +28,7 @@ The pinned Legacy core currently declares `folia-supported: true`; that flag is 
 | ExtraHeads | Source-pinned integrated addon prototype (MIT, original credits retained) |
 | SoulJars | Source-pinned integrated addon prototype (GPLv3, original credits retained) |
 | SlimyTreeTaps | Third source-pinned prototype module (MIT original license; GPLv3 maintained modifications) |
-| InfinityExpansion2 | Source-pinned experimental integration; Paper 26.3 registration and clean restart verified; gameplay qualification pending |
+| InfinityExpansion2 | Source-pinned experimental integration; Paper and Purpur 26.3 registration and clean restart verified; gameplay qualification pending |
 | Networks Legacy | Source-pinned experimental integration; Paper 26.3 registration, policy-disabled restart, world UUID and empty database preservation verified; gameplay qualification pending |
 | MobDrops | Source-pinned experimental integration; real Paper 26.3 deaths, atomic reloads and policy-disabled restart verified; gameplay qualification pending |
 | FluffyMachines, Supreme, JEG and other addons | Not yet integrated; listed as unavailable candidates |
@@ -85,6 +85,14 @@ and [mixed-source CI](https://github.com/wickidcow/SlimefunUnified/actions/runs/
 See the [implementation checkpoint](docs/checkpoints/2026-12-02-ie2-shared-host.md)
 for source/license pins, exact-head CI requirements and remaining native gates.
 Purpur 26.3 and matching Folia 26.3 builds are available and remain unqualified.
+The separate [Purpur bootstrap checkpoint](docs/checkpoints/2026-12-02-ie2-purpur-bootstrap.md)
+records actual local boots of main `55d5c5177730e00bc7156f079566deed73897ddf`
+on official Purpur 26.3 build 2661: 248 IE2 items, 88 mob-card recipes and all
+three world UUIDs survived restart with both policy flags false. Its original
+receipt and unfiltered logs are retained with the tested product and server
+hashes. CI also exercises each new assembled candidate on this exact Purpur
+target. Bootstrap coverage does not complete saved-item/machine migration,
+player crafting, automation, anti-dupe or scheduler qualification.
 Next source-integration priority: Supreme, with its active branch ownership respected.
 
 ## Verified Networks source integration (2026-12-02)
