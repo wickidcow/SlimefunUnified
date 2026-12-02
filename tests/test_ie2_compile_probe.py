@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from prepare_ie2_compile import DORMANT_KOTLIN, stage
+from prepare_ie2_compile import DORMANT_KOTLIN, IE2_PACKAGE, adapt_runtime_identity, stage
 
 
 class MixedSourceTest(unittest.TestCase):
@@ -62,6 +62,47 @@ dependencies {
         self.assertIn("JVM_25", self.gradle.read_text())
         self.assertNotIn("setSrcDirs", self.gradle.read_text())
         self.assertNotIn("options.release.set(21)", self.gradle.read_text())
+
+    def test_historical_key_is_not_derived_from_host_plugin(self):
+        key = self.kt.parent / "utils/bukkitext/NamespacedKeyExt.kt"
+        original = (
+            "import net.guizhanss.infinityexpansion2.InfinityExpansion2\n"
+            "NamespacedKey(InfinityExpansion2.instance, StringUtil.dehumanize(key).lowercase(Locale.ENGLISH))"
+        )
+        self.write(key, original)
+        stage(self.core, self.addon)
+        adapted = (self.core / key.relative_to(self.addon)).read_text()
+        self.assertIn('NamespacedKey.fromString("infinityexpansion2:"', adapted)
+        self.assertNotIn("InfinityExpansion2.instance", adapted)
+        self.assertEqual(key.read_text(), original)
+
+    def test_namespaced_tag_reader_uses_module_resource_and_closes_stream(self):
+        original = (
+            'import net.guizhanss.infinityexpansion2.InfinityExpansion2\n'
+            'val path = "/tags/" + key.key + ".json"\n'
+            '            val stream = InfinityExpansion2::class.java.getResourceAsStream(path)\n'
+            '                ?: error("Tag file not found within jar: $path")\n'
+            '            val reader = JsonReader(InputStreamReader(stream, StandardCharsets.UTF_8))\n'
+            '            val root = JsonParser.parseReader(reader).asJsonObject'
+        )
+        adapted = adapt_runtime_identity(IE2_PACKAGE + "utils/tags/TagParser.kt", original)
+        self.assertIn('val path = "tags/"', adapted)
+        self.assertIn("UnifiedAssets.open(path).use", adapted)
+        self.assertIn(".use { reader ->", adapted)
+        self.assertNotIn("getResourceAsStream(path)", adapted)
+
+    def test_identity_anchor_drift_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "anchor drift"):
+            adapt_runtime_identity(IE2_PACKAGE + "utils/bukkitext/NamespacedKeyExt.kt", "changed")
+
+    def test_module_asset_helper_is_staged_without_root_resource_fallback(self):
+        stage(self.core, self.addon)
+        helper = (self.core / IE2_PACKAGE / "utils/UnifiedAssets.kt").read_text()
+        self.assertIn('const val ROOT = "unified/addons/infinityexpansion2"', helper)
+        self.assertIn('getResourceAsStream("/$ROOT/$relative")', helper)
+        self.assertIn("Files.move(temp, target)", helper)
+        self.assertNotIn("Files.move(temp, target,", helper)
+        self.assertIn("if (Files.isRegularFile(target)) return", helper)
 
     def test_storage_position_uses_shared_dough_type(self):
         storage = self.kt.parent / "implementation/items/storage/StorageUnit.kt"

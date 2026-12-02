@@ -6,7 +6,7 @@ Updated: 2026-11-16 UTC (current accounting reconciled; historical dated checkpo
 
 | Component | Repository | Pinned commit | Status | Outstanding validation |
 | --- | --- | --- | --- | --- |
-| Slimefun core | wickidcow/Slimefun-Legacy | `f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8` | Experimental bundled core | Paper/Purpur 1.21.11 and 26.3+ boot/restart/data and scheduler safety |
+| Slimefun core | wickidcow/Slimefun-Legacy | `f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8` | Experimental bundled core | Paper/Purpur and available matching Folia 26.3+ boot/restart/data and scheduler safety |
 | ExtraHeads | wickidcow/SF_ExtraHeads | `b1e8a1f11692b44d359eec863f3be5be0f061516` | Prototype integrated (1/43 eligible); MIT notice packaged | Old config and item identities, drop behavior, collision and world round-trip |
 | SoulJars | wickidcow/SF_SoulJars | `8fbd6befc477bbbf9970afc79e538c6b1f028cd3` | Prototype integrated (2/43 eligible); GPLv3 notice packaged | Old IDs, collection/spawner behavior, world round-trip |
 | SlimyTreeTaps | wickidcow/SF_SlimyTreeTaps | `ac1680260503ae7ba8070797069923f983d080c6` (`upstream/slimytreetaps.sha`; commit verified 2026-11-16; runtime validation pending) | Third experimental source-pinned prototype; original MIT notice and GPLv3 maintained modifications per README | Old config, PDC identity, recipes, machine behavior and restart round-trip |

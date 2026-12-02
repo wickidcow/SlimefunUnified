@@ -58,6 +58,102 @@ def dormant_source(core):
     return source, target
 
 
+
+IE2_PACKAGE = "src/main/kotlin/net/guizhanss/infinityexpansion2/"
+ASSET_ROOT = "unified/addons/infinityexpansion2"
+ASSET_HELPER = r'''package net.guizhanss.infinityexpansion2.utils
+
+// Unified adapter; upstream IE2 sources and licenses remain unmodified.
+import java.io.File
+import java.io.InputStream
+import java.nio.file.FileAlreadyExistsException
+import java.nio.file.Files
+
+/** Module-owned resources in a shared JAR must never fall back to core defaults. */
+internal object UnifiedAssets {
+    const val ROOT = "unified/addons/infinityexpansion2"
+
+    fun open(relative: String): InputStream {
+        require(relative.split('/').all { it.matches(Regex("[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*")) }) {
+            "Invalid IE2 resource path: $relative"
+        }
+        return requireNotNull(UnifiedAssets::class.java.getResourceAsStream("/$ROOT/$relative")) {
+            "Missing IE2 bundled resource: $relative"
+        }
+    }
+
+    /** Install a missing historical default without replacing operator-owned files. */
+    fun installDefault(dataFolder: File, relative: String) {
+        open(relative).use { input ->
+            val target = dataFolder.toPath().resolve(relative)
+            if (Files.isRegularFile(target)) return
+            check(!Files.exists(target)) { "IE2 resource target is not a regular file: $target" }
+            Files.createDirectories(target.parent)
+            val temp = Files.createTempFile(target.parent, ".ie2-default-", ".tmp")
+            try {
+                Files.copy(input, temp, java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+                try {
+                    // No REPLACE_EXISTING or ATOMIC_MOVE: never replace a concurrent owner's file.
+                    Files.move(temp, target)
+                } catch (e: FileAlreadyExistsException) {
+                    if (!Files.isRegularFile(target)) throw e
+                }
+            } finally {
+                Files.deleteIfExists(temp)
+            }
+        }
+    }
+}
+'''
+
+
+def adapt_runtime_identity(relative, code):
+    """Keep historical keys and route resources to IE2, not the shared core."""
+    if relative == IE2_PACKAGE + "utils/bukkitext/NamespacedKeyExt.kt":
+        code = replace_once(code, "import net.guizhanss.infinityexpansion2.InfinityExpansion2\n", "")
+        code = replace_once(
+            code,
+            "NamespacedKey(InfinityExpansion2.instance, StringUtil.dehumanize(key).lowercase(Locale.ENGLISH))",
+            'requireNotNull(NamespacedKey.fromString("infinityexpansion2:" + StringUtil.dehumanize(key).lowercase(Locale.ENGLISH)))',
+        )
+    elif relative == IE2_PACKAGE + "utils/tags/TagParser.kt":
+        code = replace_once(code, "import net.guizhanss.infinityexpansion2.InfinityExpansion2",
+                            "import net.guizhanss.infinityexpansion2.utils.UnifiedAssets")
+        code = replace_once(code, 'val path = "/tags/"', 'val path = "tags/"')
+        code = replace_once(code, '''            val stream = InfinityExpansion2::class.java.getResourceAsStream(path)
+                ?: error("Tag file not found within jar: $path")
+            val reader = JsonReader(InputStreamReader(stream, StandardCharsets.UTF_8))
+            val root = JsonParser.parseReader(reader).asJsonObject''', '''            val root = UnifiedAssets.open(path).use { stream ->
+                JsonReader(InputStreamReader(stream, StandardCharsets.UTF_8)).use { reader ->
+                    JsonParser.parseReader(reader).asJsonObject
+                }
+            }''')
+    elif relative == IE2_PACKAGE + "core/services/ConfigService.kt":
+        code = replace_once(code, "import net.guizhanss.infinityexpansion2.InfinityExpansion2\n",
+                            "import net.guizhanss.infinityexpansion2.InfinityExpansion2\n"
+                            "import net.guizhanss.infinityexpansion2.utils.UnifiedAssets\n")
+        for asset in ("mob-simulation.yml", "mob-simulation-modern.yml", "machine-settings.yml"):
+            code = replace_once(code, f'plugin.saveResource("{asset}", false)',
+                                f'UnifiedAssets.installDefault(plugin.dataFolder, "{asset}")')
+        code = replace_once(code, 'plugin.getResource("mob-simulation-modern.yml")?.use',
+                            'UnifiedAssets.open("mob-simulation-modern.yml").use')
+        code = replace_once(code, '        } ?: return\n\n        var changed', '        }\n\n        var changed')
+    elif relative == IE2_PACKAGE + "core/services/LocalizationService.kt":
+        code = replace_once(code, "import net.guizhanss.infinityexpansion2.utils.listYmlFilesInJar\n",
+                            "import net.guizhanss.infinityexpansion2.utils.listYmlFilesInJar\n"
+                            "import net.guizhanss.infinityexpansion2.utils.UnifiedAssets\n")
+        code = replace_once(code, '''        val translationFiles = listYmlFilesInJar(jarFile, FOLDER_NAME)
+        for (translationFile in translationFiles) {
+            val filePath = FOLDER_NAME + File.separator + translationFile
+            plugin.saveResource(filePath, true)
+        }''', '''        val translationFiles = listYmlFilesInJar(jarFile, UnifiedAssets.ROOT + "/" + FOLDER_NAME)
+        check("en.yml" in translationFiles) { "Missing IE2 default language in shared JAR" }
+        for (translationFile in translationFiles) {
+            UnifiedAssets.installDefault(plugin.dataFolder, FOLDER_NAME + "/" + translationFile)
+        }''')
+    return code
+
+
 def stage(core, addon):
     # Preflight every source and resource before copying. Source packages remain intact.
     dormant = dormant_source(core)
@@ -95,6 +191,10 @@ def stage(core, addon):
     if "Version 3, 29 June 2007" not in license_file.read_text(encoding="utf-8"):
         raise ValueError("IE2 license changed; review required")
     planned.append((license_file, core / "src/main/resources/unified/addons/infinityexpansion2/COPYING-GPLv3"))
+
+    helper = core / IE2_PACKAGE / "utils/UnifiedAssets.kt"
+    if helper.exists() or helper.relative_to(core).as_posix().casefold() in seen:
+        raise ValueError(f"IE2 asset helper collision: {helper}")
 
     build = core / "build.gradle.kts"
     text = build.read_text(encoding="utf-8")
@@ -170,9 +270,12 @@ repositories {
                     "private val Block.position: BlockPosition get() = BlockPosition(this)\n"
                     "private val BlockMenu.position: BlockPosition get() = BlockPosition(location)\n"
                 )
+            code = adapt_runtime_identity(target.relative_to(core).as_posix(), code)
             target.write_text(code, encoding="utf-8")
         else:
             shutil.copyfile(source, target)
+    helper.parent.mkdir(parents=True, exist_ok=True)
+    helper.write_text(ASSET_HELPER, encoding="utf-8")
     build.write_text(text, encoding="utf-8")
     print(f"Staged {len(planned)} pinned IE2 source/resource/license files; compile only, not registered.")
 

@@ -247,7 +247,7 @@
       "integrated_source_sha": null,
       "license_review": "pending",
       "runtime_validation": "pending",
-      "notes": null
+      "notes": "Experimental compile-only pin 5ef7e82dc745f0e27bfc33717ab55e012e9ce567; mixed-source CI passed at d248c8e (PR #76). GPLv3 source notice staged; full dependency and resource review pending. Shared lifecycle, registration, packaging and runtime gates outstanding."
     },
     {
       "slug": "litexpansion",
