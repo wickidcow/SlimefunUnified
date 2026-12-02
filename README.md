@@ -30,7 +30,7 @@ The pinned Legacy core currently declares `folia-supported: true`; that flag is 
 | SlimyTreeTaps | Third source-pinned prototype module (MIT original license; GPLv3 maintained modifications) |
 | InfinityExpansion2 | Source-pinned experimental integration; Paper 26.3 registration and clean restart verified; gameplay qualification pending |
 | Networks Legacy | Source-pinned experimental integration; Paper 26.3 registration, policy-disabled restart, world UUID and empty database preservation verified; gameplay qualification pending |
-| MobDrops | Actual pinned source compiled; activation and native verification pending |
+| MobDrops | Source-pinned experimental integration; real Paper 26.3 deaths, atomic reloads and policy-disabled restart verified; gameplay qualification pending |
 | FluffyMachines, Supreme, JEG and other addons | Not yet integrated; listed as unavailable candidates |
 
 - Java access policy engine with module and individual-item flags and executable self-tests.
@@ -44,7 +44,7 @@ The pinned Legacy core currently declares `folia-supported: true`; that flag is 
 
 ## Major limitations
 
-**This is experimental, NOT production-ready.** The combined JAR has passed a Paper 26.3 boot and clean restart with IE2 and Networks registered. Saved-item/machine world round-trips, migration/rollback, native player permissions/crafting, automation, anti-dupe, Purpur and Folia scheduler safety still require validation. ExtraHeads, SoulJars, SlimyTreeTaps, InfinityExpansion2 and Networks are integrated source modules. JEG and other addon-specific Guide/crafting paths remain incomplete. Hidden item discovery through alternative plugins and existing inventories remains possible; this toggle is not an item security boundary.
+**This is experimental, NOT production-ready.** The combined JAR has passed a Paper 26.3 boot and clean restart with IE2, Networks and MobDrops registered. Comprehensive saved-item/machine world round-trips, migration/rollback, native player permissions/crafting, automation, anti-dupe, Purpur and Folia scheduler safety still require validation. ExtraHeads, SoulJars, SlimyTreeTaps, InfinityExpansion2, Networks and MobDrops are integrated source modules. JEG and other addon-specific Guide/crafting paths remain incomplete. Hidden item discovery through alternative plugins and existing inventories remains possible; this toggle is not an item security boundary.
 
 The plugin retains the internal Bukkit name `Slimefun` for legacy compatibility. Never install it next to the original Slimefun Legacy plugin. Only test it on a **backed-up, disposable server copy**.
 
@@ -70,8 +70,8 @@ policy, original data paths and identity, and complete dependency notices.
 The candidate output is `SlimefunUnified.jar`; its descriptor requires Minecraft
 26.3+, and it is explicitly experimental.
 
-The manifest records **5 integrated experimental addons out of 43 eligible,
-0 fully runtime-validated**, and **38 eligible integrations still pending**.
+The manifest records **6 integrated experimental addons out of 43 eligible,
+0 fully runtime-validated**, and **37 eligible integrations still pending**.
 The owner-excluded historical module contributes to neither count.
 
 The first successful native receipt is for exact revision
@@ -114,3 +114,29 @@ preserved. Refused and reentrant verified-source deposits were rejected. Both
 policy flags were false after restart. This narrow API test does not qualify
 player placement/break, full automation/anti-dupe, crash recovery, existing-world
 migration, Purpur or Folia; full runtime qualification remains zero.
+
+## Verified MobDrops source integration (2026-12-02)
+
+PR [#83](https://github.com/wickidcow/SlimefunUnified/pull/83) compiles all seven
+MobDrops sources from `8943594f006a443ce8a77113f76709c871d03697` into the same
+JAR and activates the SFMobDrops 1.0.4 facade. Daniel Walsh / WalshyDev's MIT
+license, original resources, command aliases and historical
+`plugins/SFMobDrops/config.yml` remain preserved. There is no nested addon JAR
+or test observer in the product.
+
+The first preserved hosted native receipt tested PR merge revision
+`051d886b84671873466eb7b0c7a8b68d751e65ea` in
+[run 46960232624](https://github.com/wickidcow/SlimefunUnified/actions/runs/46960232624).
+It covers six suites and twelve distinct real entity deaths, exact configured
+drops, rejected matches, invalid/empty/legacy/restored configuration reloads,
+and a clean same-world restart. Both access-policy flags were false on restart
+while the two module listeners and four historical command labels stayed bound.
+Configuration bytes and world UUID were unchanged.
+
+See the [durable receipt](integration/evidence/mobdrops-paper-26.3-bootstrap.json)
+and [activation checkpoint](docs/checkpoints/2026-12-02-mobdrops-activation.md).
+The earlier shutdown failure remains recorded separately; its actual Paper
+Brigadier command-removal defect was repaired before this passing run. This
+evidence does not qualify player Guide/crafting UI, OP bypass, full migration,
+automation, comprehensive anti-dupe, Purpur or Folia scheduler safety. Each new
+candidate must still pass its own compilation, archive and native checks.

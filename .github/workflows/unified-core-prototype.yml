@@ -36,6 +36,10 @@ jobs:
         run: bash scripts/test.sh
       - name: Reject altered Networks runtime staging inputs
         run: python3 -m unittest discover -s tests -p test_networks_runtime_boundaries.py -v
+      - name: Reject altered MobDrops runtime staging and false native evidence
+        run: |
+          python3 -m unittest discover -s tests -p test_mobdrops_activation.py -v
+          python3 -m unittest discover -s tests -p test_mobdrops_registration_evidence.py -v
       - name: Reject incomplete storage receipts and unsafe build retries
         run: |
           python3 -m unittest discover -s tests -p test_native_networks_storage_smoke.py -v
@@ -111,5 +115,37 @@ jobs:
         with:
           name: Paper-26.3-Networks-IE2-bootstrap-evidence-NOT-RUNTIME-QUALIFICATION
           path: build/networks-native-evidence
+          if-no-files-found: error
+          retention-days: 14
+  paper-mobdrops-death-reload-restart:
+    needs: prototype-core
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Reject stale observer reports and altered compiler inputs
+        run: |
+          python3 -m unittest discover -s tests -p test_native_mobdrops_smoke.py -v
+          python3 -m unittest discover -s tests -p test_native_probe_downloads.py -v
+      - uses: actions/download-artifact@v4
+        with:
+          name: SlimefunUnified-EXPERIMENTAL-NOT-PRODUCTION
+          path: build/output
+      - name: Actual entity deaths, atomic reloads and policy-disabled restart
+        run: >-
+          python3 scripts/run_mobdrops_native_ci.py
+          --jar build/output/SlimefunUnified.jar
+          --evidence build/mobdrops-native-evidence
+          --revision "${{ github.sha }}"
+          --accept-eula
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Paper-26.3-MobDrops-native-evidence-NOT-RUNTIME-QUALIFICATION
+          path: build/mobdrops-native-evidence
           if-no-files-found: error
           retention-days: 14

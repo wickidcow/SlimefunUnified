@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "observed_date": "2026-12-02",
+  "base_unified_commit": "9ddb9da03cf7d6ab852e6c22d54a14bb33c03054",
+  "facade_contract_commit": "074c3f423388693f7c2f097cf6dd5d72578d6acd",
+  "probe_compilation": "PASSED",
+  "parser_and_boundary_tests": 13,
+  "native_execution": "FAILED",
+  "runtime_qualified": false,
+  "reason": "The first real run passed five first-boot death/reload suites but failed command cleanup on Paper26.3. The source repair requires a fresh combined build and native restart run.",
+  "harness_sha256": "8eccbe31c6632619033781040a06d15aad4321e10dbc12ddb8ea99d4f664814a",
+  "server_helper_sha256": "13f5920572dbf1522f499846a7cbdefd2ec336982d73e30e74398b87b26044c4",
+  "probe_build_receipt": "probe-build-receipt.json",
+  "not_tested": [
+    "actual player Guide/crafting UI and OP bypass",
+    "machine/storage item world round-trips",
+    "full migration",
+    "automation",
+    "comprehensive anti-dupe",
+    "Folia scheduler safety",
+    "Purpur and Folia native runs",
+    "other-addon gameplay"
+  ],
+  "provided_api_download_tests": 5,
+  "observed_server_identity": "The test-only observer reads the local Bukkit server name, Minecraft version and server version; it does not issue the console version command.",
+  "last_native_receipt": "evidence/attempt-1-failed-shutdown.json",
+  "last_native_jar_sha256": "3d5744d956f364cfd5a879805c2007eadb142fe06c5238d4c16a706b5aba2ef7"
+}

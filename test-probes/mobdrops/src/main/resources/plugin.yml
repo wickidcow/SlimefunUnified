@@ -1,0 +1,14 @@
+name: UnifiedMobDropsNativeProbe
+version: '1'
+main: com.wickidcow.slimefununified.testprobe.MobDropsNativeProbe
+api-version: '26.3'
+folia-supported: false
+depend: [Slimefun]
+description: Isolated native validation only; never distribute inside SlimefunUnified.jar
+commands:
+  mobdropsprobe:
+    description: Run isolated real-entity MobDrops validation
+    permission: slimefununified.testprobe
+permissions:
+  slimefununified.testprobe:
+    default: op

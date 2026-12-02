@@ -22,6 +22,7 @@
 - [ ] Verify external standalone plugin collision handling and multi-world/region safety.
 - [x] Compile second addon SoulJars from exact source while retaining historical jar IDs and separate creator/license records (prototype only).
 - [x] Integrate SlimyTreeTaps source-pinned module prototype, preserving original MIT notice and historical namespaces (compile-only, requires passing PR-head CI).
+- [x] Compile and register InfinityExpansion2, Networks and MobDrops in the same source-built JAR; retain their actual Paper 26.3 bootstrap/restart receipts and separate narrow runtime evidence.
 - [ ] Integrate additional maintainable modules one by one with license and data audits.
 - [ ] Finish JEG integration and shared runtime/performance services before publishing stable binaries.
 
@@ -33,4 +34,4 @@
 - [ ] Paper, Purpur and available matching Folia 26.3+ boot/restart/world-data round-trips with region/thread ownership, anti-dupe and scheduler-safety checks before any stable release.
 - [ ] Leaf compatibility exploration and verified one-JAR reproducibility (separate from mandatory Folia certification).
 
-**3/43 eligible addon sources staged for experimental single-JAR compilation (ExtraHeads, SoulJars, SlimyTreeTaps); 40 eligible remain after verification. MagicExpansion remains excluded by owner. NO runtime validation or production-ready release.**
+**6/43 eligible addons are compiled and registered experimental integrations: ExtraHeads, SoulJars, SlimyTreeTaps, InfinityExpansion2, Networks and MobDrops. Another 37 eligible integrations remain; all 43 still require complete runtime qualification. MagicExpansion remains excluded by owner. No stable or production-ready release is qualified.**

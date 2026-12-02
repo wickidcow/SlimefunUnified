@@ -1,0 +1,8 @@
+{
+  "group": "io.papermc.paper",
+  "artifact": "paper-api",
+  "version": "26.3.build.273-stable",
+  "sha256": "11906d2b9252f426c55c95fde27f8b799dd603104e36eca4b2f2162673d9a227",
+  "java": 25,
+  "scope": "Provided API for the separate test-only probe; never packaged in Unified or the helper JAR."
+}

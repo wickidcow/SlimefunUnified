@@ -1,0 +1,11 @@
+# Historical MobDrops test canary: preserve these exact bytes.
+settings:
+  autoUpdate: false
+drops:
+  - entity: ZOMBIE
+    name: '&aUnified MobDrops Probe'
+    nbtTag: 'unified_mobdrops_probe:eligible'
+    drops:
+      - slimefunItem: MAGIC_LUMP_1
+        chance: 100
+        amount: 3
