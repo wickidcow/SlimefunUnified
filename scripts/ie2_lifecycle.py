@@ -59,22 +59,19 @@ def adapt_lifecycle(relative, code):
         val newItems = registry.allSlimefunItems.filter {
             it.addon === InfinityExpansion2.instance && previousIds.add(it.id)
         }
-        if (newItems.isNotEmpty()) {
-            Slimefun.getItemTextureService().register(newItems, true)
-            Slimefun.getPermissionsService().update(newItems, true)
-            if (!Slimefun.getConfigManager().isAutoLoadingEnabled) {
-                val enabled = registry.enabledSlimefunItems.toSet()
-                newItems.filter { it in enabled }.forEach { item ->
-                    try {
-                        item.load()
-                    } catch (failure: Exception) {
-                        item.error("Failed to load newly registered IE2 item", failure)
-                    } catch (failure: LinkageError) {
-                        item.error("Failed to load newly registered IE2 item", failure)
-                    }
-                }
-            }
-        }""")
+        newItems.forEach { net.guizhanss.infinityexpansion2.utils.UnifiedItemLoading.afterRegistration(it) }""")
+    elif path == "implementation/items/tools/Oscillator.kt":
+        code = once(code, """            // registering is post setup so need to call load manually.
+            sfItem.load()""", "            net.guizhanss.infinityexpansion2.utils.UnifiedItemLoading.afterRegistration(sfItem)")
+    elif path == "api/InfinityExpansion2API.kt":
+        code = once(code, """        // in case autoloading is not yet enabled but item is registered
+        if (!SlimefunReflection.isAutoLoadingEnabled()) {
+            card.load()
+        }""", "        net.guizhanss.infinityexpansion2.utils.UnifiedItemLoading.afterRegistration(card)")
+    elif path == "core/commands/subcommands/DoctorCommand.kt":
+        code = once(code, "                val aliases = service.aliasesInstalled",
+                    "                val aliases = service.aliasesInstalled\n"
+                    "                sender.sendMessage(net.guizhanss.infinityexpansion2.utils.UnifiedDiagnostics.registrationStatus())")
     elif path == "core/services/IntegrationService.kt":
         code = adapt_integrations(code)
     elif path == "integration/SlimeHUDIntegration.kt":

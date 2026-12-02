@@ -40,3 +40,24 @@ Following the lifecycle commit `64e9d75a1209d22d5de384397a014fa2eb494beb`, the r
 These additions were **not locally assembled** because the execution environment is unavailable. They must pass this final head's CI; the earlier lifecycle compile and earlier prototype artifact are not evidence for the new artifact. The intermediate lifecycle commit's push `prototype-core` job succeeded in run [46929509203](https://github.com/wickidcow/SlimefunUnified/actions/runs/46929509203), but that run assembled the earlier three-addon distribution. IE2 mixed compilation now also runs on push so connector-driven branch updates receive that gate.
 
 Counts remain 3 integrated experimental / 43 eligible, 0 runtime-validated, 40 pending eligible (IE2 is an experimental candidate, not a fourth completed integration). No native boot/restart/world/anti-dupe claim and no merge or release is authorized by a missing or older check.
+
+
+## One-JAR build completed; native registration follow-through
+
+Exact commit `54b466b751ff6de560e6884becc09901000dafe9` passed the mixed Java/Kotlin compile, ledger and full `prototype-core` assembly on Java 25 / Paper 26.3. The assembly staged 231 IE2 source/resource/license files, built a 16,205,599-byte JAR and passed packaging and owner-exclusion checks.
+
+- Assembly: https://github.com/wickidcow/SlimefunUnified/actions/runs/46931369419
+- Mixed-source compile and 21 staging tests: https://github.com/wickidcow/SlimefunUnified/actions/runs/46931369405
+- Experimental artifact: https://github.com/wickidcow/SlimefunUnified/actions/runs/46931369419/artifacts/15632968436
+- Uploaded ZIP SHA-256: `df13fb513f564ce38a106eca2276e4e30c619f922da3e83623d2ff16afc7411b` (ZIP digest, not the inner JAR digest).
+
+Follow-through fixes are carried by the next candidate and require its own exact-head checks:
+
+- Replace IE2's eager oscillator/card `load()` calls with phase-aware, identity-based initialization. Core PostSetup owns early items; the finalized event loads each enabled late item once; core auto-loading owns subsequent runtime registrations. Disabled items still receive permission/texture initialization. External addons using IE2's card API remain covered. Failures enter core runtime health without retrying partially appended recipes.
+- Recheck current Guide visibility on detail/mob-category pagination, and use the actual item's owner policy for external-owned items rendered by IE2 detail pages.
+- Record expected Kotlin reflection service providers before shading; reject an empty/truncated provider list. Mutation checks exercise the actual built JAR.
+- Add a read-only `/ie2 doctor status` census by exact addon facade, including canonical ID digest, ownership/sentinel checks and missing/duplicate/disabled mob-card recipe counts.
+- Add a bounded Paper 26.3 build 273 boot/clean-stop/restart probe. The second boot disables both IE2 player-policy flags and compares registration/recipe census, health and clean-shutdown evidence. This does not test player interaction, migrated or stored items/machines, automation, anti-dupe, or Folia safety.
+- Align the remaining standalone policy test compiler/job to Java 25.
+
+The execution workspace recovered. A descriptive User-Agent allowed the official Paper 26.3-273 binary to download; its 55,322,066 bytes matched SHA-256 `2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364`. The immutable server input is recorded in `integration/native/paper-26.3-273.json`. Native results are pending. No count increase: three recorded integrated addons, one source-compiled experimental IE2 candidate, zero fully runtime-validated addons, 40 eligible addons still not recorded integrated. The excluded owner row is not part of those 40.

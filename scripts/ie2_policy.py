@@ -8,6 +8,17 @@ def adapt_policy(relative, code):
     path = relative[len(PREFIX):]
     policy = "com.wickidcow.slimefununified.runtime.UnifiedRuntime"
     icons = "net.guizhanss.infinityexpansion2.utils.UnifiedGuidePolicy"
+    # Page arrows bypass FlexMenu.open; re-evaluate current policy on every redraw.
+    if path == "implementation/guide/items/NormalSlimefunItem.kt":
+        code = once(code, "        profile.guideHistory.add(this, page)",
+                    "        if (!canOpen(p, profile, mode)) {\n"
+                    "            p.closeInventory()\n            return\n        }\n"
+                    "        profile.guideHistory.add(this, page)")
+    elif path == "implementation/guide/groups/MobSimulationGuide.kt":
+        code = once(code, "        (9..44).forEach { slot ->",
+                    "        if (!canOpen(p, profile, mode)) {\n"
+                    "            p.closeInventory()\n            return\n        }\n"
+                    "        (9..44).forEach { slot ->")
     if path in ("implementation/items/machines/abstracts/AbstractCraftingMachine.kt",
                 "implementation/items/machines/AdvancedAnvil.kt"):
         # Output-identity policy before input/energy mutations. Automatic ticks,
@@ -25,7 +36,7 @@ def adapt_policy(relative, code):
     elif path == "implementation/guide/items/AbstractItem.kt":
         code = once(code, "    override fun getGuideTitle(p: Player): String {",
                     "    override fun canOpen(p: Player, profile: PlayerProfile, mode: SlimefunGuideMode) =\n"
-                    f"        super.canOpen(p, profile, mode) && {policy}.isVisible(p, sfItem)\n\n"
+                    f"        {policy}.isVisible(p, sfItem)\n\n"
                     "    override fun getGuideTitle(p: Player): String {")
     elif path == "utils/slimefunext/SlimefunGuideExt.kt":
         code = once(code, "fun displayItem(profile: PlayerProfile, sfItem: SlimefunItem, mode: SlimefunGuideMode, item: ItemStack? = null) {",

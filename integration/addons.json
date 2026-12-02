@@ -249,7 +249,15 @@
       "runtime_validation": "pending",
       "notes": "PR #76: source-pinned shared-host lifecycle, independent task/listener/Doctor cleanup, late optional integrations, final-pass permission/texture/item loading, one-JAR assembly and Guide/manual-crafting policy adapters. Local intermediate lifecycle compilation passed; complete candidate CI/JAR/native gates pending. Do not count this experimental row integrated yet. Historical IDs/config/world migration preserved; Folia hazards remain. See docs/checkpoints/2026-12-02-ie2-shared-host.md.",
       "experimental_source_sha": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
-      "experimental_stage": "shared-host-and-one-jar-wired-awaiting-exact-head-assembly-and-native-registration"
+      "experimental_stage": "one-jar-compile-verified-native-registration-pending",
+      "experimental_compile_evidence": {
+        "revision": "54b466b751ff6de560e6884becc09901000dafe9",
+        "assembly": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46931369419",
+        "mixed_source_compile": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46931369405",
+        "artifact": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46931369419/artifacts/15632968436",
+        "artifact_zip_sha256": "df13fb513f564ce38a106eca2276e4e30c619f922da3e83623d2ff16afc7411b",
+        "native_registration": false
+      }
     },
     {
       "slug": "litexpansion",

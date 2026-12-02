@@ -7,6 +7,7 @@ on:
       - 'src/**'
       - 'overlay/**'
       - 'licenses/**'
+      - 'integration/native/**'
       - 'LICENSE'
       - '.github/workflows/unified-core-prototype.yml'
   pull_request:
@@ -36,3 +37,31 @@ jobs:
           path: build/output/SlimefunUnified.jar
           if-no-files-found: error
           retention-days: 7
+  paper-ie2-boot-restart:
+    needs: prototype-core
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: actions/download-artifact@v4
+        with:
+          name: SlimefunUnified-EXPERIMENTAL-NOT-PRODUCTION
+          path: build/output
+      - name: Paper 26.3 boot, registration and clean restart (not gameplay qualification)
+        run: >-
+          python3 scripts/native_ie2_smoke.py
+          --jar build/output/SlimefunUnified.jar
+          --evidence build/native-evidence
+          --revision "${{ github.sha }}"
+          --accept-eula
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Paper-26.3-IE2-bootstrap-evidence-NOT-RUNTIME-QUALIFICATION
+          path: build/native-evidence
+          if-no-files-found: error
+          retention-days: 14

@@ -155,6 +155,7 @@ STAGED="$(mktemp "$ROOT/build/output/.SlimefunUnified.XXXXXX.jar")"
 trap 'rm -f "$STAGED"' EXIT
 cp "$JAR" "$STAGED"
 python3 "$ROOT/scripts/verify_unified_jar.py" "$STAGED" "$PIN" "$EXTRA_PIN" "$SOUL_PIN" "$TAPS_PIN" "$IE2_PIN"
+python3 "$ROOT/scripts/test_ie2_jar_mutations.py" "$STAGED" "$IE2_PIN"
 python3 "$ROOT/scripts/check_owner_exclusion.py" "$STAGED"
 mv -f "$STAGED" "$OUTPUT"
 trap - EXIT

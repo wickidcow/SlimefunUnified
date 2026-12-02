@@ -1,0 +1,14 @@
+{
+  "platform": "paper",
+  "minecraft": "26.3",
+  "build": 273,
+  "java": 25,
+  "name": "paper-26.3-273.jar",
+  "url": "https://fill-data.papermc.io/v1/objects/2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364/paper-26.3-273.jar",
+  "sha256": "2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364",
+  "size": 55322066,
+  "source_commit": "f9a9898347343ac23a52f51fa1ac31180b560177",
+  "api": "https://fill.papermc.io/v3/projects/paper/versions/26.3/builds",
+  "observed_utc": "2026-12-02",
+  "scope": "Isolated native boot/restart and registration probe only; not gameplay qualification."
+}

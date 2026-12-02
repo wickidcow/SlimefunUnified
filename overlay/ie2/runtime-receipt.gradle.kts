@@ -24,11 +24,23 @@ abstract class WriteUnifiedRuntimeReceipt : DefaultTask() {
                         .sorted().toList()
                 }
             } else emptyList()
+            val kotlinServices = if (kotlinEntries.isEmpty()) emptyMap() else {
+                ZipFile(jar).use { zip ->
+                    kotlinEntries.filter { it.startsWith("META-INF/services/kotlin.") }
+                        .associateWith { name ->
+                            zip.getInputStream(zip.getEntry(name)).bufferedReader(Charsets.UTF_8).use { input ->
+                                input.readLines().map { it.substringBefore('#').trim() }
+                                    .filter { it.isNotEmpty() }.distinct().sorted()
+                            }
+                        }
+                }
+            }
             mapOf(
                 "file" to jar.name,
                 "sha256" to MessageDigest.getInstance("SHA-256").digest(jar.readBytes())
                     .joinToString("") { "%02x".format(it) },
-                "kotlin_entries" to kotlinEntries
+                "kotlin_entries" to kotlinEntries,
+                "kotlin_services" to kotlinServices
             )
         }
         outputFile.get().asFile.apply {

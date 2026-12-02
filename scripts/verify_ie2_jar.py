@@ -14,6 +14,7 @@ def verify_ie2(z, pin):
         root + "utils/UnifiedAssets.class", root + "utils/UnifiedPrimaryConfig.class",
         root + "utils/UnifiedScheduler.class", root + "utils/UnifiedMessages.class",
         root + "utils/UnifiedGuidePolicy.class",
+        root + "utils/UnifiedDiagnostics.class", root + "utils/UnifiedItemLoading.class",
         "kotlin/jvm/internal/Intrinsics.class", "kotlin/reflect/jvm/internal/ReflectionFactoryImpl.class",
         "kotlin/reflect/full/KClasses.class",
         "io/github/thebusybiscuit/slimefun4/libraries/guizhanlib/kt/slimefun/items/builder/ItemRegistry.class",
@@ -53,6 +54,7 @@ def verify_ie2(z, pin):
     if b"infinityexpansion2:" not in z.read(namespace):
         raise ValueError("IE2 historical namespace missing")
     libraries = json.loads(z.read("unified/runtime-libraries.json"))
+    expected_services = {}
     for library in ("kotlin-stdlib-2.3.21.jar", "kotlin-reflect-2.3.21.jar"):
         matches = [r for r in libraries if r["file"] == library]
         if len(matches) != 1 or not re.fullmatch(r"[0-9a-f]{64}", matches[0]["sha256"]):
@@ -60,14 +62,26 @@ def verify_ie2(z, pin):
         inventory = matches[0]["kotlin_entries"]
         if not inventory:
             raise ValueError("Empty Kotlin runtime inventory: " + library)
+        services = matches[0].get("kotlin_services")
+        service_entries = {name for name in inventory if name.startswith("META-INF/services/kotlin.")}
+        if not isinstance(services, dict) or set(services) != service_entries:
+            raise ValueError("Missing Kotlin service inventory: " + library)
+        for service, providers in services.items():
+            if not isinstance(providers, list) or not all(isinstance(p, str) and p for p in providers):
+                raise ValueError("Malformed Kotlin service providers: " + service)
+            expected_services.setdefault(service, set()).update(providers)
         for original in inventory:
             remapped = original.removesuffix(".kotlin_module") + ".shadow.kotlin_module"
             if original not in names and not (original.endswith(".kotlin_module") and remapped in names):
                 raise ValueError("Incomplete Kotlin runtime: " + original)
     for service in sorted(n for n in names if n.startswith("META-INF/services/kotlin.")):
-        for line in z.read(service).decode().splitlines():
-            provider = line.split("#", 1)[0].strip()
-            if provider and provider.replace(".", "/") + ".class" not in names:
+        actual = {line.split("#", 1)[0].strip() for line in z.read(service).decode().splitlines()}
+        actual.discard("")
+        missing_providers = expected_services.get(service, set()) - actual
+        if missing_providers:
+            raise ValueError("Dropped Kotlin service providers: " + repr(sorted(missing_providers)))
+        for provider in actual:
+            if provider.replace(".", "/") + ".class" not in names:
                 raise ValueError("Missing Kotlin service provider: " + provider)
     for notice in json.loads(z.read("unified/licenses/ie2/sources.json")):
         path = "unified/licenses/ie2/" + notice["file"]
