@@ -144,6 +144,8 @@ dependencies {
 
     def test_matrix_task_handle_is_closed_by_lifecycle(self):
         original = (
+            "import java.util.logging.Level\n"
+            "configService = ConfigService(this)\n"
             "    override fun disable() {\n        // no disable\n    }\n"
             "    private fun setupTasks() {\n        InfinityMatrixTask()\n    }"
         )
@@ -191,6 +193,57 @@ dependencies {
         self.assertIn("Files.move(temp, target)", helper)
         self.assertNotIn("Files.move(temp, target,", helper)
         self.assertIn("if (Files.isRegularFile(target)) return", helper)
+
+    def test_auxiliary_config_uses_explicit_historical_directory(self):
+        original = '''import io.github.bakedlibs.dough.config.Config
+import net.guizhanss.infinityexpansion2.InfinityExpansion2
+class ConfigService(plugin: InfinityExpansion2) {
+    private val config = addonConfig(plugin, "config.yml", configMigrations) {}
+    internal val mobSimConfig = Config(plugin, "mob-simulation.yml")
+    internal val modernMobSimConfig = Config(plugin, "mob-simulation-modern.yml")
+    internal val machineSettingsConfig = Config(plugin, "machine-settings.yml")
+    init {
+        if (!mobSimConfig.file.exists()) {
+            plugin.saveResource("mob-simulation.yml", false)
+        }
+        if (!modernMobSimConfig.file.exists()) {
+            plugin.saveResource("mob-simulation-modern.yml", false)
+        }
+        if (!machineSettingsConfig.file.exists()) {
+            plugin.saveResource("machine-settings.yml", false)
+        }
+        reload()
+        mergeBundledModernMobSimulationCards(plugin)
+    }
+    private fun mergeBundledModernMobSimulationCards(plugin: InfinityExpansion2) {
+        val defaults = plugin.getResource("mob-simulation-modern.yml")?.use { input ->
+            YamlConfiguration.loadConfiguration(InputStreamReader(input, StandardCharsets.UTF_8))
+        } ?: return
+
+        var changed = false
+        if (modernMobSimConfig.configuration.contains(id)) return@forEach
+    }
+}
+'''
+        adapted = adapt_runtime_identity(IE2_PACKAGE + "core/services/ConfigService.kt", original)
+        self.assertIn("private val dataFolder: File", adapted)
+        self.assertEqual(adapted.count("UnifiedAssets.auxiliaryConfig(dataFolder,"), 3)
+        self.assertNotIn("plugin.saveResource", adapted)
+        self.assertNotIn("plugin.getResource", adapted)
+        self.assertIn('addonConfig(plugin, "config.yml", configMigrations)', adapted)
+        self.assertIn("if (modernMobSimConfig.configuration.contains(id)) return@forEach", adapted)
+        with self.assertRaises(ValueError):
+            adapt_runtime_identity(IE2_PACKAGE + "core/services/ConfigService.kt",
+                                   original.replace('Config(plugin, "machine-settings.yml")', "changed()"))
+
+    def test_auxiliary_config_helper_loads_yaml_strictly(self):
+        stage(self.core, self.addon)
+        helper = (self.core / IE2_PACKAGE / "utils/UnifiedAssets.kt").read_text()
+        self.assertIn('File(requireNotNull(host.dataFolder.parentFile), "InfinityExpansion2")', helper)
+        self.assertIn("installDefault(dataFolder, relative)", helper)
+        self.assertIn("YamlConfiguration().apply { load(file) }", helper)
+        self.assertIn("fileConfig = readConfig(moduleFile)", helper)
+        self.assertNotIn("YamlConfiguration.loadConfiguration", helper)
 
     def test_storage_position_uses_shared_dough_type(self):
         storage = self.kt.parent / "implementation/items/storage/StorageUnit.kt"

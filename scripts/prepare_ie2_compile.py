@@ -66,12 +66,35 @@ ASSET_HELPER = r'''package net.guizhanss.infinityexpansion2.utils
 // Unified adapter; upstream IE2 sources and licenses remain unmodified.
 import java.io.File
 import java.io.InputStream
+import io.github.bakedlibs.dough.config.Config
+import org.bukkit.configuration.file.YamlConfiguration
+import org.bukkit.plugin.Plugin
 import java.nio.file.FileAlreadyExistsException
 import java.nio.file.Files
 
 /** Module-owned resources in a shared JAR must never fall back to core defaults. */
 internal object UnifiedAssets {
     const val ROOT = "unified/addons/infinityexpansion2"
+
+    /** Keep the existing standalone directory beside the shared plugin, not inside it. */
+    fun historicalDataFolder(host: Plugin): File =
+        File(requireNotNull(host.dataFolder.parentFile), "InfinityExpansion2")
+
+    /** Preserve Dough's Config API, but never silently turn invalid YAML into an empty file. */
+    fun auxiliaryConfig(dataFolder: File, relative: String): Config {
+        require(relative in setOf("mob-simulation.yml", "mob-simulation-modern.yml", "machine-settings.yml"))
+        installDefault(dataFolder, relative)
+        return StrictModuleConfig(File(dataFolder, relative))
+    }
+
+    private fun readConfig(file: File): YamlConfiguration = YamlConfiguration().apply { load(file) }
+
+    private class StrictModuleConfig(private val moduleFile: File) :
+        Config(moduleFile, readConfig(moduleFile)) {
+        override fun reload() {
+            fileConfig = readConfig(moduleFile)
+        }
+    }
 
     fun open(relative: String): InputStream {
         require(relative.split('/').all { it.matches(Regex("[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*")) }) {
@@ -281,6 +304,13 @@ def adapt_runtime_identity(relative, code):
         val ACTIVE_PLAYERS: MutableSet<UUID> = ConcurrentHashMap.newKeySet()
         private val PENDING_CHECKS: MutableSet<UUID> = ConcurrentHashMap.newKeySet()""")
     elif relative == IE2_PACKAGE + "InfinityExpansion2.kt":
+        # Route auxiliary configuration through the original addon data folder,
+        # independent of the future host plugin name. Primary DSL remains standalone-bound.
+        code = replace_once(code, "import java.util.logging.Level\n",
+                            "import java.util.logging.Level\n"
+                            "import net.guizhanss.infinityexpansion2.utils.UnifiedAssets\n")
+        code = replace_once(code, "configService = ConfigService(this)",
+                            "configService = ConfigService(this, UnifiedAssets.historicalDataFolder(this))")
         # Retain the scheduler handle until the shared-host lifecycle replaces
         # this standalone entry point. Never cancel other modules' tasks.
         code = replace_once(code, "    override fun disable() {\n        // no disable\n    }",
@@ -302,12 +332,29 @@ def adapt_runtime_identity(relative, code):
                 }
             }''')
     elif relative == IE2_PACKAGE + "core/services/ConfigService.kt":
+        code = replace_once(code, "import io.github.bakedlibs.dough.config.Config\n", "")
         code = replace_once(code, "import net.guizhanss.infinityexpansion2.InfinityExpansion2\n",
                             "import net.guizhanss.infinityexpansion2.InfinityExpansion2\n"
-                            "import net.guizhanss.infinityexpansion2.utils.UnifiedAssets\n")
+                            "import net.guizhanss.infinityexpansion2.utils.UnifiedAssets\n"
+                            "import java.io.File\n")
+        code = replace_once(code, "class ConfigService(plugin: InfinityExpansion2) {",
+                            "class ConfigService(plugin: InfinityExpansion2, private val dataFolder: File) {")
         for asset in ("mob-simulation.yml", "mob-simulation-modern.yml", "machine-settings.yml"):
-            code = replace_once(code, f'plugin.saveResource("{asset}", false)',
-                                f'UnifiedAssets.installDefault(plugin.dataFolder, "{asset}")')
+            code = replace_once(code, f'Config(plugin, "{asset}")',
+                                f'UnifiedAssets.auxiliaryConfig(dataFolder, "{asset}")')
+        code = replace_once(code, '''        if (!mobSimConfig.file.exists()) {
+            plugin.saveResource("mob-simulation.yml", false)
+        }
+        if (!modernMobSimConfig.file.exists()) {
+            plugin.saveResource("mob-simulation-modern.yml", false)
+        }
+        if (!machineSettingsConfig.file.exists()) {
+            plugin.saveResource("machine-settings.yml", false)
+        }
+''', "")
+        code = replace_once(code, "mergeBundledModernMobSimulationCards(plugin)", "mergeBundledModernMobSimulationCards()")
+        code = replace_once(code, "private fun mergeBundledModernMobSimulationCards(plugin: InfinityExpansion2)",
+                            "private fun mergeBundledModernMobSimulationCards()")
         code = replace_once(code, 'plugin.getResource("mob-simulation-modern.yml")?.use',
                             'UnifiedAssets.open("mob-simulation-modern.yml").use')
         code = replace_once(code, '        } ?: return\n\n        var changed', '        }\n\n        var changed')
