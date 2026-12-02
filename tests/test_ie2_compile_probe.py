@@ -1,10 +1,12 @@
+import hashlib
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from prepare_ie2_compile import stage
+from prepare_ie2_compile import DORMANT_KOTLIN, stage
 
 
 class MixedSourceTest(unittest.TestCase):
@@ -58,7 +60,7 @@ dependencies {
         self.assertTrue((assets / "COPYING-GPLv3").is_file())
         self.assertFalse((self.core / "src/main/resources/config.yml").exists())
         self.assertIn("JVM_25", self.gradle.read_text())
-        self.assertIn('kotlin.setSrcDirs(listOf("src/main/kotlin/net/guizhanss/infinityexpansion2"))', self.gradle.read_text())
+        self.assertNotIn("setSrcDirs", self.gradle.read_text())
         self.assertNotIn("options.release.set(21)", self.gradle.read_text())
 
     def test_storage_position_uses_shared_dough_type(self):
@@ -76,6 +78,32 @@ dependencies {
         self.assertIn("Block.position: BlockPosition get() = BlockPosition(this)", text)
         self.assertIn("BlockMenu.position: BlockPosition get() = BlockPosition(location)", text)
         self.assertIn("extensions.position", storage.read_text())
+
+    def test_dormant_core_kotlin_is_preserved_outside_default_roots(self):
+        dormant = self.core / DORMANT_KOTLIN
+        self.write(dormant, "package net.guizhanss.fastmachines\n")
+        data = dormant.read_bytes()
+        sha = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+        with patch("prepare_ie2_compile.DORMANT_BLOB", sha):
+            stage(self.core, self.addon)
+        self.assertFalse(dormant.exists())
+        self.assertEqual((self.core / ".unified-probe-dormant" / DORMANT_KOTLIN).read_bytes(), data)
+        self.assertTrue((self.core / self.kt.relative_to(self.addon)).is_file())
+        self.assertNotIn("setSrcDirs", self.gradle.read_text())
+
+    def test_unreviewed_core_kotlin_fails_before_staging(self):
+        self.write(self.core / "src/main/kotlin/Unexpected.kt", "package unexpected\n")
+        with self.assertRaisesRegex(ValueError, "Unreviewed preexisting"):
+            stage(self.core, self.addon)
+        self.assertFalse((self.core / self.kt.relative_to(self.addon)).exists())
+
+    def test_dormant_blob_drift_fails_before_staging(self):
+        dormant = self.core / DORMANT_KOTLIN
+        self.write(dormant, "changed upstream source\n")
+        with self.assertRaisesRegex(ValueError, "blob changed"):
+            stage(self.core, self.addon)
+        self.assertTrue(dormant.exists())
+        self.assertFalse((self.core / self.kt.relative_to(self.addon)).exists())
 
     def test_drift_does_not_copy_sources(self):
         self.gradle.write_text("unexpected build")

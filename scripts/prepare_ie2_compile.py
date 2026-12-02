@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Stage exact IE2 sources in a disposable core for a non-distributable mixed compile."""
 import argparse
+import hashlib
 from pathlib import Path
 import re
 import shutil
@@ -31,8 +32,35 @@ def replace_once(text, old, new):
     return text.replace(old, new, 1)
 
 
+# Pinned Legacy is Java-only but carries one dormant, incomplete Kotlin file.
+# Preserve it outside the compiler source roots in the disposable checkout.
+DORMANT_KOTLIN = "src/main/kotlin/net/guizhanss/fastmachines/implementation/items/machines/base/BaseFastMachine.kt"
+DORMANT_BLOB = "bafc021d6318435766a15c0126f19d76485a869e"
+
+
+def dormant_source(core):
+    root = core / "src/main/kotlin"
+    if not root.exists():
+        return None
+    _, files = checked_tree(core, "src/main/kotlin")
+    if not files:
+        return None
+    if [f.relative_to(core).as_posix() for f in files] != [DORMANT_KOTLIN]:
+        raise ValueError("Unreviewed preexisting core Kotlin source; review pin")
+    source = files[0]
+    data = source.read_bytes()
+    blob = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+    if blob != DORMANT_BLOB:
+        raise ValueError("Pinned dormant FastMachines blob changed; review required")
+    target = core / ".unified-probe-dormant" / DORMANT_KOTLIN
+    if target.exists():
+        raise ValueError(f"Refusing dormant source overwrite: {target}")
+    return source, target
+
+
 def stage(core, addon):
     # Preflight every source and resource before copying. Source packages remain intact.
+    dormant = dormant_source(core)
     planned = []
     seen = set()
     for language in ("java", "kotlin"):
@@ -80,11 +108,8 @@ def stage(core, addon):
     text = text.replace("options.release.set(21)", "options.release.set(25)")
     text = replace_once(text, "repositories {\n    mavenCentral()", """kotlin {
     jvmToolchain(25)
-    // The pinned Java-only core also contains a stray FastMachines Kotlin file.
-    // Compile only the reviewed IE2 package; do not activate unrelated addon code.
-    sourceSets.named("main") {
-        kotlin.setSrcDirs(listOf("src/main/kotlin/net/guizhanss/infinityexpansion2"))
-    }
+    // Keep the default mixed Java/Kotlin roots: Kotlin must see the core Java
+    // sources before javac runs. The pinned dormant Kotlin file is staged aside.
     compilerOptions {
         javaParameters = true
         jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_25
@@ -116,6 +141,10 @@ repositories {
         "bstats": "org.bstats",
         "unirest": "kong.unirest",
     }
+    if dormant:
+        source, target = dormant
+        target.parent.mkdir(parents=True, exist_ok=True)
+        source.rename(target)
     for source, target in planned:
         if target.exists():
             raise ValueError(f"Refusing overwrite: {target}")
