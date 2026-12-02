@@ -1,0 +1,2 @@
+# Preserve checksum-bound raw Gradle output, including its trailing status-space.
+*.log -whitespace

@@ -49,8 +49,19 @@ jobs:
         run: |
           python3 -m unittest discover -s tests -p test_native_networks_storage_smoke.py -v
           python3 -m unittest discover -s tests -p test_gradle_http_retry.py -v
+      - name: Reject altered scheduler sources and stale cancellation receipts
+        run: python3 -m unittest discover -s tests -p test_scheduler_cancellation.py -v
       - name: Assemble pinned Slimefun Legacy core with Unified-only overlay
         run: bash scripts/assemble_unified.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Shared-scheduler-Java25-cancellation-regressions-NOT-NATIVE-QUALIFICATION
+          path: |
+            build/upstream/Slimefun-Legacy/src/main/resources/unified/scheduler-cancellation-source.json
+            build/upstream/Slimefun-Legacy/build/reports/unified-scheduler/*.json
+          if-no-files-found: ignore
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -1,0 +1,207 @@
+{
+  "schema": 1,
+  "mode": "patched",
+  "status": "SCHEDULER_JVM_TESTS_PASSED",
+  "passed": true,
+  "expected_original_failure_control_passed": false,
+  "runtime_qualified": false,
+  "native_execution": "NOT_RUN",
+  "java_version": "25.0.5.1",
+  "test_count": 20,
+  "failures": [],
+  "tests": {
+    "bukkit-native-failure-retry": {
+      "duration_ms": 282,
+      "passed": true
+    },
+    "bukkit-reentrant-cancel": {
+      "duration_ms": 2,
+      "passed": true
+    },
+    "bukkit-concurrent-cancel": {
+      "duration_ms": 9,
+      "passed": true
+    },
+    "bukkit-concurrent-failure-retry": {
+      "duration_ms": 0,
+      "passed": true
+    },
+    "bukkit-cancel-before-attach": {
+      "duration_ms": 1,
+      "passed": true
+    },
+    "bukkit-attach-failure-preserved": {
+      "duration_ms": 3,
+      "passed": true
+    },
+    "bukkit-bulk-failure-continuation": {
+      "duration_ms": 3,
+      "passed": true
+    },
+    "bukkit-inflight-completion-keeps-failed-owner": {
+      "duration_ms": 2,
+      "passed": true
+    },
+    "bukkit-normal-completion-and-quiesce": {
+      "duration_ms": 0,
+      "passed": true
+    },
+    "folia-native-failure-retry": {
+      "duration_ms": 9,
+      "passed": true
+    },
+    "folia-reentrant-cancel": {
+      "duration_ms": 0,
+      "passed": true
+    },
+    "folia-concurrent-cancel": {
+      "duration_ms": 0,
+      "passed": true
+    },
+    "folia-concurrent-failure-retry": {
+      "duration_ms": 0,
+      "passed": true
+    },
+    "folia-cancel-before-attach": {
+      "duration_ms": 0,
+      "passed": true
+    },
+    "folia-attach-failure-preserved": {
+      "duration_ms": 0,
+      "passed": true
+    },
+    "folia-bulk-failure-continuation": {
+      "duration_ms": 0,
+      "passed": true
+    },
+    "folia-inflight-completion-keeps-failed-owner": {
+      "duration_ms": 5,
+      "passed": true
+    },
+    "folia-normal-completion-and-quiesce": {
+      "duration_ms": 0,
+      "passed": true
+    },
+    "folia-retirement-exactly-once": {
+      "duration_ms": 1,
+      "passed": true
+    },
+    "folia-submission-failure-identity": {
+      "duration_ms": 1,
+      "passed": true
+    }
+  },
+  "source_receipt_sha256": "8d0e666effa9e7006db81756edeef599017696d66a4f168d4e7ad8ceffaa11d5",
+  "classpath_jars": {
+    "SlimefunTranslation-e03b01a7b7.jar": "521d3c3dceb4e85bfc558594d6269bce0368506bb43d13f875ead4e41d01f856",
+    "SlimeHUD-1.3.0.jar": "cc69855322cae2ecf3fb7ff081364f59b5f011821b146ef56a504b7cc4b6fef5",
+    "paper-api-26.3.build.273-stable.jar": "11906d2b9252f426c55c95fde27f8b799dd603104e36eca4b2f2162673d9a227",
+    "jsr305-3.0.2.jar": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+    "lombok-1.18.44.jar": "c6e91bfdc358bb1efb25ee185e95aaf9b600043e5f81d03bd76aefc01035bf86",
+    "log4j-core-2.24.1.jar": "00bcf388472ca80a687014181763b66d777177f22cbbf179fd60e1b1ac9bc9b0",
+    "worldedit-core-7.3.6.jar": "b620d01c36d8eaff77730ac8d9e152a4321d4dc6e62e54e1c5c8a47b250f936c",
+    "worldedit-bukkit-7.3.6.jar": "16eb28643c9e8834c16a6a95c07d1ca2d8a2e78405befa6395592fc24d8a970b",
+    "mcMMO-2.1.225.jar": "b6833e5fd2bc86102a3b76364134475ae32bc7c6b6c046ae485951c72c657d30",
+    "placeholderapi-2.11.6.jar": "b20cb09db1cd79f76b9172e5114dfde6f34c558069e3bd7b72b14f718bc5dffd",
+    "clearlag-core-3.1.6.jar": "c7ba1ad92b74b40eab8640509f0b8f29a39172ad44819046476c2dca54e262d5",
+    "itemsadder-api-3.6.1.jar": "96bba290c56671067d7bc4e4886ef0374a18eece87991843f1a802fb817a84ef",
+    "orebfuscator-api-5.3.0.jar": "33478836fd78195d26d7c5f6600d2afd88fab00244aee9d11d797c60a0dd0bf8",
+    "VaultAPI-1.7.1.jar": "46cbb044e6013b0f14e99b08c2afc273f5554b7da5320e36614ddb9d719cebcc",
+    "authlib-6.0.52.jar": "6e64f328765bd7dc70eb66341e02f5d84cff978c19bebff38c774b8a22e77538",
+    "kotlin-reflect-2.3.21.jar": "33e37d9dfa86c7a29ab34e975b5f4a1287b458878611051f3485652220c1a2cb",
+    "kotlin-stdlib-2.3.21.jar": "6f64eac736db9434dd6925b4a518b9d1d17177652320c37916cf9ba3ce7d7d7a",
+    "guizhanlib-all-2.5.0.jar": "c01f1a95fee2e075fe4040a78ffae87c81d6287a34acbb12eee837c5ef142080",
+    "guizhanlib-kt-all-0.2.0.jar": "98c18aca891f7971fae970166e5510bd528b90af6e09c173a6f33f34423be61a",
+    "MorePersistentDataTypes-2.4.0.jar": "2aa763933223dcb965abfc42be007fb78a07c9c20f9862f03e62b2c6bef2c452",
+    "dough-api-1.3.1-SNAPSHOT.jar": "6b85b0f56aa003c4e6fd3d71702656d37eaa90af1cdd310597174db965dd75f5",
+    "unirest-java-3.14.5.jar": "f0cc339221e9e759681bd1435f5918f460beadec4745c27a8719af6da26d45e5",
+    "HikariCP-5.1.0.jar": "a47a6ee62379694ee52c30036f0931b72f9aee2a801d590341ed82bd839e2134",
+    "postgresql-42.7.7.jar": "157963d60ae66d607e09466e8c0cdf8087e9cb20d0159899ffca96bca2528460",
+    "bstats-bukkit-3.2.1.jar": "9506152619165f4aa7df9768d755f3c2c9ff8e95a3ccc5ded34cb49b87b50dd4",
+    "commons-lang-2.6.jar": "50f11b09f877c294d56f24463f47d28f929cf5044f648661c0f0cfbae9a2f49c",
+    "SlimefunCompLib-b7a2bd8.jar": "260f46a8fae37992867c39526f7f0759ceb1f70cd39fc8e80382f398da0a5f06",
+    "guava-33.6.0-jre.jar": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3",
+    "bungeecord-chat-1.21-R0.2-deprecated+build.21.jar": "ce930b3ee048520a0ab538eb8d1627b301367fc1b300837235387aded6d89ba1",
+    "adventure-text-logger-slf4j-5.2.0.jar": "ae79b7f3846c5d973b37c7eec03190bd44e182918d1346e7705c5991a1b5dfb3",
+    "adventure-text-minimessage-5.2.0.jar": "e1871aba1511dbe49cff211c10f85682886014161e5d629318aa69583c31a2c0",
+    "adventure-text-serializer-legacy-5.2.0.jar": "1231a0de417de66c59e2f2a3892ecca6b8d48621df6f1d9a2f81b01f57e328b7",
+    "adventure-text-serializer-plain-5.2.0.jar": "f6424cc038a631b79cc4b74b6b353d5d007c99b38f9be482e0c2448a00eecd21",
+    "adventure-text-serializer-json-5.2.0.jar": "adb5410006175b9aa6343bfadd0bd11c4a6955ee2abc1a58abe2a3fa6cbd9ab5",
+    "adventure-api-5.2.0.jar": "7e52fe7190be3e87b3b3f71712cfa12315fcd27109f302a7b440c12f01fae827",
+    "adventure-key-5.2.0.jar": "0184d173200e2eef8fbc791f622d1d58fd459f8930c616b5a4fe79e83eda6c55",
+    "adventure-text-serializer-gson-5.2.0.jar": "5b2ad1c8a65e7fa0811279b51a45d5fc574b6a6354097b545e4fdb5b68aaed73",
+    "gson-2.14.0.jar": "2cbd119bf1961c28788310963dc80ba65f58cdeec1dd139c8bdb1240faa2c36f",
+    "snakeyaml-2.2.jar": "1467931448a0817696ae2805b7b8b20bfb082652bf9c4efaed528930dc49389b",
+    "joml-1.10.9.jar": "feca4db853371704338621c120acc5cc32300d8af635fa42414b6213301e216b",
+    "fastutil-8.5.18.jar": "9094ae67d01d0ad246f886f11ad557fc2e79c72cbf3feed83e1512a8ae90a74a",
+    "log4j-api-2.26.0.jar": "820de7bbaf430eaf2e3e5ccb92f23e2085797c5ac4d4f7fc6c8b660fbefa1dbc",
+    "maven-resolver-provider-3.9.6.jar": "73b00b244b7b9e285654a45e765892bf5d369da77d42b5b4b5429122ed198a33",
+    "maven-resolver-impl-1.9.18.jar": "6bb9c90d007098004749c867da2eaf5785fc1139907718749c1097bdb2929bf8",
+    "maven-resolver-named-locks-1.9.18.jar": "098de7bbc5b0b26c3eff74ac30ffba6680fdab9bf4aebab95c3f5e2fe9eaeea8",
+    "slf4j-api-2.0.17.jar": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832",
+    "brigadier-1.3.11.jar": "9d09cf4819de83dfcd38bcb212d5f2227131791cef3abbfca3321d6fb2b9a64d",
+    "option-1.1.0.jar": "97b69b4b17dfe02217c9131ad342564cbc9aebd04c75eb689639b5f78fd4b11c",
+    "jspecify-1.0.0.jar": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab",
+    "checker-qual-4.2.3.jar": "f868f731f6e37db3e1c2140d06016477989959a2d13fc5bed9c46760cffd5ba0",
+    "annotations-26.1.0.jar": "ebc7aec252ed0c7d2d04c039d7f00e69f7b86b1f493c741d67b3ef31b986b054",
+    "httpmime-4.5.13.jar": "06e754d99245b98dcc2860dcb43d20e737d650da2bf2077a105f68accbd5c5cc",
+    "httpclient-4.5.13.jar": "6fe9026a566c6a5001608cf3fc32196641f6c1e5e1986d1037ccdbd5f31ef743",
+    "httpcore-nio-4.4.13.jar": "71fcfbe869002c48563cc5979fc734571c8d0d167ccce42970c932f337981f19",
+    "httpasyncclient-4.1.5.jar": "0c1877489a9d1ba4fa50f6cfcab11d1123618858cb31d56afaab5afdd5064d99",
+    "commons-codec-1.15.jar": "b3e9f6d63a790109bf0d056611fbed1cf69055826defeb9894a71369d246ed63",
+    "bstats-base-3.2.1.jar": "ea9af6291004e1e7b1ae820105c48803f513ffdd0229edfd5f2402ea7e8ff9a0",
+    "failureaccess-1.0.3.jar": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb",
+    "listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99",
+    "error_prone_annotations-2.48.0.jar": "b49c5c958316ed67a09c699dda9aa749caf434d51d863dea599ef36a49b9c855",
+    "j2objc-annotations-3.1.jar": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b",
+    "biz.aQute.bnd.annotation-7.1.0.jar": "f69c2de3a695c113d125ac8053c92a680a3ce9d02ea25845095cf2d4626a7663",
+    "org.osgi.annotation.bundle-2.0.0.jar": "b9c9546ec5be3ebc2e85ba4919150ad76d64594805282fc895133a47d264a7ae",
+    "org.osgi.annotation.versioning-1.1.2.jar": "f51f235e80df8ffbc30ef1b557b6ea38a696632d675404ec117e952978b8b863",
+    "maven-model-builder-3.9.6.jar": "5f96dafbc411ee4b1e8426368d0d31d05ab5a4dace69808143142a0017598721",
+    "maven-model-3.9.6.jar": "4f8f07fdb6b8701fa89a23a2edf830808fd65892d90cce40c0e6df7c8f2fcb62",
+    "maven-repository-metadata-3.9.6.jar": "e047a67b204c434994253e2ab5bdff5fe8cb7ada9316ac3e754c39f900ea847b",
+    "maven-resolver-spi-1.9.18.jar": "d364fce9a17b0e0b073c26efa92af95b29c00c42943dced4a1168a7923fd3fe1",
+    "maven-resolver-util-1.9.18.jar": "2eb0ea667bc489384478231dda7516407d4b5b22a138077229871de9362a7ae2",
+    "maven-resolver-api-1.9.18.jar": "ebfb9e1dfeea3c2017905184581e007874b4eaac9d28bfffcfe5133d70ac6339",
+    "maven-artifact-3.9.6.jar": "ad7a0fb408f8e47585ccc0d0011e0b501d93bfc9888d369bbd4a043d19475073",
+    "plexus-utils-3.5.1.jar": "86e0255d4c879c61b4833ed7f13124e8bb679df47debb127326e7db7dd49a07b",
+    "javax.inject-1.jar": "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff",
+    "httpcore-4.4.13.jar": "e06e89d40943245fcfa39ec537cdbfce3762aecde8f9c597780d2b00c2b43424",
+    "commons-logging-1.2.jar": "daddea1ea0be0f56978ab3006b8ac92834afeefbd9b7e4e6316fca57df0fa636",
+    "org.osgi.resource-1.0.0.jar": "81fc50f1f1d38a4af28e131907d4afe213249aab05060484edca0e60c4af9b4a",
+    "org.osgi.service.serviceloader-1.0.0.jar": "8f876ce2a9aa4e95b1f1952950255103e2487425050a654f3285447ba601c154",
+    "plexus-interpolation-1.26.jar": "b3b5412ce17889103ea564bcdfcf9fb3dfa540344ffeac6b538a73c9d7182662",
+    "maven-builder-support-3.9.6.jar": "e1f4d2784459ce8a34b9dae1829a1999b569e483e21ee9faa7368691e729296e",
+    "org.eclipse.sisu.inject-0.9.0.M2.jar": "9b62bcfc352a2ec87da8b01e37c952a54d358bbb1af3f212648aeafe7ab2dbb5",
+    "auto-service-annotations-1.1.1.jar": "16a76dd00a2650568447f5d6e3a9e2c809d9a42367d56b45215cfb89731f4d24",
+    "commons-lang3-3.12.0.jar": "d919d904486c037f8d193412da0c92e22a9fa24230b9d67a57855c5c31c7e94e"
+  },
+  "loaded_class_sha256": {
+    "test": "8f3fd2d765fba2cd4e762b6e8a9fd6be19b5bf301b12a9fbe8af58ec6c170d08",
+    "TrackedTask": "86126adb4ff0b23a57eab3c714ae860a42d9f607851598df1a82cc71d08b4b55",
+    "PaperScheduler": "6b56e3c528a62e0433acef69db6b44ffe026414db7b3161e8c7a67d23f5aa058"
+  },
+  "public_methods": [
+    "public boolean io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.isAcceptingTasks()",
+    "public boolean io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.isFolia()",
+    "public boolean io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.isOwnedByCurrentRegion(org.bukkit.Location)",
+    "public boolean io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.isOwnedByCurrentRegion(org.bukkit.entity.Entity)",
+    "public int io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.getActiveTaskCount()",
+    "public io.github.thebusybiscuit.slimefun4.core.services.scheduling.TaskHandle io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.run(java.lang.Runnable)",
+    "public io.github.thebusybiscuit.slimefun4.core.services.scheduling.TaskHandle io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.runAsync(java.lang.Runnable)",
+    "public io.github.thebusybiscuit.slimefun4.core.services.scheduling.TaskHandle io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.runAsyncAtFixedRate(java.lang.Runnable,long,long)",
+    "public io.github.thebusybiscuit.slimefun4.core.services.scheduling.TaskHandle io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.runAsyncLater(java.lang.Runnable,long)",
+    "public io.github.thebusybiscuit.slimefun4.core.services.scheduling.TaskHandle io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.runAt(org.bukkit.Location,java.lang.Runnable)",
+    "public io.github.thebusybiscuit.slimefun4.core.services.scheduling.TaskHandle io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.runAtFixedRate(java.lang.Runnable,long,long)",
+    "public io.github.thebusybiscuit.slimefun4.core.services.scheduling.TaskHandle io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.runAtFixedRate(org.bukkit.Location,java.lang.Runnable,long,long)",
+    "public io.github.thebusybiscuit.slimefun4.core.services.scheduling.TaskHandle io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.runAtLater(org.bukkit.Location,java.lang.Runnable,long)",
+    "public io.github.thebusybiscuit.slimefun4.core.services.scheduling.TaskHandle io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.runFor(org.bukkit.entity.Entity,java.lang.Runnable)",
+    "public io.github.thebusybiscuit.slimefun4.core.services.scheduling.TaskHandle io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.runFor(org.bukkit.entity.Entity,java.lang.Runnable,java.lang.Runnable)",
+    "public io.github.thebusybiscuit.slimefun4.core.services.scheduling.TaskHandle io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.runForAtFixedRate(org.bukkit.entity.Entity,java.lang.Runnable,long,long)",
+    "public io.github.thebusybiscuit.slimefun4.core.services.scheduling.TaskHandle io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.runForLater(org.bukkit.entity.Entity,java.lang.Runnable,java.lang.Runnable,long)",
+    "public io.github.thebusybiscuit.slimefun4.core.services.scheduling.TaskHandle io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.runForLater(org.bukkit.entity.Entity,java.lang.Runnable,long)",
+    "public io.github.thebusybiscuit.slimefun4.core.services.scheduling.TaskHandle io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.runLater(java.lang.Runnable,long)",
+    "public void io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.cancelAll()",
+    "public void io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler.quiesce()"
+  ]
+}
