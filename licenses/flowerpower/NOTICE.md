@@ -1,0 +1,3 @@
+# FlowerPower source provenance
+
+Original implementation: NCBPFluffyBear. Maintained source: https://github.com/wickidcow/SF_FlowerPower/tree/d8c3f2c8ec66b7c08e0ceb8b23f710f020b5c36f (1.0.3, GPLv3). Original source headers and item/research identities retained. Unified modifies the shared-host entry point, generic utility package names, plugin-derived keys and listener/task ownership. Standalone bStats client not activated or imported. Compile against actual pinned core and IE2 source, provided Paper API, jsr305 and Dough; no released FlowerPower or core JAR as compiler input. Original descriptor and Maven build are evidence, not product resources. No activation or native claims.
