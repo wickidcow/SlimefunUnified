@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "observed_date_utc": "2026-12-02",
+  "scope": "Separate test-only observer; local isolated Paper API-level storage transaction and normal restart persistence slice",
+  "candidate_revision": "b9cabfd19f99a44109cd04e79847975ec07a6260",
+  "candidate_jar_sha256": "d1af07dc3ea5209222b0ee332d6b3c8c18f041d5f8b09f1fa87953154ffe1a67",
+  "source_build_run": "https://github.com/wickidcow/SlimefunUnified/actions/runs/46951987401",
+  "source_build_artifact_id": 15643218876,
+  "paper": {
+    "minecraft": "26.3",
+    "build": 273,
+    "sha256": "2279e4e07120679c8847eee24565b37494b8189b7fd9f33767a3757f2f041364"
+  },
+  "state": "PAPER_NETWORKS_STORAGE_WORLD_ROUNDTRIP_PASSED",
+  "runtime_qualified": false,
+  "integration_count_changed": false,
+  "recorded_receipts": {
+    "attempt-1-failed-byte-comparison.json": {
+      "sha256": "cd2c410b7d3a99a0b4b5d8f2b0bff2dfda63e7b48ee9224bec58e5f5f8a740dd",
+      "original_evidence_path": "build/storage-native-1/receipt.json"
+    },
+    "attempt-2-failed-byte-comparison.json": {
+      "sha256": "94d99e242673a45dcbc846c972e70d63b650d30b76d358e9aa8de1c2582544b6",
+      "original_evidence_path": "build/storage-native-2/receipt.json"
+    },
+    "diagnostic-3-network-error.json": {
+      "sha256": "6d94d76a98debf0b31243edc46f01fc0edc128efcef90269a2a13cb64278e2fe",
+      "original_evidence_path": "build/storage-diagnostic-3/diagnostic-receipt.json"
+    },
+    "paper-26.3-storage-roundtrip.json": {
+      "sha256": "b374c1b3e9cc69df37f35b8d5ca1b3fcb8ec47320d94fd116fcead7d79879dc6",
+      "original_evidence_path": "build/storage-native-4/receipt.json"
+    }
+  },
+  "successful_run_logs": {
+    "boot": {
+      "path": "build/storage-native-4/boot.log",
+      "sha256": "0d8e98eb1c7c29d1e14fb273d50c6139f2d73178dcc23b03eedbddd3045d8792",
+      "bytes": 48429,
+      "error_or_shutdown_drain_failure_lines": [],
+      "stopping_server_observed": true,
+      "health_sha256": "ba092c8651b7fc5db3b50d0c19024a5f280e68f054d04271cd25eb9674ee616e",
+      "required_core_health_present": true,
+      "previous_clean_shutdown_acknowledged": true,
+      "version_observation": "Pinned server SHA and local Bukkit Minecraft/server version API; only startup version banner observed before readiness"
+    },
+    "restart": {
+      "path": "build/storage-native-4/restart.log",
+      "sha256": "796d34800b900fa8940a2af2070601e117ed91ec3a34734c0f86eb01389fc9cc",
+      "bytes": 48406,
+      "error_or_shutdown_drain_failure_lines": [],
+      "stopping_server_observed": true,
+      "health_sha256": "9f2296c4697256faef665334f848128f9f85660620e249c9a1d50797920299bd",
+      "required_core_health_present": true,
+      "previous_clean_shutdown_acknowledged": true,
+      "version_observation": "Pinned server SHA and local Bukkit Minecraft/server version API; only startup version banner observed before readiness"
+    }
+  },
+  "observed_storage": {
+    "slimefun_id": "NTW_EXPANSION_CARGO_STORAGE_UNIT_1",
+    "world_uuid": "dc52402b-e6db-4d61-955c-33ee64b71fe6",
+    "container_id": 1,
+    "physical_source_debits": 4,
+    "stored_templates": 3,
+    "template_quantities": {
+      "alpha": 67,
+      "beta": 19,
+      "MAGIC_LUMP_1": 11
+    },
+    "total_stored_items": 97,
+    "all_world_inventory_slots_compared": 27,
+    "policy_on_first_boot": {
+      "guide_visible": true,
+      "player_crafting": true
+    },
+    "policy_on_restart": {
+      "guide_visible": false,
+      "player_crafting": false
+    },
+    "sqlite_quick_check": "ok",
+    "original_sqlite_template_payloads_byte_equal": true,
+    "actual_source_refusal_preserved_inventory_and_zero_stock": true,
+    "actual_reentrant_deposit_rejected_before_second_source_debit": true
+  },
+  "failed_attempt_diagnosis": [
+    {
+      "attempts": [
+        1,
+        2
+      ],
+      "original_results_retained": "FAILED",
+      "finding": "Raw ItemStack.serializeAsBytes equality is not stable across Paper restart: only compound member order changed within the bound drawer item in world chest slot18.",
+      "actual_changed_values_or_types": false,
+      "evidence": "Complete typed NBT trees compare equal; all three drawer templates, amounts, IDs, owner/location/world and SQLite payloads were unchanged. Original failed fixtures and receipts remain intact.",
+      "correction": "Keep original byte encodings in receipts; require full typed NBT equality preserving all values, types, arrays and list order, plus actual Paper ItemStack.equals/isSimilar/ItemMeta.equals. No runtime implementation change."
+    },
+    {
+      "attempt": 3,
+      "scope": "Diagnostic on a copy of attempt2; not qualification",
+      "finding": "Live ItemStack/meta equality succeeded; asynchronous Paper startup update lookup emitted ERROR due to HTTPS timeout.",
+      "exact_call_path": "PaperVersionFetcher.fetchMinecraftVersionList:150 -> getUpdateStatusStartupMessage:74 -> CompletableFuture$AsyncRun",
+      "strict_result": "FAILED / diagnostic only; no error suppression",
+      "version_log_observation": "One Paper version banner appeared before server readiness; no post-readiness version-command response appears. The explicit failed call stack identifies the asynchronous startup method."
+    },
+    {
+      "attempt": 4,
+      "scope": "New fixture and complete two-boot run with corrected identity comparison",
+      "finding": "Passed all retained strict log, core-health, actual transaction, world/item, normal reload and read-only SQLite checks."
+    }
+  ],
+  "focused_tests": {
+    "file": "tests/test_native_networks_storage_smoke.py",
+    "passed": 9,
+    "scope": "Receipt freshness, quantity/identity rejection, metadata failure, nonmutating SQLite read, duplicate rows and complete typed-NBT ordering versus changed value/type/list order"
+  },
+  "not_tested": [
+    "real-player placement, break, Guide, crafting and OP bypass",
+    "complete automation network behavior",
+    "full anti-dupe qualification beyond refused/reentrant verified-source deposit checks",
+    "crash/forced-timeout recovery and corruption handling",
+    "migration of preexisting server data",
+    "Purpur and Folia native runs",
+    "Folia scheduler safety",
+    "other machine/storage families"
+  ]
+}

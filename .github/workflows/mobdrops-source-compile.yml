@@ -33,6 +33,8 @@ jobs:
           java-version: '25'
       - name: Check source, licenses and staging rejection cases
         run: python3 -m unittest discover -s tests -p 'test_mobdrops*.py' -v
+      - name: Reject retries for compiler, test and provenance failures
+        run: python3 -m unittest discover -s tests -p test_gradle_http_retry.py -v
       - name: Compile actual core, IE2 and MobDrops and test parser snapshots
         env:
           MOBDROPS_PROBE_WORK_DIR: ${{ runner.temp }}/unified-mobdrops-compile
@@ -45,5 +47,13 @@ jobs:
           path: |
             ${{ runner.temp }}/unified-mobdrops-compile/core/.unified-mobdrops/source-receipt.json
             ${{ runner.temp }}/unified-mobdrops-compile/core/build/reports/mobdrops/compile-receipt.json
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Preserve bounded dependency download attempts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobdrops-Gradle-dependency-attempt-logs
+          path: build/gradle-attempts/mobdrops
           if-no-files-found: ignore
           retention-days: 14

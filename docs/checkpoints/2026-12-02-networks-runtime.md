@@ -223,3 +223,62 @@ The existing source-only milestone is retained separately in the module's
 full gameplay on Paper/Purpur/Folia, with `runtime_qualified: false` and no
 stable-release authorization. Further commits require their own exact-head
 checks; this first-passing receipt must not be relabeled as a later revision.
+
+## Populated storage and world restart slice
+
+A fresh isolated Paper 26.3 build 273 two-boot run of the same actual hosted
+`b9cabfd19f99a44109cd04e79847975ec07a6260` JAR passed
+`PAPER_NETWORKS_STORAGE_WORLD_ROUNDTRIP_PASSED`. The complete unmodified
+receipt is `test-probes/networks/evidence/paper-26.3-storage-roundtrip.json`
+(SHA-256 `b374c1b3e9cc69df37f35b8d5ca1b3fcb8ec47320d94fd116fcead7d79879dc6`).
+The accompanying checkpoint binds compiler inputs, helper and harness hashes,
+original logs and the exact candidate artifact; earlier failed receipts are
+preserved alongside the passing run.
+
+The test creates a real placed drawer through the core and Networks APIs,
+debits four physical chest stacks into three identities with quantities
+67/19/11, and refuses both a failed-source debit and a reentrant second debit.
+A normal restart with both Networks policy flags false preserves the world,
+block/container/owner identities, capacities, all 97 stored items, each of 27
+chest slots and exact historical SQLite template payloads/counters. Live Paper
+ItemStack/isSimilar/ItemMeta equality and complete typed NBT agree.
+
+Two earlier runs failed on raw serialized byte equality: only NBT compound
+entry order changed in a bound drawer item's PDC. The corrected comparison
+ignores only compound ordering/encoding, preserving types and all values, list
+order and array bytes. A copied-fixture diagnostic retained its failure after
+Paper's asynchronous startup update lookup timed out. The fresh successful run
+passed the original strict log/drain gate; no runtime code or error suppression
+was used to obtain it. Nine focused rejection tests pass.
+
+This is an API transaction and normal persistence slice, not player placement
+or break, full automation/anti-dupe, crash recovery, existing-world migration
+or cross-platform scheduler qualification. Manifest count remains 5/43
+experimental, full runtime-qualified count remains 0, and all full-platform
+target states remain UNTESTED.
+
+## Bounded CI dependency recovery
+
+At candidate `d357bf0cb7b0379fc4f6a775772265ce829255ed`, the PR assembly and
+both native jobs passed, but push assembly first failed with MavenCentral
+HTTP429 and its retry failed with Paper API module HTTP502. Those failures
+remain failures for that exact head. The same two download errors also
+appeared in the new MobDrops candidate's shared build/source-probe jobs.
+
+The shared assembler and Networks/MobDrops source probes now wrap only their
+Gradle subprocess with a conservative dependency HTTP retry helper. It permits
+three total attempts with 5/10-second backoff only for fully recognized
+dependency-resolution GET/HEAD cause chains ending in HTTP429/500/502/503/504.
+Compiler, test, checksum/provenance, mixed or unknown causes and socket errors
+return the actual child failure immediately. All original stage, compiler,
+archive and native gates remain mandatory; the helper never accepts an artifact.
+Every raw attempt log is retained and uploaded, including failed attempts that
+preceded a successful retry.
+
+Twenty-three focused tests passed, including actual subprocess status/streaming
+and argument preservation, bounded attempts, immutable separate logs and
+negative mixed-failure cases. The observed raw 429, cache-wrapped502 and
+plugin-labelled Kotlin-task502 cause sections were additionally checked against
+the classifier. Source, storage and ledger checks remain separate from this
+transport repair. The resulting new head must pass its own complete CI before
+merge.

@@ -106,3 +106,11 @@ interactive player-policy behavior, anti-dupe or Folia safety.
 See the [durable combined receipt](integration/evidence/networks-paper-26.3-bootstrap.json),
 [assembly/native CI](https://github.com/wickidcow/SlimefunUnified/actions/runs/46951987401)
 and [runtime checkpoint](docs/checkpoints/2026-12-02-networks-runtime.md).
+
+The separate [Networks populated-storage receipt](test-probes/networks/evidence/paper-26.3-storage-roundtrip.json)
+records a fresh Paper 26.3 normal restart with a real drawer, 97 stored items in
+three identities, all 27 chest slots and original SQLite template payloads
+preserved. Refused and reentrant verified-source deposits were rejected. Both
+policy flags were false after restart. This narrow API test does not qualify
+player placement/break, full automation/anti-dupe, crash recovery, existing-world
+migration, Purpur or Folia; full runtime qualification remains zero.
