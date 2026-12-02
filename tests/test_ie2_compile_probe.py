@@ -6,7 +6,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from prepare_ie2_compile import DORMANT_KOTLIN, IE2_PACKAGE, adapt_bootstrap, adapt_runtime_identity, stage
+from prepare_ie2_compile import (DORMANT_KOTLIN, IE2_PACKAGE, HOST_OWNER_CONSTRUCTORS, DOCTOR_BRIDGES,
+                                 adapt_bootstrap, adapt_host_owner, adapt_runtime_identity, stage)
 
 
 class MixedSourceTest(unittest.TestCase):
@@ -152,6 +153,31 @@ dependencies {
         self.assertIn("matrixTask = InfinityMatrixTask(this)", adapted)
         self.assertIn("check(matrixTask == null)", adapted)
         self.assertNotIn("cancelTasks", adapted)
+
+    def test_host_owner_constructors_preserve_registration_calls(self):
+        self.assertEqual(len(HOST_OWNER_CONSTRUCTORS), 11)
+        for path, (old, new) in HOST_OWNER_CONSTRUCTORS.items():
+            with self.subTest(path=path):
+                registration = "plugin.server.pluginManager.registerEvents(this, plugin)"
+                original = old + "\n" + registration
+                if path in DOCTOR_BRIDGES:
+                    original += ('\n        val slimefun = plugin.server.pluginManager.getPlugin("Slimefun") ?: return\n'
+                                 '        val loader = slimefun.javaClass.classLoader')
+                adapted = adapt_host_owner(IE2_PACKAGE + path, original)
+                self.assertIn(new, adapted)
+                self.assertNotIn(old, adapted)
+                self.assertIn(registration, adapted)
+                if path in DOCTOR_BRIDGES:
+                    self.assertNotIn('getPlugin("Slimefun")', adapted)
+                    self.assertIn("Slimefun::class.java.classLoader", adapted)
+                with self.assertRaises(ValueError):
+                    adapt_host_owner(IE2_PACKAGE + path, original.replace(old, "unexpected signature"))
+
+    def test_doctor_loader_anchor_drift_fails_closed(self):
+        path = sorted(DOCTOR_BRIDGES)[0]
+        old, _ = HOST_OWNER_CONSTRUCTORS[path]
+        with self.assertRaises(ValueError):
+            adapt_host_owner(IE2_PACKAGE + path, old + "\n        val loader = unexpected")
 
     def test_identity_anchor_drift_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "anchor drift"):

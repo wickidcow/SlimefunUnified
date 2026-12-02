@@ -140,8 +140,84 @@ def adapt_bootstrap(code):
     return code
 
 
+# These pinned constructors use the plugin only as a Bukkit event, task,
+# service or logging owner. Accept the actual shared host without fabricating
+# a standalone JavaPlugin. The call sites will switch owners at lifecycle wiring.
+HOST_OWNER_CONSTRUCTORS = {
+    "implementation/listeners/ArmorItemListener.kt": (
+        "class ArmorItemListener(plugin: InfinityExpansion2)",
+        "class ArmorItemListener(plugin: org.bukkit.plugin.Plugin)",
+    ),
+    "implementation/listeners/BowItemListener.kt": (
+        "class BowItemListener(plugin: InfinityExpansion2)",
+        "class BowItemListener(plugin: org.bukkit.plugin.Plugin)",
+    ),
+    "implementation/listeners/InfinityMatrixListener.kt": (
+        "class InfinityMatrixListener(plugin: InfinityExpansion2)",
+        "class InfinityMatrixListener(plugin: org.bukkit.plugin.Plugin)",
+    ),
+    "implementation/listeners/SlimefunRegistryListener.kt": (
+        "class SlimefunRegistryListener(plugin: InfinityExpansion2)",
+        "class SlimefunRegistryListener(plugin: org.bukkit.plugin.Plugin)",
+    ),
+    "implementation/listeners/TranslationsLoadListener.kt": (
+        "class TranslationsLoadListener(plugin: InfinityExpansion2)",
+        "class TranslationsLoadListener(plugin: org.bukkit.plugin.Plugin)",
+    ),
+    "implementation/listeners/VeinMinerListener.kt": (
+        "class VeinMinerListener(plugin: InfinityExpansion2)",
+        "class VeinMinerListener(plugin: org.bukkit.plugin.Plugin)",
+    ),
+    "core/migration/LegacyMigrationService.kt": (
+        "class LegacyMigrationService(private val plugin: InfinityExpansion2)",
+        "class LegacyMigrationService(private val plugin: org.bukkit.plugin.Plugin)",
+    ),
+    "core/services/DebugService.kt": (
+        "class DebugService(private val plugin: InfinityExpansion2)",
+        "class DebugService(private val plugin: org.bukkit.plugin.Plugin)",
+    ),
+    "core/migration/LegacyAddonDoctorBridge.kt": (
+        "fun register(plugin: InfinityExpansion2)",
+        "fun register(plugin: org.bukkit.plugin.Plugin)",
+    ),
+    "core/migration/LegacyMigrationProviderBridge.kt": (
+        "fun register(plugin: InfinityExpansion2)",
+        "fun register(plugin: org.bukkit.plugin.Plugin)",
+    ),
+    "core/migration/LegacyBlockMigrationProviderBridge.kt": (
+        "fun register(plugin: InfinityExpansion2)",
+        "fun register(plugin: org.bukkit.plugin.Plugin)",
+    ),
+}
+DOCTOR_BRIDGES = {
+    "core/migration/LegacyAddonDoctorBridge.kt",
+    "core/migration/LegacyMigrationProviderBridge.kt",
+    "core/migration/LegacyBlockMigrationProviderBridge.kt",
+}
+
+
+def adapt_host_owner(relative, code):
+    if not relative.startswith(IE2_PACKAGE):
+        return code
+    module_path = relative[len(IE2_PACKAGE):]
+    if module_path in HOST_OWNER_CONSTRUCTORS:
+        old, new = HOST_OWNER_CONSTRUCTORS[module_path]
+        code = replace_once(code, old, new)
+    if module_path in DOCTOR_BRIDGES:
+        # Unified compiles with core itself: no dependency on the Bukkit
+        # descriptor name, and no change to service names or provider logic.
+        code = replace_once(
+            code,
+            '        val slimefun = plugin.server.pluginManager.getPlugin("Slimefun") ?: return\n'
+            '        val loader = slimefun.javaClass.classLoader',
+            '        val loader = io.github.thebusybiscuit.slimefun4.implementation.Slimefun::class.java.classLoader',
+        )
+    return code
+
+
 def adapt_runtime_identity(relative, code):
     """Keep historical keys and route resources to IE2, not the shared core."""
+    code = adapt_host_owner(relative, code)
     if relative == IE2_PACKAGE + "utils/bukkitext/NamespacedKeyExt.kt":
         code = replace_once(code, "import net.guizhanss.infinityexpansion2.InfinityExpansion2\n", "")
         code = replace_once(
@@ -154,7 +230,7 @@ def adapt_runtime_identity(relative, code):
         # scheduler may inspect inventory or change flight state on Folia.
         code = replace_once(code, "import java.util.UUID", "import java.util.UUID\nimport java.util.concurrent.ConcurrentHashMap")
         code = replace_once(code, "class InfinityMatrixTask : Runnable {", """class InfinityMatrixTask(
-    private val plugin: org.bukkit.plugin.Plugin = InfinityExpansion2.instance
+    private val plugin: org.bukkit.plugin.Plugin
 ) : Runnable, AutoCloseable {""")
         code = replace_once(code, """    init {
         InfinityExpansion2.scheduler().repeat(20 * 20, this)
