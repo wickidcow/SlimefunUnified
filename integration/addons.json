@@ -337,9 +337,21 @@
       "baseline_source_sha": "ea5777ce58c45c3c3cd4789bd155164ccbb5336b",
       "status": "pending",
       "integrated_source_sha": null,
-      "license_review": "pending",
+      "license_review": "GPLv3 source and SefiLib reviewed; exact pins, full license text, dependency hashes and attribution in licenses/networksexp",
       "runtime_validation": "pending",
-      "notes": null
+      "notes": "375 pinned Java sources compiled on Java 25 against the real shared core/IE2 source output in an isolated child. No server artifact or Networks registration: integration and runtime qualification remain pending. Preserve historical IDs, networks namespaces and plugins/Networks data; see docs/checkpoints/2026-12-02-networks-source.md.",
+      "experimental_source_sha": "9757e25a9e7f63588c7d94813dd02323bf3054d9",
+      "experimental_stage": "source-compile-verified-not-registered",
+      "experimental_compile_evidence": {
+        "kind": "local-source-compilation",
+        "unified_base": "5252930180929aaf6a80f660a60c4ce2fb3e9184",
+        "java_release": 25,
+        "java_sources": 375,
+        "class_files": 531,
+        "compile_receipt_sha256": "fa3709abf9bafd31a7287fdc215692c612bc9d5887d6a8b4d1b01e77c79db80d",
+        "native_registration": false,
+        "artifact_built": false
+      }
     },
     {
       "slug": "relicsofcthonia",

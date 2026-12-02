@@ -15,8 +15,10 @@ class ManifestPinsTest(unittest.TestCase):
         (self.root / "integration").mkdir()
         (self.root / "upstream").mkdir()
         shutil.copy(ROOT / "integration/addons.json", self.root / "integration/addons.json")
-        for name in ("legacy-core.sha", "extraheads.sha", "souljars.sha", "slimytreetaps.sha", "mobdrops.sha", "infinityexpansion2.sha"):
+        for name in ("legacy-core.sha", "extraheads.sha", "souljars.sha", "slimytreetaps.sha", "mobdrops.sha", "infinityexpansion2.sha", "networksexp.sha"):
             shutil.copy(ROOT / "upstream" / name, self.root / "upstream" / name)
+        (self.root / "licenses/networksexp").mkdir(parents=True)
+        shutil.copy(ROOT / "licenses/networksexp/sources.json", self.root / "licenses/networksexp/sources.json")
         evidence = ROOT / "integration/evidence"
         if evidence.is_dir():
             shutil.copytree(evidence, self.root / "integration/evidence")
@@ -99,6 +101,22 @@ class ManifestPinsTest(unittest.TestCase):
     def test_missing_staged_mobdrops_pin_rejected(self):
         (self.root / "upstream/mobdrops.sha").unlink()
         self.assertTrue(any("MobDrops: missing historical entry" in e for e in validate(self.root)))
+
+    def test_networks_compile_pin_mismatch_rejected(self):
+        (self.root / "upstream/networksexp.sha").write_text("a" * 40)
+        self.assertTrue(any("Networks:" in e and "disagree" in e for e in validate(self.root)))
+
+    def test_networks_compile_cannot_claim_integration(self):
+        self.mutate(lambda d: next(a for a in d["addons"] if a["slug"] == "networksexp").update(
+            status="integrated-compile-verified", integrated_source_sha="9757e25a9e7f63588c7d94813dd02323bf3054d9"))
+        self.assertTrue(any("Networks:" in e and "pending" in e for e in validate(self.root)))
+
+    def test_networks_source_review_mismatch_rejected(self):
+        path = self.root / "licenses/networksexp/sources.json"
+        review = json.loads(path.read_text())
+        review["networks"]["commit"] = "b" * 40
+        path.write_text(json.dumps(review))
+        self.assertTrue(any("Networks:" in e and "disagree" in e for e in validate(self.root)))
 
     def test_missing_historical_entry_rejected(self):
         self.mutate(lambda d: d["addons"].pop())
