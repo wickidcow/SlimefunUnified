@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "revision": null,
+  "state": "NOT_RUN",
+  "runtime_qualified": false,
+  "harness_sha256": "d26a56db77d1fb8aad153fceb0073220a1e5f8da42f2778cbb54278f3738c431",
+  "source_pins": {
+    "core": "f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8",
+    "infinityexpansion2": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567"
+  },
+  "helper_sha256": {
+    "native_ie2_smoke.py": "13f5920572dbf1522f499846a7cbdefd2ec336982d73e30e74398b87b26044c4",
+    "native_networks_storage_smoke.py": "9bd3890a51d9ced63acbe143dd4b5069dcc9c3b431b771536b6ea9613b13b6d8",
+    "check_excluded_source.py": "c8e1a4c337a603ef91dca7d3959b85100fa465b37f923f9fde3186c62d52b3f8"
+  },
+  "not_tested": [
+    "Real-player placement/break, manual crafting, Guide and OP bypass",
+    "Saved data migration from historical servers and storage-shell placement",
+    "Other machines, cargo/network routes and multiplayer concurrency",
+    "Crash/forced-timeout, corruption and complete anti-dupe qualification",
+    "Purpur/Folia runs and Folia scheduler safety"
+  ],
+  "boot": null,
+  "restart": null,
+  "java_version": "openjdk version \"25.0.5.1\" 2026-11-17 LTS\nOpenJDK Runtime Environment Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS)\nOpenJDK 64-Bit Server VM Temurin-25.0.5.1+2 (build 25.0.5.1+2-LTS, mixed mode, sharing)",
+  "test_only_probe": {
+    "compiler": "javac 25.0.5.1",
+    "provided_api_lock": {
+      "schema": 1,
+      "minecraft": "26.3",
+      "java": 25,
+      "scope": "Provided APIs for a separate test-only probe. No implementation or dependency JAR is bundled in the observer or Unified.",
+      "files": {
+        "paper-api-26.3.build.273-stable.jar": "11906d2b9252f426c55c95fde27f8b799dd603104e36eca4b2f2162673d9a227",
+        "adventure-api-5.2.0.jar": "7e52fe7190be3e87b3b3f71712cfa12315fcd27109f302a7b440c12f01fae827",
+        "adventure-key-5.2.0.jar": "0184d173200e2eef8fbc791f622d1d58fd459f8930c616b5a4fe79e83eda6c55",
+        "annotations-26.1.0.jar": "ebc7aec252ed0c7d2d04c039d7f00e69f7b86b1f493c741d67b3ef31b986b054",
+        "jsr305-3.0.2.jar": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+        "guava-33.6.0-jre.jar": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3"
+      }
+    },
+    "source_sha256": "259efa905ecf3dc5cfe007a5cfd289f2fe0ac4c5a227e8142e1614e773a5b289",
+    "descriptor_sha256": "d50d27c17acceae09369121d56adc043841a0b2662a1dfaaf902ed31bacdc961",
+    "jar_sha256": "09a6594ead791b4b13ee06586f3f80d9fc77a5bc43d7c6659d15b8d819e5ef1b",
+    "test_only": true,
+    "native_execution": "NOT_RUN",
+    "packaged_implementation_dependencies": []
+  },
+  "probe_compile_status": "PASSED"
+}

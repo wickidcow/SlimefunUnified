@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "actual_revision": "1a5cd060f709a404ddeaec581418eb9e9e5d3d48",
+  "workflow_run_id": 46977466082,
+  "artifact_id": 15658910226,
+  "zip_sha256": "1a6364bcf262f9d0816d064e20ba94a57c12386cf2dcc161744d18cc7bac4032",
+  "unified_sha256": "06a3b7937f1cd0b4788ee1b2c05670d871e3febc7ec0c527693284a63c596b59",
+  "archive_jar_entry": "SlimefunUnified.jar",
+  "artifact_digest_and_extracted_bytes_verified": true,
+  "runtime_qualified": false
+}

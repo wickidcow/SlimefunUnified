@@ -1,0 +1,11 @@
+{
+  "proxy_available": true,
+  "proxy_scheme": "http",
+  "proxy_port": 36965,
+  "credentials_present": false,
+  "proxy_host": "[existing-environment-proxy]",
+  "target": "https://fill.papermc.io/v3/projects/paper/versions/26.3/builds",
+  "state": "CONNECTED",
+  "http_status": 200,
+  "response_bytes": 105162
+}

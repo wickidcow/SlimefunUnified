@@ -1,0 +1,19 @@
+{
+  "id": 15658910226,
+  "name": "SlimefunUnified-EXPERIMENTAL-NOT-PRODUCTION",
+  "size_in_bytes": 16115847,
+  "url": "https://api.github.com/repos/wickidcow/SlimefunUnified/actions/artifacts/15658910226",
+  "archive_download_url": "https://api.github.com/repos/wickidcow/SlimefunUnified/actions/artifacts/15658910226/zip",
+  "expired": false,
+  "created_at": "2026-12-02T21:47:07Z",
+  "expires_at": "2026-12-09T21:47:05Z",
+  "updated_at": "2026-12-02T21:47:07Z",
+  "digest": "sha256:1a6364bcf262f9d0816d064e20ba94a57c12386cf2dcc161744d18cc7bac4032",
+  "workflow_run": {
+    "id": 46977466082,
+    "repository_id": 1447799373,
+    "head_repository_id": 1447799373,
+    "head_branch": "main",
+    "head_sha": "1a5cd060f709a404ddeaec581418eb9e9e5d3d48"
+  }
+}

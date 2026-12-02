@@ -1,0 +1,14 @@
+name: UnifiedIE2StorageProbe
+main: com.wickidcow.slimefununified.testprobe.ie2storage.IE2StorageProbe
+version: '1'
+api-version: '26.3'
+folia-supported: false
+depend: [Slimefun]
+description: Test-only observer for a new isolated IE2 machine/world fixture.
+commands:
+  ie2storageprobe:
+    description: Console-only isolated IE2 storage fixture protocol.
+    permission: unified.testprobe.ie2storage
+permissions:
+  unified.testprobe.ie2storage:
+    default: op
