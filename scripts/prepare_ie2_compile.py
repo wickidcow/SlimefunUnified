@@ -127,6 +127,69 @@ internal object UnifiedAssets {
         }
     }
 }
+
+// Module-owned primary configuration; retain GuizhanLib 0.2.0 ConfigField API (ybw0014).
+internal class UnifiedPrimaryConfig(
+    private val dataFolder: File,
+    build: UnifiedPrimaryConfig.() -> Unit
+) {
+    private val fields = mutableListOf<net.guizhanss.guizhanlib.kt.slimefun.config.ConfigField<*>>()
+    private var config = read()
+
+    init { build(this) }
+
+    private fun read(): YamlConfiguration {
+        UnifiedAssets.installDefault(dataFolder, "config.yml")
+        val loaded = YamlConfiguration().apply { load(File(dataFolder, "config.yml")) }
+
+        // In-memory historical migration before shipped defaults are attached.
+        // Do not rewrite administrator files or discard conflicting explicit settings.
+        val version = loaded.getInt("version", 1)
+        if (version < 2) {
+            move(loaded, "balance.enable-researches", "enable-researches")
+            move(loaded, "balance.singularity-cost-multiplier", "singularity.cost-multiplier")
+            move(loaded, "balance.allow-sf-item-transform", "gear-transformer.allow-sf-items")
+        }
+        if (version < 3 && loaded.isSet("debug") && !loaded.isConfigurationSection("debug")) {
+            val old = loaded.get("debug")
+            require(old is Boolean) { "Invalid historical IE2 debug setting" }
+            loaded.set("debug", null)
+            loaded.set("debug.enabled", old)
+        }
+        if (version < 3) loaded.set("version", 3)
+        val defaults = YamlConfiguration()
+        UnifiedAssets.open("config.yml").bufferedReader(Charsets.UTF_8).use { defaults.load(it) }
+        loaded.setDefaults(defaults)
+        return loaded
+    }
+
+    private fun move(config: YamlConfiguration, from: String, to: String) {
+        if (!config.isSet(from)) return
+        val value = config.get(from)
+        require(!config.isSet(to) || config.get(to) == value) {
+            "Conflicting historical IE2 configuration: $from and $to"
+        }
+        config.set(to, value)
+        config.set(from, null)
+    }
+
+    private fun <T> field(loader: (YamlConfiguration) -> T):
+        net.guizhanss.guizhanlib.kt.slimefun.config.ConfigField<T> =
+        net.guizhanss.guizhanlib.kt.slimefun.config.ConfigField { loader(config) }.also { fields.add(it) }
+
+    fun boolean(path: String, default: Boolean) = field { it.getBoolean(path, default) }
+    fun string(path: String, default: String) = field { it.getString(path) ?: default }
+    fun int(path: String, default: Int, min: Int, max: Int) =
+        field { it.getInt(path, default).coerceIn(min, max) }
+    fun double(path: String, default: Double, min: Double, max: Double) =
+        field { it.getDouble(path, default).coerceIn(min, max) }
+    fun <T> custom(loader: (YamlConfiguration) -> T) = field(loader)
+
+    fun reload() {
+        config = read()
+        fields.forEach { it.reload() }
+    }
+}
 '''
 
 
@@ -310,7 +373,7 @@ def adapt_runtime_identity(relative, code):
                             "import java.util.logging.Level\n"
                             "import net.guizhanss.infinityexpansion2.utils.UnifiedAssets\n")
         code = replace_once(code, "configService = ConfigService(this)",
-                            "configService = ConfigService(this, UnifiedAssets.historicalDataFolder(this))")
+                            "configService = ConfigService(UnifiedAssets.historicalDataFolder(this))")
         # Retain the scheduler handle until the shared-host lifecycle replaces
         # this standalone entry point. Never cancel other modules' tasks.
         code = replace_once(code, "    override fun disable() {\n        // no disable\n    }",
@@ -338,7 +401,24 @@ def adapt_runtime_identity(relative, code):
                             "import net.guizhanss.infinityexpansion2.utils.UnifiedAssets\n"
                             "import java.io.File\n")
         code = replace_once(code, "class ConfigService(plugin: InfinityExpansion2) {",
-                            "class ConfigService(plugin: InfinityExpansion2, private val dataFolder: File) {")
+                            "class ConfigService(private val dataFolder: File) {")
+        for imp in ("net.guizhanss.guizhanlib.kt.slimefun.config.addonConfig",
+                    "net.guizhanss.guizhanlib.kt.slimefun.config.migration.configMigrations"):
+            code = replace_once(code, f"import {imp}\n", "")
+        code = replace_once(code, """    private val configMigrations = configMigrations {
+        add(1, 2) {
+            move("balance.enable-researches", "enable-researches")
+            move("balance.singularity-cost-multiplier", "singularity.cost-multiplier")
+            move("balance.allow-sf-item-transform", "gear-transformer.allow-sf-items")
+        }
+        add(2, 3) {
+            move("debug", "debug.enabled")
+        }
+    }
+
+""", "")
+        code = replace_once(code, 'addonConfig(plugin, "config.yml", configMigrations) {',
+                            'net.guizhanss.infinityexpansion2.utils.UnifiedPrimaryConfig(dataFolder) {')
         for asset in ("mob-simulation.yml", "mob-simulation-modern.yml", "machine-settings.yml"):
             code = replace_once(code, f'Config(plugin, "{asset}")',
                                 f'UnifiedAssets.auxiliaryConfig(dataFolder, "{asset}")')

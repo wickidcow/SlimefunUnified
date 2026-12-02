@@ -197,7 +197,20 @@ dependencies {
     def test_auxiliary_config_uses_explicit_historical_directory(self):
         original = '''import io.github.bakedlibs.dough.config.Config
 import net.guizhanss.infinityexpansion2.InfinityExpansion2
+import net.guizhanss.guizhanlib.kt.slimefun.config.addonConfig
+import net.guizhanss.guizhanlib.kt.slimefun.config.migration.configMigrations
 class ConfigService(plugin: InfinityExpansion2) {
+    private val configMigrations = configMigrations {
+        add(1, 2) {
+            move("balance.enable-researches", "enable-researches")
+            move("balance.singularity-cost-multiplier", "singularity.cost-multiplier")
+            move("balance.allow-sf-item-transform", "gear-transformer.allow-sf-items")
+        }
+        add(2, 3) {
+            move("debug", "debug.enabled")
+        }
+    }
+
     private val config = addonConfig(plugin, "config.yml", configMigrations) {}
     internal val mobSimConfig = Config(plugin, "mob-simulation.yml")
     internal val modernMobSimConfig = Config(plugin, "mob-simulation-modern.yml")
@@ -230,7 +243,10 @@ class ConfigService(plugin: InfinityExpansion2) {
         self.assertEqual(adapted.count("UnifiedAssets.auxiliaryConfig(dataFolder,"), 3)
         self.assertNotIn("plugin.saveResource", adapted)
         self.assertNotIn("plugin.getResource", adapted)
-        self.assertIn('addonConfig(plugin, "config.yml", configMigrations)', adapted)
+        self.assertIn('UnifiedPrimaryConfig(dataFolder)', adapted)
+        self.assertNotIn('addonConfig(', adapted)
+        self.assertNotIn('configMigrations', adapted)
+        self.assertNotIn('plugin: InfinityExpansion2', adapted)
         self.assertIn("if (modernMobSimConfig.configuration.contains(id)) return@forEach", adapted)
         with self.assertRaises(ValueError):
             adapt_runtime_identity(IE2_PACKAGE + "core/services/ConfigService.kt",
@@ -244,6 +260,20 @@ class ConfigService(plugin: InfinityExpansion2) {
         self.assertIn("YamlConfiguration().apply { load(file) }", helper)
         self.assertIn("fileConfig = readConfig(moduleFile)", helper)
         self.assertNotIn("YamlConfiguration.loadConfiguration", helper)
+
+    def test_primary_config_preserves_explicit_migration_values_without_writes(self):
+        stage(self.core, self.addon)
+        helper = (self.core / IE2_PACKAGE / "utils/UnifiedAssets.kt").read_text()
+        primary = helper.split('internal class UnifiedPrimaryConfig(', 1)[1]
+        self.assertIn('load(File(dataFolder, "config.yml"))', primary)
+        self.assertIn('move(loaded, "balance.enable-researches", "enable-researches")', primary)
+        self.assertIn('loaded.set("debug.enabled", old)', primary)
+        self.assertIn('require(!config.isSet(to) || config.get(to) == value)', primary)
+        self.assertLess(primary.index('move(loaded,'), primary.index('loaded.setDefaults(defaults)'))
+        self.assertIn('ConfigField { loader(config) }', primary)
+        self.assertIn('coerceIn(min, max)', primary)
+        self.assertNotIn('.save(', primary)
+        self.assertNotIn('AbstractAddon', primary)
 
     def test_storage_position_uses_shared_dough_type(self):
         storage = self.kt.parent / "implementation/items/storage/StorageUnit.kt"
