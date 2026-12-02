@@ -28,6 +28,10 @@ class ManifestPinsTest(unittest.TestCase):
         (self.root / "licenses/mobdrops").mkdir(parents=True)
         shutil.copy(ROOT / "licenses/mobdrops/sources.json", self.root / "licenses/mobdrops/sources.json")
         shutil.copytree(ROOT / "docs/checkpoints/mobdrops-20261202", self.root / "docs/checkpoints/mobdrops-20261202")
+        shutil.copy(ROOT / "upstream/fastmachines.sha", self.root / "upstream/fastmachines.sha")
+        shutil.copytree(ROOT / "licenses/fastmachines", self.root / "licenses/fastmachines")
+        shutil.copytree(ROOT / "docs/checkpoints/fastmachines-source-compile-2026-12-02",
+                        self.root / "docs/checkpoints/fastmachines-source-compile-2026-12-02")
         evidence = ROOT / "integration/evidence"
         if evidence.is_dir():
             shutil.copytree(evidence, self.root / "integration/evidence")
@@ -335,7 +339,8 @@ class ManifestPinsTest(unittest.TestCase):
         path, _ = self.mobdrops_proof_fixture()
         scripts = self.root / "scripts"
         scripts.mkdir()
-        for name in ("check_manifest_pins.py", "mobdrops_registration_evidence.py"):
+        for name in ("check_manifest_pins.py", "mobdrops_registration_evidence.py",
+                     "fastmachines_compile_evidence.py"):
             shutil.copyfile(ROOT / "scripts" / name, scripts / name)
         commands = (
             [sys.executable, str(scripts / "check_manifest_pins.py")],
@@ -368,6 +373,16 @@ class ManifestPinsTest(unittest.TestCase):
         review["networks"]["commit"] = "b" * 40
         path.write_text(json.dumps(review))
         self.assertTrue(any("Networks:" in e and "disagree" in e for e in validate(self.root)))
+
+    def test_fastmachines_compile_cannot_claim_registration(self):
+        pin = (self.root / "upstream/fastmachines.sha").read_text().strip()
+        self.mutate(lambda d: next(a for a in d["addons"] if a["slug"] == "fastmachines").update(
+            status="integrated-compile-verified", integrated_source_sha=pin))
+        self.assertTrue(any("FastMachines: invalid compiled-source milestone" in e for e in validate(self.root)))
+
+    def test_fastmachines_compile_requires_preserved_receipts(self):
+        (self.root / "docs/checkpoints/fastmachines-source-compile-2026-12-02/compile-receipt.json").unlink()
+        self.assertTrue(any("FastMachines: invalid compiled-source milestone" in e for e in validate(self.root)))
 
     def networks_proof_fixture(self):
         # Synthetic receipt shape is used only inside this temporary test root.

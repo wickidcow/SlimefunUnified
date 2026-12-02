@@ -1,0 +1,2 @@
+# Immutable raw Gradle output; retain its original trailing spaces and digest.
+build.log -text whitespace=-blank-at-eol

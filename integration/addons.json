@@ -135,9 +135,32 @@
       "baseline_source_sha": "695ac4e5a8a0b3dcfc114c97b6a4f43c6254d1b6",
       "status": "pending",
       "integrated_source_sha": null,
-      "license_review": "pending",
+      "license_review": "GPLv3 original license and ybw0014 / AlbionMC credits retained; exact compile-only dependency/API review in licenses/fastmachines",
       "runtime_validation": "pending",
-      "notes": null
+      "notes": "72 pinned Kotlin implementation sources compiled into 133 Java25 classes against actual shared core and IE2 outputs; four unmodified upstream allocation tests passed. No runtime registration or artifact packaging; shared-host lifecycle, policy wiring, native world/restart and anti-dupe/scheduler gates remain pending.",
+      "experimental_source_sha": "695ac4e5a8a0b3dcfc114c97b6a4f43c6254d1b6",
+      "experimental_stage": "source-compile-verified-not-registered",
+      "experimental_compile_evidence": {
+        "kind": "local-source-compilation",
+        "unified_base": "b048eff7851bf044ddd639b62b9c7d2251d9bf0f",
+        "evidence_path": "docs/checkpoints/fastmachines-source-compile-2026-12-02",
+        "java_release": 25,
+        "kotlin_sources": 72,
+        "class_files": 133,
+        "upstream_allocation_tests_passed": 4,
+        "source_receipt_sha256": "76efe7361fa4624480155533e90ad155399fc46c95313d1662290d016f56cd85",
+        "compile_receipt_sha256": "d415a177382a9a8346698019b4b74e93c5fcff8fd8db98ddb5f11ce4f3428922",
+        "compile_api_receipt_sha256": "619d2cb54be035b844fae603da08281119e1d04069fee1445d43be59db4f8e14",
+        "allocation_tests_sha256": "401e8086e5190fbacc95db18c176aebd87b32d8e89bb03645c5cfec1889b0884",
+        "build_log_sha256": "24d43d4d543478fd769eb39ce6b9b8069bf9f313a92f1818dbfa94d1d2d55d1f",
+        "paper_api": {
+          "file": "paper-api-26.3.build.273-stable.jar",
+          "sha256": "11906d2b9252f426c55c95fde27f8b799dd603104e36eca4b2f2162673d9a227"
+        },
+        "native_registration": false,
+        "artifact_built": false,
+        "runtime_qualified": false
+      }
     },
     {
       "slug": "finaltech",

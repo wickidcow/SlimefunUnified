@@ -1,0 +1,1809 @@
+{
+    "schema": 1,
+    "module": "fastmachines",
+    "source_pin": "695ac4e5a8a0b3dcfc114c97b6a4f43c6254d1b6",
+    "source_tree": "c2187aad6368d2f2163b95c9a78374beff4d0bc6",
+    "shared_source_pins": {
+        "core": "f04d8077f496b5cc5e9f76bda4f8d47b5040a7c8",
+        "infinityexpansion2": "5ef7e82dc745f0e27bfc33717ab55e012e9ce567",
+        "java_release": 25,
+        "kotlin_compiler": "2.3.21",
+        "paper_api_selector": "26.3.build.+"
+    },
+    "compile_status": "passed",
+    "runtime_registered": false,
+    "artifact_built": false,
+    "runtime_qualified": false,
+    "java_release": 25,
+    "kotlin_compiler": "2.3.21",
+    "source_receipt_sha256": "76efe7361fa4624480155533e90ad155399fc46c95313d1662290d016f56cd85",
+    "compile_api_receipt_sha256": "619d2cb54be035b844fae603da08281119e1d04069fee1445d43be59db4f8e14",
+    "compile_api_views": [
+        {
+            "file": "InfinityExpansion-bebf0bd0f9.jar",
+            "coordinate": "com.github.SlimefunGuguProject:InfinityExpansion:bebf0bd0f9",
+            "original_sha256": "0151d176d3ea2de30ee02cf7e9b1a92ccc9596b47af9b8b660dc906121dc029e",
+            "derived_sha256": "7de5d2f2b9e4cf78acfd74bb0cc37b35f7e85333c455b0aaa4dabeb20a81569c",
+            "mapped_types": [
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/collections/KeyMap",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/collections/Pair",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/collections/RandomizedSet",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/common/ChatColors",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/common/CommonPatterns",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/items/CustomItemStack",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/items/ItemStackSnapshot",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/items/ItemUtils",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/protection/Interaction",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/protection/ProtectionManager",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/updater/GitHubBuildsUpdater"
+            ],
+            "retained_classes": [
+                "io/github/mooy1/infinityexpansion/InfinityExpansion.class",
+                "io/github/mooy1/infinityexpansion/categories/Groups.class",
+                "io/github/mooy1/infinityexpansion/categories/InfinityGroup$BackEntry.class",
+                "io/github/mooy1/infinityexpansion/categories/InfinityGroup.class",
+                "io/github/mooy1/infinityexpansion/commands/GiveRecipe.class",
+                "io/github/mooy1/infinityexpansion/commands/PrintItem.class",
+                "io/github/mooy1/infinityexpansion/commands/SetData$1.class",
+                "io/github/mooy1/infinityexpansion/commands/SetData.class",
+                "io/github/mooy1/infinityexpansion/commands/UpgradeItem.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/InfinityLib.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/commands/AddonCommand.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/commands/AliasesCommand.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/commands/HelpCommand.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/commands/InfoCommand.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/commands/ParentCommand.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/commands/SubCommand.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/common/CoolDowns.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/common/Events.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/common/PersistentType.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/common/Scheduler.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/common/StackUtils.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/common/StringUtils.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/core/AbstractAddon$1.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/core/AbstractAddon.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/core/AddonConfig.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/core/Environment.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/core/PathBuilder.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/groups/MultiGroup.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/groups/SubGroup.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/machines/AbstractMachineBlock.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/machines/CraftingBlock.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/machines/CraftingBlockRecipe.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/machines/MachineBlock.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/machines/MachineBlockRecipe.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/machines/MachineInput.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/machines/MachineLayout.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/machines/MachineLore.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/machines/MachineRecipeType.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/machines/MenuBlock$1.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/machines/MenuBlock$2.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/machines/MenuBlock$3.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/machines/MenuBlock.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/machines/MenuBlockPreset.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/machines/TickingMenuBlock$1.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/machines/TickingMenuBlock.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/metrics/MetricsBase.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/metrics/bukkit/Metrics.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/metrics/charts/CustomChart.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/metrics/charts/SimplePie.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/metrics/json/JsonObjectBuilder$1.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/metrics/json/JsonObjectBuilder$JsonObject.class",
+                "io/github/mooy1/infinityexpansion/infinitylib/metrics/json/JsonObjectBuilder.class",
+                "io/github/mooy1/infinityexpansion/items/Researches.class",
+                "io/github/mooy1/infinityexpansion/items/SlimefunExtension$1.class",
+                "io/github/mooy1/infinityexpansion/items/SlimefunExtension$2.class",
+                "io/github/mooy1/infinityexpansion/items/SlimefunExtension$3.class",
+                "io/github/mooy1/infinityexpansion/items/SlimefunExtension$4.class",
+                "io/github/mooy1/infinityexpansion/items/SlimefunExtension$5.class",
+                "io/github/mooy1/infinityexpansion/items/SlimefunExtension.class",
+                "io/github/mooy1/infinityexpansion/items/abstracts/AbstractEnergyCrafter.class",
+                "io/github/mooy1/infinityexpansion/items/blocks/AdvancedAnvil.class",
+                "io/github/mooy1/infinityexpansion/items/blocks/Blocks.class",
+                "io/github/mooy1/infinityexpansion/items/blocks/InfinityWorkbench.class",
+                "io/github/mooy1/infinityexpansion/items/blocks/StrainerBase.class",
+                "io/github/mooy1/infinityexpansion/items/gear/Gear.class",
+                "io/github/mooy1/infinityexpansion/items/gear/InfinityArmor.class",
+                "io/github/mooy1/infinityexpansion/items/gear/InfinityBow.class",
+                "io/github/mooy1/infinityexpansion/items/gear/InfinityMatrix.class",
+                "io/github/mooy1/infinityexpansion/items/gear/InfinityTool.class",
+                "io/github/mooy1/infinityexpansion/items/gear/VeinMinerRune.class",
+                "io/github/mooy1/infinityexpansion/items/generators/EnergyGenerator.class",
+                "io/github/mooy1/infinityexpansion/items/generators/GenerationType$1.class",
+                "io/github/mooy1/infinityexpansion/items/generators/GenerationType$2.class",
+                "io/github/mooy1/infinityexpansion/items/generators/GenerationType$3.class",
+                "io/github/mooy1/infinityexpansion/items/generators/GenerationType$4.class",
+                "io/github/mooy1/infinityexpansion/items/generators/GenerationType$5.class",
+                "io/github/mooy1/infinityexpansion/items/generators/GenerationType$6.class",
+                "io/github/mooy1/infinityexpansion/items/generators/GenerationType.class",
+                "io/github/mooy1/infinityexpansion/items/generators/Generators.class",
+                "io/github/mooy1/infinityexpansion/items/generators/InfinityReactor.class",
+                "io/github/mooy1/infinityexpansion/items/machines/GearTransformer.class",
+                "io/github/mooy1/infinityexpansion/items/machines/GeoQuarry.class",
+                "io/github/mooy1/infinityexpansion/items/machines/GrowingMachine.class",
+                "io/github/mooy1/infinityexpansion/items/machines/Machines$RandomizedItemStack.class",
+                "io/github/mooy1/infinityexpansion/items/machines/Machines.class",
+                "io/github/mooy1/infinityexpansion/items/machines/MaterialGenerator.class",
+                "io/github/mooy1/infinityexpansion/items/machines/PoweredBedrock$1.class",
+                "io/github/mooy1/infinityexpansion/items/machines/PoweredBedrock.class",
+                "io/github/mooy1/infinityexpansion/items/machines/ResourceSynthesizer.class",
+                "io/github/mooy1/infinityexpansion/items/machines/SingularityConstructor$Recipe.class",
+                "io/github/mooy1/infinityexpansion/items/machines/SingularityConstructor.class",
+                "io/github/mooy1/infinityexpansion/items/machines/StoneworksFactory$Choice.class",
+                "io/github/mooy1/infinityexpansion/items/machines/StoneworksFactory.class",
+                "io/github/mooy1/infinityexpansion/items/machines/VoidHarvester.class",
+                "io/github/mooy1/infinityexpansion/items/materials/EnderEssence.class",
+                "io/github/mooy1/infinityexpansion/items/materials/Materials.class",
+                "io/github/mooy1/infinityexpansion/items/materials/SimpleMaterial.class",
+                "io/github/mooy1/infinityexpansion/items/materials/Singularity.class",
+                "io/github/mooy1/infinityexpansion/items/materials/Strainer.class",
+                "io/github/mooy1/infinityexpansion/items/mobdata/MobData.class",
+                "io/github/mooy1/infinityexpansion/items/mobdata/MobDataCard.class",
+                "io/github/mooy1/infinityexpansion/items/mobdata/MobDataInfuser.class",
+                "io/github/mooy1/infinityexpansion/items/mobdata/MobDataTier.class",
+                "io/github/mooy1/infinityexpansion/items/mobdata/MobSimulationChamber.class",
+                "io/github/mooy1/infinityexpansion/items/quarries/Oscillator.class",
+                "io/github/mooy1/infinityexpansion/items/quarries/Quarries.class",
+                "io/github/mooy1/infinityexpansion/items/quarries/Quarry.class",
+                "io/github/mooy1/infinityexpansion/items/storage/Storage.class",
+                "io/github/mooy1/infinityexpansion/items/storage/StorageCache.class",
+                "io/github/mooy1/infinityexpansion/items/storage/StorageForge.class",
+                "io/github/mooy1/infinityexpansion/items/storage/StorageSaveFix.class",
+                "io/github/mooy1/infinityexpansion/items/storage/StorageUnit$1.class",
+                "io/github/mooy1/infinityexpansion/items/storage/StorageUnit$2.class",
+                "io/github/mooy1/infinityexpansion/items/storage/StorageUnit.class",
+                "io/github/mooy1/infinityexpansion/utils/Util.class"
+            ],
+            "excluded_entries": [
+                "META-INF/maven/io.github.mooy1/InfinityExpansion/pom.properties",
+                "META-INF/maven/io.github.mooy1/InfinityExpansion/pom.xml",
+                "META-INF/maven/io.github.mooy1/InfinityLib/pom.properties",
+                "META-INF/maven/io.github.mooy1/InfinityLib/pom.xml",
+                "config.yml",
+                "plugin.yml",
+                "wiki.json"
+            ],
+            "usage": "compile only; never packaged or loaded"
+        },
+        {
+            "file": "SlimeFrame-8af2379a01.jar",
+            "coordinate": "com.github.VoperAD:SlimeFrame:8af2379a01",
+            "original_sha256": "733aa65865489caa509cf408fa71399638d7e91e84a41e0fe999db90c1256471",
+            "derived_sha256": "2359e7f1b2102095fa2a5bee73a897a0aa78eec858db9b717864034479284b07",
+            "mapped_types": [
+                "io/github/thebusybiscuit/slimefun4/libraries/commons/lang/Validate",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/blocks/BlockPosition",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/common/CommonPatterns",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/data/persistent/PersistentDataAPI",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/inventory/InvUtils",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/items/CustomItemStack",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/items/ItemUtils",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/protection/Interaction",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/protection/ProtectionManager",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/skins/PlayerHead",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/skins/PlayerSkin",
+                "io/github/thebusybiscuit/slimefun4/libraries/paperlib/PaperLib",
+                "io/github/thebusybiscuit/slimefun4/libraries/paperlib/features/blockstatesnapshot/BlockStateSnapshotResult"
+            ],
+            "retained_classes": [
+                "me/voper/slimeframe/SlimeFrame.class",
+                "me/voper/slimeframe/acf/ACFBrigadierManager.class",
+                "me/voper/slimeframe/acf/ACFBukkitHelpTopic$1.class",
+                "me/voper/slimeframe/acf/ACFBukkitHelpTopic.class",
+                "me/voper/slimeframe/acf/ACFBukkitListener.class",
+                "me/voper/slimeframe/acf/ACFBukkitScheduler.class",
+                "me/voper/slimeframe/acf/ACFBukkitUtil.class",
+                "me/voper/slimeframe/acf/ACFPaperScheduler.class",
+                "me/voper/slimeframe/acf/ACFPatterns.class",
+                "me/voper/slimeframe/acf/ACFUtil$ApplyModifierToNumber.class",
+                "me/voper/slimeframe/acf/ACFUtil.class",
+                "me/voper/slimeframe/acf/AnnotationLookups.class",
+                "me/voper/slimeframe/acf/Annotations.class",
+                "me/voper/slimeframe/acf/BaseCommand.class",
+                "me/voper/slimeframe/acf/BukkitCommandCompletionContext.class",
+                "me/voper/slimeframe/acf/BukkitCommandCompletions.class",
+                "me/voper/slimeframe/acf/BukkitCommandContexts.class",
+                "me/voper/slimeframe/acf/BukkitCommandContexts_1_12.class",
+                "me/voper/slimeframe/acf/BukkitCommandExecutionContext.class",
+                "me/voper/slimeframe/acf/BukkitCommandIssuer.class",
+                "me/voper/slimeframe/acf/BukkitCommandManager.class",
+                "me/voper/slimeframe/acf/BukkitConditionContext.class",
+                "me/voper/slimeframe/acf/BukkitLocales.class",
+                "me/voper/slimeframe/acf/BukkitMessageFormatter.class",
+                "me/voper/slimeframe/acf/BukkitRegisteredCommand.class",
+                "me/voper/slimeframe/acf/BukkitRootCommand.class",
+                "me/voper/slimeframe/acf/CommandCompletionContext.class",
+                "me/voper/slimeframe/acf/CommandCompletionTextLookupException.class",
+                "me/voper/slimeframe/acf/CommandCompletions$AsyncCommandCompletionHandler.class",
+                "me/voper/slimeframe/acf/CommandCompletions$CommandCompletionHandler.class",
+                "me/voper/slimeframe/acf/CommandCompletions$SyncCompletionRequired.class",
+                "me/voper/slimeframe/acf/CommandCompletions.class",
+                "me/voper/slimeframe/acf/CommandConditions$Condition.class",
+                "me/voper/slimeframe/acf/CommandConditions$ParameterCondition.class",
+                "me/voper/slimeframe/acf/CommandConditions.class",
+                "me/voper/slimeframe/acf/CommandContexts.class",
+                "me/voper/slimeframe/acf/CommandExecutionContext.class",
+                "me/voper/slimeframe/acf/CommandHelp.class",
+                "me/voper/slimeframe/acf/CommandHelpFormatter.class",
+                "me/voper/slimeframe/acf/CommandIssuer.class",
+                "me/voper/slimeframe/acf/CommandManager$1.class",
+                "me/voper/slimeframe/acf/CommandManager.class",
+                "me/voper/slimeframe/acf/CommandOperationContext.class",
+                "me/voper/slimeframe/acf/CommandParameter.class",
+                "me/voper/slimeframe/acf/CommandReplacements.class",
+                "me/voper/slimeframe/acf/CommandRouter$CommandRouteResult.class",
+                "me/voper/slimeframe/acf/CommandRouter$RouteSearch.class",
+                "me/voper/slimeframe/acf/CommandRouter.class",
+                "me/voper/slimeframe/acf/ConditionContext.class",
+                "me/voper/slimeframe/acf/ExceptionHandler.class",
+                "me/voper/slimeframe/acf/ForwardingCommand.class",
+                "me/voper/slimeframe/acf/HelpEntry.class",
+                "me/voper/slimeframe/acf/InvalidCommandArgument.class",
+                "me/voper/slimeframe/acf/InvalidCommandContextException.class",
+                "me/voper/slimeframe/acf/IssuerLocaleChangedCallback.class",
+                "me/voper/slimeframe/acf/Locales.class",
+                "me/voper/slimeframe/acf/LogLevel.class",
+                "me/voper/slimeframe/acf/MessageFormatter.class",
+                "me/voper/slimeframe/acf/MessageKeys.class",
+                "me/voper/slimeframe/acf/MessageType.class",
+                "me/voper/slimeframe/acf/MinecraftMessageKeys.class",
+                "me/voper/slimeframe/acf/PaperAsyncTabCompleteHandler.class",
+                "me/voper/slimeframe/acf/PaperBrigadierManager.class",
+                "me/voper/slimeframe/acf/PaperCommandCompletions.class",
+                "me/voper/slimeframe/acf/PaperCommandContexts.class",
+                "me/voper/slimeframe/acf/PaperCommandManager.class",
+                "me/voper/slimeframe/acf/ProxyCommandMap.class",
+                "me/voper/slimeframe/acf/RegisteredCommand.class",
+                "me/voper/slimeframe/acf/RootCommand.class",
+                "me/voper/slimeframe/acf/ShowCommandHelp.class",
+                "me/voper/slimeframe/acf/UnresolvedDependencyException.class",
+                "me/voper/slimeframe/acf/UnstableAPI.class",
+                "me/voper/slimeframe/acf/annotation/CatchAll.class",
+                "me/voper/slimeframe/acf/annotation/CatchUnknown.class",
+                "me/voper/slimeframe/acf/annotation/CommandAlias.class",
+                "me/voper/slimeframe/acf/annotation/CommandCompletion.class",
+                "me/voper/slimeframe/acf/annotation/CommandPermission.class",
+                "me/voper/slimeframe/acf/annotation/Conditions.class",
+                "me/voper/slimeframe/acf/annotation/Default.class",
+                "me/voper/slimeframe/acf/annotation/Dependency.class",
+                "me/voper/slimeframe/acf/annotation/Description.class",
+                "me/voper/slimeframe/acf/annotation/Flags.class",
+                "me/voper/slimeframe/acf/annotation/HelpCommand.class",
+                "me/voper/slimeframe/acf/annotation/HelpSearchTags.class",
+                "me/voper/slimeframe/acf/annotation/Name.class",
+                "me/voper/slimeframe/acf/annotation/Optional.class",
+                "me/voper/slimeframe/acf/annotation/PreCommand.class",
+                "me/voper/slimeframe/acf/annotation/Private.class",
+                "me/voper/slimeframe/acf/annotation/Single.class",
+                "me/voper/slimeframe/acf/annotation/Split.class",
+                "me/voper/slimeframe/acf/annotation/Subcommand.class",
+                "me/voper/slimeframe/acf/annotation/Syntax.class",
+                "me/voper/slimeframe/acf/annotation/UnknownHandler.class",
+                "me/voper/slimeframe/acf/annotation/Values.class",
+                "me/voper/slimeframe/acf/apachecommonslang/ApacheCommonsExceptionUtil$Nestable.class",
+                "me/voper/slimeframe/acf/apachecommonslang/ApacheCommonsExceptionUtil.class",
+                "me/voper/slimeframe/acf/apachecommonslang/ApacheCommonsLangUtil.class",
+                "me/voper/slimeframe/acf/bukkit/contexts/OnlinePlayer.class",
+                "me/voper/slimeframe/acf/contexts/ContextResolver.class",
+                "me/voper/slimeframe/acf/contexts/IssuerAwareContextResolver.class",
+                "me/voper/slimeframe/acf/contexts/IssuerOnlyContextResolver.class",
+                "me/voper/slimeframe/acf/contexts/OnlinePlayer.class",
+                "me/voper/slimeframe/acf/contexts/OptionalContextResolver.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/EntryLoader.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpirationListener.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpirationPolicy.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringEntryLoader.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$1.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$2.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$3.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$4.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$5.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$6.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$Builder.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$EntryLinkedHashMap$AbstractHashIterator.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$EntryLinkedHashMap$EntryIterator.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$EntryLinkedHashMap$KeyIterator.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$EntryLinkedHashMap$ValueIterator.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$EntryLinkedHashMap.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$EntryMap.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$EntryTreeHashMap$AbstractHashIterator.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$EntryTreeHashMap$EntryIterator.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$EntryTreeHashMap$ExpiringEntryIterator.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$EntryTreeHashMap$KeyIterator.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$EntryTreeHashMap$ValueIterator.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$EntryTreeHashMap.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap$ExpiringEntry.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringMap.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/ExpiringValue.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/internal/Assert.class",
+                "me/voper/slimeframe/acf/lib/expiringmap/internal/NamedThreadFactory.class",
+                "me/voper/slimeframe/acf/lib/timings/EmptyTiming.class",
+                "me/voper/slimeframe/acf/lib/timings/MCTiming.class",
+                "me/voper/slimeframe/acf/lib/timings/Minecraft18Timing.class",
+                "me/voper/slimeframe/acf/lib/timings/MinecraftTiming.class",
+                "me/voper/slimeframe/acf/lib/timings/SpigotTiming.class",
+                "me/voper/slimeframe/acf/lib/timings/TimingManager.class",
+                "me/voper/slimeframe/acf/lib/timings/TimingType$1.class",
+                "me/voper/slimeframe/acf/lib/timings/TimingType$2.class",
+                "me/voper/slimeframe/acf/lib/timings/TimingType$3.class",
+                "me/voper/slimeframe/acf/lib/timings/TimingType.class",
+                "me/voper/slimeframe/acf/lib/util/DelegatingMap.class",
+                "me/voper/slimeframe/acf/lib/util/Table$1.class",
+                "me/voper/slimeframe/acf/lib/util/Table$2.class",
+                "me/voper/slimeframe/acf/lib/util/Table$Entry.class",
+                "me/voper/slimeframe/acf/lib/util/Table$Node.class",
+                "me/voper/slimeframe/acf/lib/util/Table$TableConsumer.class",
+                "me/voper/slimeframe/acf/lib/util/Table$TableFunction.class",
+                "me/voper/slimeframe/acf/lib/util/Table$TablePredicate.class",
+                "me/voper/slimeframe/acf/lib/util/Table.class",
+                "me/voper/slimeframe/bstats/MetricsBase.class",
+                "me/voper/slimeframe/bstats/bukkit/Metrics.class",
+                "me/voper/slimeframe/bstats/charts/CustomChart.class",
+                "me/voper/slimeframe/bstats/json/JsonObjectBuilder$1.class",
+                "me/voper/slimeframe/bstats/json/JsonObjectBuilder$JsonObject.class",
+                "me/voper/slimeframe/bstats/json/JsonObjectBuilder.class",
+                "me/voper/slimeframe/core/attributes/AdvancedMobDrop.class",
+                "me/voper/slimeframe/core/attributes/FreezingItem.class",
+                "me/voper/slimeframe/core/attributes/FreezingProtection.class",
+                "me/voper/slimeframe/core/commands/Commands.class",
+                "me/voper/slimeframe/core/datatypes/MerchantRecipeListDataType$CustomObjectInputStream.class",
+                "me/voper/slimeframe/core/datatypes/MerchantRecipeListDataType$SerializableMerchantRecipe.class",
+                "me/voper/slimeframe/core/datatypes/MerchantRecipeListDataType$SerializableSlimefunItemStack.class",
+                "me/voper/slimeframe/core/datatypes/MerchantRecipeListDataType.class",
+                "me/voper/slimeframe/core/managers/CommandsManager.class",
+                "me/voper/slimeframe/core/managers/RelicInventoryManager.class",
+                "me/voper/slimeframe/core/managers/SettingsManager$ConfigField.class",
+                "me/voper/slimeframe/core/managers/SettingsManager.class",
+                "me/voper/slimeframe/core/managers/SupportedPluginManager.class",
+                "me/voper/slimeframe/customblockdata/BlockDataListener$Utils.class",
+                "me/voper/slimeframe/customblockdata/BlockDataListener.class",
+                "me/voper/slimeframe/customblockdata/CustomBlockData$DataType$1.class",
+                "me/voper/slimeframe/customblockdata/CustomBlockData$DataType.class",
+                "me/voper/slimeframe/customblockdata/CustomBlockData$PaperOnly.class",
+                "me/voper/slimeframe/customblockdata/CustomBlockData.class",
+                "me/voper/slimeframe/customblockdata/events/CustomBlockDataEvent$Reason.class",
+                "me/voper/slimeframe/customblockdata/events/CustomBlockDataEvent.class",
+                "me/voper/slimeframe/customblockdata/events/CustomBlockDataMoveEvent.class",
+                "me/voper/slimeframe/customblockdata/events/CustomBlockDataRemoveEvent.class",
+                "me/voper/slimeframe/implementation/SFrameItems.class",
+                "me/voper/slimeframe/implementation/SFrameStacks$1.class",
+                "me/voper/slimeframe/implementation/SFrameStacks.class",
+                "me/voper/slimeframe/implementation/SFrameTheme.class",
+                "me/voper/slimeframe/implementation/groups/ChildGroup.class",
+                "me/voper/slimeframe/implementation/groups/Groups.class",
+                "me/voper/slimeframe/implementation/groups/MasterGroup.class",
+                "me/voper/slimeframe/implementation/groups/TutorialsGroup.class",
+                "me/voper/slimeframe/implementation/items/abstracts/AbstractContainer$1.class",
+                "me/voper/slimeframe/implementation/items/abstracts/AbstractContainer$2.class",
+                "me/voper/slimeframe/implementation/items/abstracts/AbstractContainer$3.class",
+                "me/voper/slimeframe/implementation/items/abstracts/AbstractContainer$4.class",
+                "me/voper/slimeframe/implementation/items/abstracts/AbstractContainer.class",
+                "me/voper/slimeframe/implementation/items/abstracts/AbstractEnergyGenerator.class",
+                "me/voper/slimeframe/implementation/items/abstracts/AbstractMachine.class",
+                "me/voper/slimeframe/implementation/items/abstracts/AbstractProcessorMachine.class",
+                "me/voper/slimeframe/implementation/items/abstracts/AbstractSelectorMachine.class",
+                "me/voper/slimeframe/implementation/items/abstracts/AbstractTickingContainer$1.class",
+                "me/voper/slimeframe/implementation/items/abstracts/AbstractTickingContainer.class",
+                "me/voper/slimeframe/implementation/items/components/Component.class",
+                "me/voper/slimeframe/implementation/items/components/PrimeComponents.class",
+                "me/voper/slimeframe/implementation/items/components/UtilsComponents.class",
+                "me/voper/slimeframe/implementation/items/gear/CryogenicArmorPiece.class",
+                "me/voper/slimeframe/implementation/items/generators/CumulativeGenerator.class",
+                "me/voper/slimeframe/implementation/items/machines/ArtificialMangrove.class",
+                "me/voper/slimeframe/implementation/items/machines/AutoTrader.class",
+                "me/voper/slimeframe/implementation/items/machines/BasaltGenerator.class",
+                "me/voper/slimeframe/implementation/items/machines/ChunkEater$Mode.class",
+                "me/voper/slimeframe/implementation/items/machines/ChunkEater.class",
+                "me/voper/slimeframe/implementation/items/machines/ConcreteGenerator.class",
+                "me/voper/slimeframe/implementation/items/machines/CryoticExtractor.class",
+                "me/voper/slimeframe/implementation/items/machines/DustGenerator.class",
+                "me/voper/slimeframe/implementation/items/machines/FlowerGenerator.class",
+                "me/voper/slimeframe/implementation/items/machines/GlassGenerator.class",
+                "me/voper/slimeframe/implementation/items/machines/MachineDesign.class",
+                "me/voper/slimeframe/implementation/items/machines/Putrifier.class",
+                "me/voper/slimeframe/implementation/items/machines/Recycler.class",
+                "me/voper/slimeframe/implementation/items/machines/SulfateProducer.class",
+                "me/voper/slimeframe/implementation/items/machines/TelluriumFragmentsSynthesizer.class",
+                "me/voper/slimeframe/implementation/items/machines/TerracottaGenerator.class",
+                "me/voper/slimeframe/implementation/items/machines/ThermiaExtractor.class",
+                "me/voper/slimeframe/implementation/items/machines/TreePeeler.class",
+                "me/voper/slimeframe/implementation/items/machines/WoolGenerator.class",
+                "me/voper/slimeframe/implementation/items/multiblocks/Foundry.class",
+                "me/voper/slimeframe/implementation/items/relics/Relic$1.class",
+                "me/voper/slimeframe/implementation/items/relics/Relic$2.class",
+                "me/voper/slimeframe/implementation/items/relics/Relic$Era.class",
+                "me/voper/slimeframe/implementation/items/relics/Relic$Refinement.class",
+                "me/voper/slimeframe/implementation/items/relics/Relic.class",
+                "me/voper/slimeframe/implementation/items/relics/RelicInventory$1.class",
+                "me/voper/slimeframe/implementation/items/relics/RelicInventory.class",
+                "me/voper/slimeframe/implementation/items/relics/RelicItemStack$1.class",
+                "me/voper/slimeframe/implementation/items/relics/RelicItemStack.class",
+                "me/voper/slimeframe/implementation/items/resources/CoolantCanister.class",
+                "me/voper/slimeframe/implementation/items/resources/Cryotic.class",
+                "me/voper/slimeframe/implementation/items/resources/MobDropItem.class",
+                "me/voper/slimeframe/implementation/items/resources/Resource.class",
+                "me/voper/slimeframe/implementation/items/resources/SpecialOre$Rarity.class",
+                "me/voper/slimeframe/implementation/items/resources/SpecialOre.class",
+                "me/voper/slimeframe/implementation/items/tools/EnergyCentral.class",
+                "me/voper/slimeframe/implementation/items/tools/InputConfigurator.class",
+                "me/voper/slimeframe/implementation/items/tools/ItemProjector$1.class",
+                "me/voper/slimeframe/implementation/items/tools/ItemProjector.class",
+                "me/voper/slimeframe/implementation/items/tools/MerchantSoulContract.class",
+                "me/voper/slimeframe/implementation/items/tools/NosamPick.class",
+                "me/voper/slimeframe/implementation/items/tools/OrokinWand.class",
+                "me/voper/slimeframe/implementation/items/tools/SelectorConfigurator.class",
+                "me/voper/slimeframe/implementation/listeners/AdvancedMobDropListener.class",
+                "me/voper/slimeframe/implementation/listeners/BlockPlaceListener.class",
+                "me/voper/slimeframe/implementation/listeners/CoolantRaknoidsListener.class",
+                "me/voper/slimeframe/implementation/listeners/RelicInventoryListener.class",
+                "me/voper/slimeframe/implementation/listeners/RelicsListener.class",
+                "me/voper/slimeframe/implementation/listeners/VillagerTradeListener.class",
+                "me/voper/slimeframe/implementation/listeners/WarnOperatorsListener.class",
+                "me/voper/slimeframe/implementation/researches/Researches.class",
+                "me/voper/slimeframe/implementation/tasks/ArmorMonitorTask.class",
+                "me/voper/slimeframe/implementation/tasks/CoolantRaknoidsTask.class",
+                "me/voper/slimeframe/locales/LanguageTable.class",
+                "me/voper/slimeframe/locales/LocaleManager.class",
+                "me/voper/slimeframe/locales/MessageKey.class",
+                "me/voper/slimeframe/locales/MessageKeyProvider.class",
+                "me/voper/slimeframe/locales/UTF8Control.class",
+                "me/voper/slimeframe/morepersistentdatatypes/DataType$Utils.class",
+                "me/voper/slimeframe/morepersistentdatatypes/DataType.class",
+                "me/voper/slimeframe/morepersistentdatatypes/datatypes/BlockDataArrayDataType.class",
+                "me/voper/slimeframe/morepersistentdatatypes/datatypes/BooleanArrayDataType.class",
+                "me/voper/slimeframe/morepersistentdatatypes/datatypes/CharArrayDataType.class",
+                "me/voper/slimeframe/morepersistentdatatypes/datatypes/DoubleArrayDataType.class",
+                "me/voper/slimeframe/morepersistentdatatypes/datatypes/FileConfigurationDataType.class",
+                "me/voper/slimeframe/morepersistentdatatypes/datatypes/FloatArrayDataType.class",
+                "me/voper/slimeframe/morepersistentdatatypes/datatypes/GenericDataType.class",
+                "me/voper/slimeframe/morepersistentdatatypes/datatypes/ShortArrayDataType.class",
+                "me/voper/slimeframe/morepersistentdatatypes/datatypes/StringArrayDataType.class",
+                "me/voper/slimeframe/morepersistentdatatypes/datatypes/UuidDataType.class",
+                "me/voper/slimeframe/morepersistentdatatypes/datatypes/collections/ArrayDataType.class",
+                "me/voper/slimeframe/morepersistentdatatypes/datatypes/collections/CollectionDataType.class",
+                "me/voper/slimeframe/morepersistentdatatypes/datatypes/collections/MapDataType$Builder.class",
+                "me/voper/slimeframe/morepersistentdatatypes/datatypes/collections/MapDataType.class",
+                "me/voper/slimeframe/morepersistentdatatypes/datatypes/serializable/ConfigurationSerializableArrayDataType.class",
+                "me/voper/slimeframe/morepersistentdatatypes/datatypes/serializable/ConfigurationSerializableDataType$SerializationType.class",
+                "me/voper/slimeframe/morepersistentdatatypes/datatypes/serializable/ConfigurationSerializableDataType.class",
+                "me/voper/slimeframe/utils/ArmorStandUtils.class",
+                "me/voper/slimeframe/utils/AutoUpdater$Release.class",
+                "me/voper/slimeframe/utils/AutoUpdater.class",
+                "me/voper/slimeframe/utils/ChatUtils.class",
+                "me/voper/slimeframe/utils/Colors.class",
+                "me/voper/slimeframe/utils/Cuboid.class",
+                "me/voper/slimeframe/utils/HeadTextures.class",
+                "me/voper/slimeframe/utils/Keys.class",
+                "me/voper/slimeframe/utils/Lore.class",
+                "me/voper/slimeframe/utils/MachineUtils.class",
+                "me/voper/slimeframe/utils/RandomItemStacks.class",
+                "me/voper/slimeframe/utils/Utils.class",
+                "me/voper/slimeframe/xseries/XMaterial$Data.class",
+                "me/voper/slimeframe/xseries/XMaterial.class"
+            ],
+            "excluded_entries": [
+                "META-INF/maven/co.aikar/acf-brigadier/pom.properties",
+                "META-INF/maven/co.aikar/acf-brigadier/pom.xml",
+                "META-INF/maven/co.aikar/acf-bukkit/pom.properties",
+                "META-INF/maven/co.aikar/acf-bukkit/pom.xml",
+                "META-INF/maven/co.aikar/acf-core/pom.properties",
+                "META-INF/maven/co.aikar/acf-core/pom.xml",
+                "META-INF/maven/co.aikar/acf-paper/pom.properties",
+                "META-INF/maven/co.aikar/acf-paper/pom.xml",
+                "META-INF/maven/co.aikar/locales/pom.properties",
+                "META-INF/maven/co.aikar/locales/pom.xml",
+                "META-INF/maven/co.aikar/minecraft-timings/pom.properties",
+                "META-INF/maven/co.aikar/minecraft-timings/pom.xml",
+                "META-INF/maven/com.github.cryptomorin/XSeries/pom.properties",
+                "META-INF/maven/com.github.cryptomorin/XSeries/pom.xml",
+                "META-INF/maven/com.jeff_media/CustomBlockData/pom.properties",
+                "META-INF/maven/com.jeff_media/CustomBlockData/pom.xml",
+                "META-INF/maven/com.jeff_media/MorePersistentDataTypes/pom.properties",
+                "META-INF/maven/com.jeff_media/MorePersistentDataTypes/pom.xml",
+                "META-INF/maven/me.voper/SlimeFrame/pom.properties",
+                "META-INF/maven/me.voper/SlimeFrame/pom.xml",
+                "META-INF/maven/net.jodah/expiringmap/pom.properties",
+                "META-INF/maven/net.jodah/expiringmap/pom.xml",
+                "META-INF/maven/org.apache.commons/commons-lang3/pom.properties",
+                "META-INF/maven/org.apache.commons/commons-lang3/pom.xml",
+                "META-INF/maven/org.apache.commons/commons-math3/pom.properties",
+                "META-INF/maven/org.apache.commons/commons-math3/pom.xml",
+                "META-INF/maven/org.apache.maven/maven-artifact/pom.properties",
+                "META-INF/maven/org.apache.maven/maven-artifact/pom.xml",
+                "META-INF/maven/org.codehaus.plexus/plexus-utils/pom.properties",
+                "META-INF/maven/org.codehaus.plexus/plexus-utils/pom.xml",
+                "META-INF/versions/9/module-info.class",
+                "acf-core_bg.properties",
+                "acf-core_cs.properties",
+                "acf-core_de.properties",
+                "acf-core_en.properties",
+                "acf-core_es.properties",
+                "acf-core_fr.properties",
+                "acf-core_hu.properties",
+                "acf-core_it.properties",
+                "acf-core_ja.properties",
+                "acf-core_ko.properties",
+                "acf-core_nb.properties",
+                "acf-core_nl.properties",
+                "acf-core_nn.properties",
+                "acf-core_pl.properties",
+                "acf-core_pt.properties",
+                "acf-core_ru.properties",
+                "acf-core_sv.properties",
+                "acf-core_tr.properties",
+                "acf-core_zh.properties",
+                "acf-core_zh_CN.properties",
+                "acf-core_zh_TW.properties",
+                "acf-minecraft_bg.properties",
+                "acf-minecraft_cs.properties",
+                "acf-minecraft_de.properties",
+                "acf-minecraft_en.properties",
+                "acf-minecraft_es.properties",
+                "acf-minecraft_fr.properties",
+                "acf-minecraft_hu.properties",
+                "acf-minecraft_it.properties",
+                "acf-minecraft_ja.properties",
+                "acf-minecraft_ko.properties",
+                "acf-minecraft_nb.properties",
+                "acf-minecraft_nl.properties",
+                "acf-minecraft_nn.properties",
+                "acf-minecraft_pl.properties",
+                "acf-minecraft_pt.properties",
+                "acf-minecraft_ru.properties",
+                "acf-minecraft_sv.properties",
+                "acf-minecraft_tr.properties",
+                "acf-minecraft_zh.properties",
+                "acf-minecraft_zh_CN.properties",
+                "acf-minecraft_zh_TW.properties",
+                "assets/org/apache/commons/math3/exception/util/LocalizedFormats_fr.properties",
+                "assets/org/apache/commons/math3/random/new-joe-kuo-6.1000",
+                "config.yml",
+                "org/apache/commons/math3/Field.class",
+                "org/apache/commons/math3/FieldElement.class",
+                "org/apache/commons/math3/RealFieldElement.class",
+                "org/apache/commons/math3/analysis/UnivariateFunction.class",
+                "org/apache/commons/math3/analysis/solvers/AbstractUnivariateSolver.class",
+                "org/apache/commons/math3/analysis/solvers/AllowedSolution.class",
+                "org/apache/commons/math3/analysis/solvers/BaseAbstractUnivariateSolver.class",
+                "org/apache/commons/math3/analysis/solvers/BaseUnivariateSolver.class",
+                "org/apache/commons/math3/analysis/solvers/BracketedUnivariateSolver.class",
+                "org/apache/commons/math3/analysis/solvers/BrentSolver.class",
+                "org/apache/commons/math3/analysis/solvers/UnivariateSolver.class",
+                "org/apache/commons/math3/analysis/solvers/UnivariateSolverUtils.class",
+                "org/apache/commons/math3/distribution/AbstractIntegerDistribution.class",
+                "org/apache/commons/math3/distribution/AbstractRealDistribution$1.class",
+                "org/apache/commons/math3/distribution/AbstractRealDistribution.class",
+                "org/apache/commons/math3/distribution/BetaDistribution$ChengBetaSampler.class",
+                "org/apache/commons/math3/distribution/BetaDistribution.class",
+                "org/apache/commons/math3/distribution/BinomialDistribution.class",
+                "org/apache/commons/math3/distribution/CauchyDistribution.class",
+                "org/apache/commons/math3/distribution/ChiSquaredDistribution.class",
+                "org/apache/commons/math3/distribution/EnumeratedDistribution.class",
+                "org/apache/commons/math3/distribution/ExponentialDistribution.class",
+                "org/apache/commons/math3/distribution/FDistribution.class",
+                "org/apache/commons/math3/distribution/GammaDistribution.class",
+                "org/apache/commons/math3/distribution/HypergeometricDistribution.class",
+                "org/apache/commons/math3/distribution/IntegerDistribution.class",
+                "org/apache/commons/math3/distribution/NormalDistribution.class",
+                "org/apache/commons/math3/distribution/PascalDistribution.class",
+                "org/apache/commons/math3/distribution/PoissonDistribution.class",
+                "org/apache/commons/math3/distribution/RealDistribution.class",
+                "org/apache/commons/math3/distribution/SaddlePointExpansion.class",
+                "org/apache/commons/math3/distribution/TDistribution.class",
+                "org/apache/commons/math3/distribution/UniformIntegerDistribution.class",
+                "org/apache/commons/math3/distribution/WeibullDistribution.class",
+                "org/apache/commons/math3/distribution/ZipfDistribution$ZipfRejectionInversionSampler.class",
+                "org/apache/commons/math3/distribution/ZipfDistribution.class",
+                "org/apache/commons/math3/exception/ConvergenceException.class",
+                "org/apache/commons/math3/exception/DimensionMismatchException.class",
+                "org/apache/commons/math3/exception/MathArithmeticException.class",
+                "org/apache/commons/math3/exception/MathIllegalArgumentException.class",
+                "org/apache/commons/math3/exception/MathIllegalNumberException.class",
+                "org/apache/commons/math3/exception/MathIllegalStateException.class",
+                "org/apache/commons/math3/exception/MathInternalError.class",
+                "org/apache/commons/math3/exception/MathUnsupportedOperationException.class",
+                "org/apache/commons/math3/exception/MaxCountExceededException.class",
+                "org/apache/commons/math3/exception/NoBracketingException.class",
+                "org/apache/commons/math3/exception/NoDataException.class",
+                "org/apache/commons/math3/exception/NonMonotonicSequenceException.class",
+                "org/apache/commons/math3/exception/NotANumberException.class",
+                "org/apache/commons/math3/exception/NotFiniteNumberException.class",
+                "org/apache/commons/math3/exception/NotPositiveException.class",
+                "org/apache/commons/math3/exception/NotStrictlyPositiveException.class",
+                "org/apache/commons/math3/exception/NullArgumentException.class",
+                "org/apache/commons/math3/exception/NumberIsTooLargeException.class",
+                "org/apache/commons/math3/exception/NumberIsTooSmallException.class",
+                "org/apache/commons/math3/exception/OutOfRangeException.class",
+                "org/apache/commons/math3/exception/TooManyEvaluationsException.class",
+                "org/apache/commons/math3/exception/ZeroException.class",
+                "org/apache/commons/math3/exception/util/ArgUtils.class",
+                "org/apache/commons/math3/exception/util/ExceptionContext.class",
+                "org/apache/commons/math3/exception/util/ExceptionContextProvider.class",
+                "org/apache/commons/math3/exception/util/Localizable.class",
+                "org/apache/commons/math3/exception/util/LocalizedFormats.class",
+                "org/apache/commons/math3/random/AbstractWell.class",
+                "org/apache/commons/math3/random/BitsStreamGenerator.class",
+                "org/apache/commons/math3/random/RandomData.class",
+                "org/apache/commons/math3/random/RandomDataGenerator.class",
+                "org/apache/commons/math3/random/RandomDataImpl.class",
+                "org/apache/commons/math3/random/RandomGenerator.class",
+                "org/apache/commons/math3/random/RandomGeneratorFactory$1.class",
+                "org/apache/commons/math3/random/RandomGeneratorFactory.class",
+                "org/apache/commons/math3/random/Well19937c.class",
+                "org/apache/commons/math3/special/Beta$1.class",
+                "org/apache/commons/math3/special/Beta.class",
+                "org/apache/commons/math3/special/Erf.class",
+                "org/apache/commons/math3/special/Gamma$1.class",
+                "org/apache/commons/math3/special/Gamma.class",
+                "org/apache/commons/math3/util/ArithmeticUtils.class",
+                "org/apache/commons/math3/util/Combinations$1.class",
+                "org/apache/commons/math3/util/Combinations$IterationOrder.class",
+                "org/apache/commons/math3/util/Combinations$LexicographicComparator.class",
+                "org/apache/commons/math3/util/Combinations$LexicographicIterator.class",
+                "org/apache/commons/math3/util/Combinations$SingletonIterator.class",
+                "org/apache/commons/math3/util/Combinations.class",
+                "org/apache/commons/math3/util/CombinatoricsUtils.class",
+                "org/apache/commons/math3/util/ContinuedFraction.class",
+                "org/apache/commons/math3/util/DoubleArray.class",
+                "org/apache/commons/math3/util/FastMath$CodyWaite.class",
+                "org/apache/commons/math3/util/FastMath$ExpFracTable.class",
+                "org/apache/commons/math3/util/FastMath$ExpIntTable.class",
+                "org/apache/commons/math3/util/FastMath$Split.class",
+                "org/apache/commons/math3/util/FastMath$lnMant.class",
+                "org/apache/commons/math3/util/FastMath.class",
+                "org/apache/commons/math3/util/FastMathCalc.class",
+                "org/apache/commons/math3/util/FastMathLiteralArrays.class",
+                "org/apache/commons/math3/util/IntegerSequence$Incrementor$1.class",
+                "org/apache/commons/math3/util/IntegerSequence$Incrementor$MaxCountExceededCallback.class",
+                "org/apache/commons/math3/util/IntegerSequence$Incrementor.class",
+                "org/apache/commons/math3/util/IntegerSequence$Range.class",
+                "org/apache/commons/math3/util/IntegerSequence.class",
+                "org/apache/commons/math3/util/MathArrays$1.class",
+                "org/apache/commons/math3/util/MathArrays$2.class",
+                "org/apache/commons/math3/util/MathArrays$3.class",
+                "org/apache/commons/math3/util/MathArrays$Function.class",
+                "org/apache/commons/math3/util/MathArrays$OrderDirection.class",
+                "org/apache/commons/math3/util/MathArrays$PairDoubleInteger.class",
+                "org/apache/commons/math3/util/MathArrays$Position.class",
+                "org/apache/commons/math3/util/MathArrays.class",
+                "org/apache/commons/math3/util/MathUtils.class",
+                "org/apache/commons/math3/util/Pair.class",
+                "org/apache/commons/math3/util/Precision.class",
+                "org/apache/commons/math3/util/ResizableDoubleArray$1.class",
+                "org/apache/commons/math3/util/ResizableDoubleArray$ExpansionMode.class",
+                "org/apache/commons/math3/util/ResizableDoubleArray.class",
+                "org/apache/maven/artifact/versioning/ComparableVersion$1.class",
+                "org/apache/maven/artifact/versioning/ComparableVersion$BigIntegerItem.class",
+                "org/apache/maven/artifact/versioning/ComparableVersion$IntItem.class",
+                "org/apache/maven/artifact/versioning/ComparableVersion$Item.class",
+                "org/apache/maven/artifact/versioning/ComparableVersion$ListItem.class",
+                "org/apache/maven/artifact/versioning/ComparableVersion$LongItem.class",
+                "org/apache/maven/artifact/versioning/ComparableVersion$StringItem.class",
+                "org/apache/maven/artifact/versioning/ComparableVersion.class",
+                "org/jetbrains/annotations/Contract.class",
+                "org/jetbrains/annotations/NonNls.class",
+                "org/jetbrains/annotations/NotNull.class",
+                "org/jetbrains/annotations/Nullable.class",
+                "plugin.yml"
+            ],
+            "usage": "compile only; never packaged or loaded"
+        },
+        {
+            "file": "SlimefunTranslation-e03b01a7b7.jar",
+            "coordinate": "net.guizhanss:SlimefunTranslation:e03b01a7b7",
+            "original_sha256": "521d3c3dceb4e85bfc558594d6269bce0368506bb43d13f875ead4e41d01f856",
+            "derived_sha256": "93601cefcb13f83303ea92acd8ce8b37aefb7e125657e39e7522f4de20658364",
+            "mapped_types": [
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/collections/Pair",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/common/CommonPatterns",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/data/persistent/PersistentDataAPI",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/items/CustomItemStack",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/items/ItemMetaSnapshot",
+                "io/github/thebusybiscuit/slimefun4/libraries/dough/updater/BlobBuildUpdater",
+                "io/github/thebusybiscuit/slimefun4/libraries/paperlib/PaperLib"
+            ],
+            "retained_classes": [
+                "net/guizhanss/slimefuntranslation/SlimefunTranslation.class",
+                "net/guizhanss/slimefuntranslation/api/SlimefunTranslationAPI.class",
+                "net/guizhanss/slimefuntranslation/api/config/TranslationConditions$TranslationConditionsBuilder.class",
+                "net/guizhanss/slimefuntranslation/api/config/TranslationConditions.class",
+                "net/guizhanss/slimefuntranslation/api/config/TranslationConfiguration$State.class",
+                "net/guizhanss/slimefuntranslation/api/config/TranslationConfiguration.class",
+                "net/guizhanss/slimefuntranslation/api/config/TranslationConfigurationDefaults$TranslationConfigurationDefaultsBuilder.class",
+                "net/guizhanss/slimefuntranslation/api/config/TranslationConfigurationDefaults.class",
+                "net/guizhanss/slimefuntranslation/api/config/TranslationConfigurationFields$TranslationConfigurationFieldsBuilder.class",
+                "net/guizhanss/slimefuntranslation/api/config/TranslationConfigurationFields.class",
+                "net/guizhanss/slimefuntranslation/api/config/Translations.class",
+                "net/guizhanss/slimefuntranslation/api/events/TranslationsLoadEvent.class",
+                "net/guizhanss/slimefuntranslation/api/exceptions/TagMisconfigurationException.class",
+                "net/guizhanss/slimefuntranslation/api/translation/ItemTranslation.class",
+                "net/guizhanss/slimefuntranslation/api/translation/TranslationStatus.class",
+                "net/guizhanss/slimefuntranslation/api/translation/lore/LoreHandler.class",
+                "net/guizhanss/slimefuntranslation/core/Registry.class",
+                "net/guizhanss/slimefuntranslation/core/commands/AbstractSubCommand.class",
+                "net/guizhanss/slimefuntranslation/core/commands/MainCommand.class",
+                "net/guizhanss/slimefuntranslation/core/commands/subcommands/IdCommand.class",
+                "net/guizhanss/slimefuntranslation/core/commands/subcommands/SearchCommand.class",
+                "net/guizhanss/slimefuntranslation/core/commands/subcommands/TranslationCommand.class",
+                "net/guizhanss/slimefuntranslation/core/commands/subcommands/translation/ExtractCommand.class",
+                "net/guizhanss/slimefuntranslation/core/commands/subcommands/translation/GenerateCommand.class",
+                "net/guizhanss/slimefuntranslation/core/commands/subcommands/translation/ReloadCommand.class",
+                "net/guizhanss/slimefuntranslation/core/factories/MessageFactory.class",
+                "net/guizhanss/slimefuntranslation/core/services/CommandService.class",
+                "net/guizhanss/slimefuntranslation/core/services/ConfigurationService.class",
+                "net/guizhanss/slimefuntranslation/core/services/IntegrationService.class",
+                "net/guizhanss/slimefuntranslation/core/services/ListenerService.class",
+                "net/guizhanss/slimefuntranslation/core/services/PacketListenerService.class",
+                "net/guizhanss/slimefuntranslation/core/services/TranslationService.class",
+                "net/guizhanss/slimefuntranslation/core/services/UserService.class",
+                "net/guizhanss/slimefuntranslation/core/users/User.class",
+                "net/guizhanss/slimefuntranslation/implementation/listeners/PlayerJoinListener.class",
+                "net/guizhanss/slimefuntranslation/implementation/listeners/PlayerQuitListener.class",
+                "net/guizhanss/slimefuntranslation/implementation/listeners/SlimefunBlockRightClickListener.class",
+                "net/guizhanss/slimefuntranslation/implementation/listeners/SlimefunItemLoadListener.class",
+                "net/guizhanss/slimefuntranslation/implementation/listeners/SlimefunLanguageChangeListener.class",
+                "net/guizhanss/slimefuntranslation/implementation/listeners/TranslationsLoadListener.class",
+                "net/guizhanss/slimefuntranslation/implementation/packetlisteners/AListener.class",
+                "net/guizhanss/slimefuntranslation/implementation/packetlisteners/client/AClientListener$1.class",
+                "net/guizhanss/slimefuntranslation/implementation/packetlisteners/client/AClientListener.class",
+                "net/guizhanss/slimefuntranslation/implementation/packetlisteners/client/items/SetCreativeSlotListener.class",
+                "net/guizhanss/slimefuntranslation/implementation/packetlisteners/client/items/WindowClickListener.class",
+                "net/guizhanss/slimefuntranslation/implementation/packetlisteners/server/AServerListener$1.class",
+                "net/guizhanss/slimefuntranslation/implementation/packetlisteners/server/AServerListener.class",
+                "net/guizhanss/slimefuntranslation/implementation/packetlisteners/server/EntityMetadataListener.class",
+                "net/guizhanss/slimefuntranslation/implementation/packetlisteners/server/OpenWindowListener.class",
+                "net/guizhanss/slimefuntranslation/implementation/packetlisteners/server/items/SetSlotListener.class",
+                "net/guizhanss/slimefuntranslation/implementation/packetlisteners/server/items/WindowItemListener.class",
+                "net/guizhanss/slimefuntranslation/implementation/translations/FixedItemTranslation.class",
+                "net/guizhanss/slimefuntranslation/implementation/translations/ProgrammedItemTranslation.class",
+                "net/guizhanss/slimefuntranslation/integrations/placeholders/AExpansion.class",
+                "net/guizhanss/slimefuntranslation/integrations/placeholders/SlimefunLoreExpansion.class",
+                "net/guizhanss/slimefuntranslation/libs/bstats/MetricsBase.class",
+                "net/guizhanss/slimefuntranslation/libs/bstats/bukkit/Metrics.class",
+                "net/guizhanss/slimefuntranslation/libs/bstats/charts/CustomChart.class",
+                "net/guizhanss/slimefuntranslation/libs/bstats/json/JsonObjectBuilder$1.class",
+                "net/guizhanss/slimefuntranslation/libs/bstats/json/JsonObjectBuilder$JsonObject.class",
+                "net/guizhanss/slimefuntranslation/libs/bstats/json/JsonObjectBuilder.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/minecraft/commands/AbstractCommand.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/minecraft/commands/BaseCommand.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/minecraft/commands/SubCommand.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/minecraft/commands/Usage.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/minecraft/utils/ChatUtil.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/slimefun/addon/AbstractAddon$1.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/slimefun/addon/AbstractAddon.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/slimefun/addon/AddonConfig.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/slimefun/addon/Environment.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/slimefun/addon/PathBuilder.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/slimefun/addon/Scheduler.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/updater/AbstractGuizhanBuildsUpdater.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/updater/GuizhanBuildsUpdater.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/updater/LocaleKey.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/updater/UpdaterConfig$UpdaterConfigBuilder.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/updater/UpdaterConfig.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/updater/UpdaterLocalizations.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/updater/UpdaterTask.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/utils/JsonUtil.class",
+                "net/guizhanss/slimefuntranslation/libs/guizhanlib/utils/StringUtil.class",
+                "net/guizhanss/slimefuntranslation/utils/ColorUtils.class",
+                "net/guizhanss/slimefuntranslation/utils/ConfigUtils.class",
+                "net/guizhanss/slimefuntranslation/utils/FileUtils.class",
+                "net/guizhanss/slimefuntranslation/utils/GeneralUtils.class",
+                "net/guizhanss/slimefuntranslation/utils/ReflectionUtils.class",
+                "net/guizhanss/slimefuntranslation/utils/SlimefunItemUtils.class",
+                "net/guizhanss/slimefuntranslation/utils/TranslationUtils.class",
+                "net/guizhanss/slimefuntranslation/utils/constant/Keys.class",
+                "net/guizhanss/slimefuntranslation/utils/constant/Methods.class",
+                "net/guizhanss/slimefuntranslation/utils/constant/Patterns.class",
+                "net/guizhanss/slimefuntranslation/utils/constant/Permissions.class",
+                "net/guizhanss/slimefuntranslation/utils/tags/SlimefunTranslationTag.class",
+                "net/guizhanss/slimefuntranslation/utils/tags/TagParser.class"
+            ],
+            "excluded_entries": [
+                "META-INF/MANIFEST.MF",
+                "META-INF/maven/net.guizhanss/GuizhanLib-api/pom.properties",
+                "META-INF/maven/net.guizhanss/GuizhanLib-api/pom.xml",
+                "META-INF/maven/net.guizhanss/GuizhanLib-common/pom.properties",
+                "META-INF/maven/net.guizhanss/GuizhanLib-common/pom.xml",
+                "META-INF/maven/net.guizhanss/GuizhanLib-localization/pom.properties",
+                "META-INF/maven/net.guizhanss/GuizhanLib-localization/pom.xml",
+                "META-INF/maven/net.guizhanss/GuizhanLib-minecraft/pom.properties",
+                "META-INF/maven/net.guizhanss/GuizhanLib-minecraft/pom.xml",
+                "META-INF/maven/net.guizhanss/GuizhanLib-slimefun/pom.properties",
+                "META-INF/maven/net.guizhanss/GuizhanLib-slimefun/pom.xml",
+                "META-INF/maven/net.guizhanss/GuizhanLib-updater/pom.properties",
+                "META-INF/maven/net.guizhanss/GuizhanLib-updater/pom.xml",
+                "config.yml",
+                "plugin.yml",
+                "tags/axe.json",
+                "tags/boots.json",
+                "tags/bow.json",
+                "tags/carpet.json",
+                "tags/chest_slot.json",
+                "tags/chestplate.json",
+                "tags/feet_slot.json",
+                "tags/fishing_rod.json",
+                "tags/hand_slot.json",
+                "tags/head.json",
+                "tags/head_slot.json",
+                "tags/helmet.json",
+                "tags/hoe.json",
+                "tags/horse_armor.json",
+                "tags/leggings.json",
+                "tags/legs_slot.json",
+                "tags/off_hand_slot.json",
+                "tags/pickaxe.json",
+                "tags/shovel.json",
+                "tags/sword.json",
+                "translations/en/messages.yml",
+                "translations/en/slimefun/armor.yml",
+                "translations/en/slimefun/basic-machines.yml",
+                "translations/en/slimefun/cargo-management.yml",
+                "translations/en/slimefun/energy-and-electricity.yml",
+                "translations/en/slimefun/food.yml",
+                "translations/en/slimefun/gps.yml",
+                "translations/en/slimefun/guide.yml",
+                "translations/en/slimefun/lore-builder.yml",
+                "translations/en/slimefun/magical-armor.yml",
+                "translations/en/slimefun/magical-gadgets.yml",
+                "translations/en/slimefun/magical-items.yml",
+                "translations/en/slimefun/miscellaneous-items.yml",
+                "translations/en/slimefun/programmable-androids.yml",
+                "translations/en/slimefun/resources.yml",
+                "translations/en/slimefun/secret-items.yml",
+                "translations/en/slimefun/talismans-1.yml",
+                "translations/en/slimefun/talismans-2.yml",
+                "translations/en/slimefun/technical-components.yml",
+                "translations/en/slimefun/technical-gadgets.yml",
+                "translations/en/slimefun/tools.yml",
+                "translations/en/slimefun/ui.yml",
+                "translations/en/slimefun/useful-items.yml",
+                "translations/en/slimefun/weapons.yml",
+                "translations/ja/slimefun/armor.yml",
+                "translations/ja/slimefun/food.yml",
+                "translations/ja/slimefun/miscellaneous-items.yml",
+                "translations/ja/slimefun/technical-components.yml",
+                "translations/vi/messages.yml",
+                "translations/vi/slimefun/armor.yml",
+                "translations/vi/slimefun/basic-machines.yml",
+                "translations/vi/slimefun/cargo-management.yml",
+                "translations/vi/slimefun/energy-and-electricity.yml",
+                "translations/vi/slimefun/food.yml",
+                "translations/vi/slimefun/gps.yml",
+                "translations/vi/slimefun/guide.yml",
+                "translations/vi/slimefun/lore-builder.yml",
+                "translations/vi/slimefun/magical-armor.yml",
+                "translations/vi/slimefun/magical-gadgets.yml",
+                "translations/vi/slimefun/magical-items.yml",
+                "translations/vi/slimefun/miscellaneous-items.yml",
+                "translations/vi/slimefun/programmable-androids.yml",
+                "translations/vi/slimefun/resources.yml",
+                "translations/vi/slimefun/secret-items.yml",
+                "translations/vi/slimefun/talismans-1.yml",
+                "translations/vi/slimefun/talismans-2.yml",
+                "translations/vi/slimefun/technical-components.yml",
+                "translations/vi/slimefun/technical-gadgets.yml",
+                "translations/vi/slimefun/tools.yml",
+                "translations/vi/slimefun/ui.yml",
+                "translations/vi/slimefun/useful-items.yml",
+                "translations/vi/slimefun/weapons.yml",
+                "translations/zh-Hans/messages.yml",
+                "translations/zh-Hans/slimefun/armor.yml",
+                "translations/zh-Hans/slimefun/basic-machines.yml",
+                "translations/zh-Hans/slimefun/cargo-management.yml",
+                "translations/zh-Hans/slimefun/energy-and-electricity.yml",
+                "translations/zh-Hans/slimefun/food.yml",
+                "translations/zh-Hans/slimefun/gps.yml",
+                "translations/zh-Hans/slimefun/guide.yml",
+                "translations/zh-Hans/slimefun/lore-builder.yml",
+                "translations/zh-Hans/slimefun/magical-armor.yml",
+                "translations/zh-Hans/slimefun/magical-gadgets.yml",
+                "translations/zh-Hans/slimefun/magical-items.yml",
+                "translations/zh-Hans/slimefun/miscellaneous-items.yml",
+                "translations/zh-Hans/slimefun/programmable-androids.yml",
+                "translations/zh-Hans/slimefun/resources.yml",
+                "translations/zh-Hans/slimefun/secret-items.yml",
+                "translations/zh-Hans/slimefun/talismans-1.yml",
+                "translations/zh-Hans/slimefun/talismans-2.yml",
+                "translations/zh-Hans/slimefun/technical-components.yml",
+                "translations/zh-Hans/slimefun/technical-gadgets.yml",
+                "translations/zh-Hans/slimefun/tools.yml",
+                "translations/zh-Hans/slimefun/ui.yml",
+                "translations/zh-Hans/slimefun/useful-items.yml",
+                "translations/zh-Hans/slimefun/weapons.yml"
+            ],
+            "usage": "compile only; never packaged or loaded"
+        }
+    ],
+    "upstream_allocation_tests": {
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0,
+        "names": [
+            "alternative stacks combine for one ingredient",
+            "insufficient overlapping items are rejected",
+            "mixed alternatives are allocated without duplication",
+            "multiple crafts produce an exact plan"
+        ],
+        "xml_sha256": "401e8086e5190fbacc95db18c176aebd87b32d8e89bb03645c5cfec1889b0884"
+    },
+    "shared_compiled_core_sha256": "f8c3343ee58af505b242fabc44b5f1993d7aaff9bb4300c9a4743b0f2a5652c9",
+    "shared_compiled_ie2_sha256": "be0b7a2fe28093d17a5c7f4a1f2c05d771a076ed73ab1239de3ba7f3e2b06343",
+    "compiled_classes": [
+        {
+            "path": "net/guizhanss/fastmachines/FastMachines$Companion.class",
+            "sha256": "48edeb7aaebd40738f498b69b55156add48e0704482bfb6d36f55a0410d7b261"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/FastMachines.class",
+            "sha256": "2094630c35fe4256f18a779911f3a3014215a61bcdc916dc562298f9cd55dae6"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/FMRegistry.class",
+            "sha256": "ce5d66d545e3a5d5308a5a74d5e7866f3342de28d307fbd9df2b8c19fbc0f3ff"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/items/ItemWrapper$Companion.class",
+            "sha256": "6c4b2f0e38a951873b34b14fe6065b196566a2de0932837e52662454512cdc98"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/items/ItemWrapper.class",
+            "sha256": "9d51a8095e48377af892a42a9fbbc7d37f6a36fc79117090f7d067148411e43c"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/items/attributes/NotACauldron.class",
+            "sha256": "2e67afc1bf0b8b2ddd04f36bf42fac7a7040ea12afd784e01d98293e25332ad0"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/items/attributes/NotAHopper.class",
+            "sha256": "15506a0a4590bf1accf236430ef82bfa471fd1414506e58f37bbb82af64eb26f"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/items/attributes/NotAnAnvil.class",
+            "sha256": "dec6cc7e97d1121e7967ddaa493837eac26cd3a85fcd0bcfc6f362ae39d2261c"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/items/groups/HiddenItemGroup.class",
+            "sha256": "a4bd34105bd4972850c2c9689ecb299b178f5b89949457bc9c57cd2dc8000832"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/AllocationPlannerKt.class",
+            "sha256": "cdffcec0d9e140c8cba3d91f68605016cd52018febd70f207021ed3e33452727"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/AllocationRequirement.class",
+            "sha256": "0a1608113e5aebdf08e3c99ec495d5139c26348ddaefd25a0101e6541975fc72"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/FlowGraph$Edge.class",
+            "sha256": "4ac35923e31feaa88de51e862e93fa1bedcde18fedf6d39345e65bec2dc588f0"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/FlowGraph.class",
+            "sha256": "0770e36fcb4b10b4163e809fb35121d46ca3398c114137ce714d472eccecada7"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/RandomRecipe.class",
+            "sha256": "d197d49a17ae6ea3991c005b6e690a49eca90b28839dd615c043551390c5dce8"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/Recipe.class",
+            "sha256": "b960dde9d8b36a408d5bb170b2745afc93a4f2035916511bf290200a119e843b"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/RecipeCraftingKt.class",
+            "sha256": "335cd9be723bd4a73a8aaae0ffa7bbc022d0663dc284325e05320316ebf7fefc"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/StandardRecipe.class",
+            "sha256": "24b0d206eae0a34776ba566dba9006eceb24361f6002a6852b167e500dee1593"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/choices/ExactChoice.class",
+            "sha256": "5194dd01ac10461461394bc73b8be2f3ca3bd0bf22376fb4700bba5620108e48"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/choices/MultipleChoice.class",
+            "sha256": "bb881b3daebb9585d94cc15a2e1b1d0a4230a52551c5d268c41543cc00634459"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/choices/RecipeChoice.class",
+            "sha256": "799ad3e837bba57c3f2806838458950bae5a61edffba068b0090492228497f94"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/loaders/InfinityExpansion2EnergyCrafterRecipeLoader.class",
+            "sha256": "54c7781e49bd524e6d328141cfb16a9a37059ec2d414b20a967ac0dd4efc29bd"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/loaders/InfinityExpansionRecipeLoader.class",
+            "sha256": "c93214e79ebc22021c1417b3de5c8d4db91e2da32c7bd6e8d9f04ea263f3fc50"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/loaders/MultipleLoader.class",
+            "sha256": "361cf02bf045e7b2ee18c071007fb63997985b20a5b27ba0572538dc40f7b92f"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/loaders/RecipeLoader$sortRecipes$$inlined$compareBy$1.class",
+            "sha256": "7c9a1d5b94d071a61632d74cb0381639531a0bd11af86c964c1843ec1dd0ba86"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/loaders/RecipeLoader.class",
+            "sha256": "15a24313e10c23ae34950cdf72974b9db6e0a73cb5afa369eaedc63d4673dd43"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/loaders/SlimefunDisplayRecipeLoader.class",
+            "sha256": "51a10336244014f2a9fb56888339ce5e7fa3abd4057af34d1b1ae98c5f412ce6"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/loaders/SlimefunMultiblockRecipeLoader.class",
+            "sha256": "7d9de91a6857209bac50a6454e1f05d6252d14d643338ba64a1455a772c97ab9"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/loaders/VanillaRecipeLoader.class",
+            "sha256": "2b77c19b9e4d897089715d085dc57f437cef80164216bc6d9aefb76090057bb5"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/recipes/raw/RawRecipe.class",
+            "sha256": "11e8bd7c048d9823cc95a6b4a1d62691b4ac7b563e83e70ed063d6c84fa21f34"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/services/ConfigService.class",
+            "sha256": "9586101a9a7a2814f94476ccc9c3ab7c6f0562007b8df1b9a7a518c28125c2a6"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/services/IntegrationService.class",
+            "sha256": "039b0dd552ae23e6bb4c2d10fad8d23a0bab16fa6de8c7e668cba4664e6784b6"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/services/LocalizationService$Companion.class",
+            "sha256": "b77e1dc5a15f6df45e0967c0f7b33a9127701e0561a0b83181690b67f4f73864"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/core/services/LocalizationService.class",
+            "sha256": "7d7059b62e44f6db0fe6ff2843e5d50cc8f0c12781727bb372686315b8bce413"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/groups/FMItemGroups.class",
+            "sha256": "e1d2a49582e8f957fb6dadb8178108c56882c45ff18b49f087985d5fd7c60ade"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$1$1.class",
+            "sha256": "24fc70b25c4255106d55278aeff0c3427eec831558c48eec104eb5de779264f3"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$1.class",
+            "sha256": "63e09d90a7fb90642d7a5153464741dd4d1477017905feecf1cd4e5a4d6529d3"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$10$1.class",
+            "sha256": "3da0034eb5faca4aff11fbefe4bd55ef0c9f3bced84d1a1954f37f8cb7d1f199"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$10.class",
+            "sha256": "74378d03df23bd7639c9cf12b070c5618c0fe05d49651743576a3227c5eb1eca"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$11$1.class",
+            "sha256": "adb70908f472cde47c1d302eba5359557833bccac0564f278d91cdd8b83fe38e"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$11.class",
+            "sha256": "e226f7750d629bb04e1bcb8294e4c557b6b9723f31f4f014cca34d8485c5eda5"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$12$1.class",
+            "sha256": "5946f22076f97e4fad1c6892654dfb4af551ceaee78f21d9d08f01f5d6887efb"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$12.class",
+            "sha256": "cc368b1707f0d0e4334b93eb7ebbae51d2a4c7a6227b2f052d24e086cf787eb5"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$13$1.class",
+            "sha256": "7ef96369d6b646a6468cedf58dcbe1b8ecd88e06f79e7cc4743574743553ce6e"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$13.class",
+            "sha256": "59fc2b9c54da8f1b4897f53c529acaf146ff69d5de14f1e1d232ba6290257a04"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$14$1.class",
+            "sha256": "dc83b04dac92f9600f60ed5f6ed9ed9298c23b50a817f3b71f3a16f6f24253b4"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$14.class",
+            "sha256": "2dd5fa7a700e1c41724a964273819ad2247850ffa5ed56eb8b35879d9f6358bb"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$15$1.class",
+            "sha256": "d2636ec30599da12010f6e9f7ed775e116d9d3a4e57866e725c8867e437b9b53"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$15.class",
+            "sha256": "45211eb4900d9d98a8dbf8f29f93a68edec28424986b4022e1e4ed0ccca38242"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$16$1.class",
+            "sha256": "f1cbe03f1f36688eca32400c39c3c7384cda2dcbc152130b1753a256b3b90855"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$16.class",
+            "sha256": "b352f1cc7095bd84dfc0617f866330c75cf699e130817a465e6572da48513506"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$17$1.class",
+            "sha256": "783ea5cc608a5683105ac3b38e9e7c74ec2029e862f824a6148815bc3efbc4f1"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$17.class",
+            "sha256": "d9840bf69ccb2669a531c2a2c2a476f0f8e04f7a1fffb7629323085b449164bb"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$18$1.class",
+            "sha256": "4a016639f716b115e95f221ae8b99f487f99567c97a634807536bdbaa0586629"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$18.class",
+            "sha256": "8b732111959270b6e9d988a102a585cc0b9453e193431c6d7fa78dc14eb4a816"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$19$1.class",
+            "sha256": "6a9e457d8dbc07cee1316384df56fee6b75050aa3ce0507dda010c39d759bd0a"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$19.class",
+            "sha256": "38960fa3b57c105d8eb72ab63b2260c6dde11dd8110504473db396929bd0ff7e"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$2$1.class",
+            "sha256": "a6aac037c4e0ae26320b87998dd091f30113bdaef0e33098c256848f6e5017a7"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$2.class",
+            "sha256": "b1f6c3880d1363dd186eec8603fe2ecb89aaf1cc5397fcf28676589b5a5c2743"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$20$1.class",
+            "sha256": "8287a705bee4454b94bb100c150ac839842e062d1890ae0d84a77b5ece267014"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$20.class",
+            "sha256": "6d388f2c73860e45af9ef69a64e236a3ae96d15d50acdd738b11745d50828644"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$21$1.class",
+            "sha256": "58686c852d7fbbc788805920f0e9ecacd9d895981ecf3ff2b5672f68f28180ca"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$21.class",
+            "sha256": "ed0015029348d0e4e7dd5358bf7871112025abced4ab030ac169cb9588b56534"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$22$1.class",
+            "sha256": "0578ecde35842a326ad4e24ae1f8e7eca4b601877e4151109d27779a26d210f2"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$22.class",
+            "sha256": "0faf1f244591118e8afad46fbce606d39c7e459fba23a12ebd978fe55885f603"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$23$1.class",
+            "sha256": "c214d38f63e5acf612c8ea5c79253b3c68c7955934cb1a123e34a412118a7f7e"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$23.class",
+            "sha256": "dc21af42071ef39577707872ef495ba40d8f36883026d4b336813217e7e5d69d"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$24$1.class",
+            "sha256": "6e06b6d6b2716b1f447a568f35d1dbcd983c98df1cadee1bc2bae96f77cd3752"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$24.class",
+            "sha256": "781ba3f290c7827244f60ae6174b153e441c1c09678df5d17dbd2fb41f9bc933"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$3$1.class",
+            "sha256": "c9e2588b7452eb7be2018913dbe0a9f4a4c584ff070735feba74afcf25a10b9c"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$3.class",
+            "sha256": "fdb9acc1d7127d49f5548d4128190a54ae8dac527b5d1209bbf98e87a92c1721"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$4$1.class",
+            "sha256": "c4f897d341c15897c0645044c12339bdf25d23368a3c0c503928449a76f1d70a"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$4.class",
+            "sha256": "985c448807627a3b66ca18fa1311c56e77651a7c430e71a1dbd832fca7f2375b"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$5$1.class",
+            "sha256": "0a3c5ae64a8b687dcc6f8af7fcfa848dbab254afa752a99d31eb1b980499f79c"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$5.class",
+            "sha256": "4581e801ed42a7eac87bda5f48022a99cc328618ba04040cf9b1529836db6074"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$6$1.class",
+            "sha256": "d7d69e7b7612cad95c98b1d9aff94a81d50d461f09c05477151ca2acb4cfbc09"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$6.class",
+            "sha256": "26dff86fd679f9d23ddb6f254b1727601bdb563a38dcf310283eeaae9ef01a2b"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$7$1.class",
+            "sha256": "5986f9ec30a4c14523ef34f1e336f2e6916677202a7557d87777f55edb860126"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$7.class",
+            "sha256": "252311ec8c455584afa1d3da966f0dfe1fe6227fb675583a687cdcd52339a892"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$8$1.class",
+            "sha256": "4981e86dc11c31b12665d8aa6b5864561795f26a329260e53bc7a42f1e0bd4e5"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$8.class",
+            "sha256": "e01dde2967c174b9c896be5239873c5680770d3a099b4dc4856b1a6db3e38cb0"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$9$1.class",
+            "sha256": "d1041d89ac7a8c86733348adadf12528b7364928207b714fb224d8422763aa13"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems$special$$inlined$buildSlimefunItem$9.class",
+            "sha256": "0223bc89df82e5a09984f2b0716b803fda1ac6671cac540e0cf7ba7039e0eb30"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/FMItems.class",
+            "sha256": "2faedb1eabf181b36b2a9cb0a4f4485a206c1ce52731527cdf5509c39addd069"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/base/BaseFastMachine$Companion.class",
+            "sha256": "d593e04d90ad000916f2cdbcb94e1f769b018915cac25091184318e8013ce4d5"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/base/BaseFastMachine.class",
+            "sha256": "9404d0a44e3cc9c9cdd4125d09785d3bdb55bd040d5b02c0c61dfb51d7bbaac5"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/base/BasicFastMachine.class",
+            "sha256": "02792b94e010638b4533434c6c9386f59bc8888b493babd3a0760fb1faabda68"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/base/FastMachineCache.class",
+            "sha256": "0d22e937ab3b37c4b7c7a2a75b9831904548913b9d9a8a67f0852026262d7ad8"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion/FastInfinityWorkbench.class",
+            "sha256": "fc1d3761ff4ba2776232f45b4296e1380b271a80192f393dee12d434a50f1fa3"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion/FastMobDataInfuser.class",
+            "sha256": "bb426ee4ea696ffa5750d2731e5426faea90eea1e31d3dfe9fb49cfd032c06cb"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion2/FastInfinityWorkbench2.class",
+            "sha256": "9b08e4b8f2ce5ea670f7220c41d046ab3bde17718c2fd852fdf76da12539e471"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/infinityexpansion2/FastMobDataInfuser2.class",
+            "sha256": "4e5a90bf07d2422f9f8519576ccc1cfe097448afc4e79e15953d0962465d5ea9"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/slimeframe/FastSlimeFrameFoundry.class",
+            "sha256": "9555b839fd16a8f5397cb936eee47672f4b583ad9b1ed36fee167a47a2755988"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastAncientAltar$recipeLoader$1.class",
+            "sha256": "d09c9f15eee7b11c41b1d9f7015d79f61d4593bca65bded6f051ac30fa664430"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastAncientAltar.class",
+            "sha256": "370b79e6922c159ac785d2f931b073a3e1ac39efff084dd272a971171ad1cf09"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastArmorForge.class",
+            "sha256": "03d9cf7dac3e589418a21401b2cbde2fd0a6632c29f7b659422237730954c75b"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastComposter.class",
+            "sha256": "9a52f99971a3701b0bb709be9753250634c2ed8c3f7ddbac7f7563334694f886"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastCompressor.class",
+            "sha256": "bc262c03351daf052d4d33a53e00b14b79061df833d1976dba264c2e1e98e0db"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastEnhancedCraftingTable.class",
+            "sha256": "5aeaa6d727facce8891abb0d9646de20021af2d35f5ac88822115413111f6ef3"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastGrindStone.class",
+            "sha256": "3cc79d419c5636dd63a648f91b0527c3c13861323c8df35bc6d84fae81d217e4"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastJuicer.class",
+            "sha256": "e07045abae7bf862fcb04c503970648121866afa536e2783dd42f2b1c3837b62"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastMagicWorkbench.class",
+            "sha256": "2885ce7c1ba62859a3dce827eb1bc610bce9ec5a9a61d01b838240b0943c7f0f"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastOreCrusher.class",
+            "sha256": "9d993c48cb1dfa2b9965694ade580037f341ec9c43516b6ff157cd85472a0723"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastOreWasher.class",
+            "sha256": "430ca01fcd9a0cf716c30c8b5a0c2608861ae358329c3474d6c334640b39b936"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastPanningMachine.class",
+            "sha256": "8911d713d093b39d31394ece10ae6d16961a81fec7627db022b071d620068642"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastPressureChamber.class",
+            "sha256": "875b5dd039ea1e2fe9fd3c76c9c74a03ff03c4bbb50bfb6aac847ad8be0a8be2"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastSmeltery.class",
+            "sha256": "322a295fa75d39b072aefa52f73a05a9537fa0222c824467b88f10b388298424"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/slimefun/FastTableSaw.class",
+            "sha256": "71ea6398cd63ac4c3105471d64b96d9a093ff2a4495f0ccf6038242f83961389"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/vanilla/FastCraftingTable.class",
+            "sha256": "69ae79dabc49362ad200cb3e9d498893f965a27cd0c714cc5b38d7b352801d14"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/machines/vanilla/FastFurnace.class",
+            "sha256": "316094abefb30df0d288e0dbaee3307a64f473f26b97d88457d06a416967bd25"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/items/materials/StackedAncientPedestal.class",
+            "sha256": "ddaf761c2b198bad0a1e81e694bf4f1a2b1195cc33fdf39518e1345075316b01"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/listeners/CauldronListener.class",
+            "sha256": "4156b5e885015bd816ebae1bd920f16b1c6faca6e92059d01013d045e885fa5b"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/listeners/GravityListener.class",
+            "sha256": "567c427ca3c561b8208c7c6d3193004f5edbbcf854542040358be98e80f539ec"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/listeners/HopperListener.class",
+            "sha256": "c13229eeb8f113ec76b39de2bc55675c1a00edb6043c36bbfb2c0ee8e36f9d6a"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/listeners/PlayerProfileListener.class",
+            "sha256": "84dba5123f9374b09653ce5dd8d18612ade03bbb0e466d956845ab19544ad4e7"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/listeners/SlimefunRegistryListener.class",
+            "sha256": "a078c18f4b35159f59a97b29c45739fedc122e132c6b9954e50a9c60a39c9c03"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/listeners/TranslationListener.class",
+            "sha256": "e9e0fe991dd1e9f4249684925b77d229d99e895799a390f337dfe0724f2c7255"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/setup/ResearchSetup.class",
+            "sha256": "96eea485568e92655d5e80dbf4a753e6b99c12ba33ffd08838f1cc0618cec341"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/implementation/tasks/FastMachineTickingTask.class",
+            "sha256": "7deb51d16d4183afa95f452363eb069562fb793e26973ac3a8b5c002148a29db"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/utils/FileUtilsKt.class",
+            "sha256": "6122efd0bfa823a03f07872660c75f30e14e24f502124b95748d9748562b2979"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/utils/GeneralExtKt.class",
+            "sha256": "abb3946e9a9269ebf64a2a7b3910f27294e77e959b253b33106449a7d9985299"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/utils/MachineUtilsKt.class",
+            "sha256": "8acae6b62b3b46ba8d5b46967c7546c8e34575f2e0ce761f9c4d7a4384459e12"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/utils/RecipeChoiceExtKt.class",
+            "sha256": "e4ceba3dd702e04097721dff12d66985add2340f1d50165e00703eb59bd67e92"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/utils/constants/HeadTexture.class",
+            "sha256": "4407790aa8ebd502af33e1196a81220207e90f9538f01851be8b17ebd70c53b5"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/utils/constants/Keys.class",
+            "sha256": "78cf04172888c1fc208fac779a310ef0becbdb11c7f231e175e16abea6d71df1"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/utils/constants/KeysKt.class",
+            "sha256": "0343a610802106395de980804519dc5901fd23ab79afa367f3e338786d8ab029"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/utils/items/GuiItemsKt.class",
+            "sha256": "cb7729606feff9a86ec2e207fbce9880f0dd1b910e94088ecc1135faa3b28ac3"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/utils/items/ItemExtKt.class",
+            "sha256": "a9e82c4ac3b74959e2c62ccabeaecda516ac37345ae3f307d9c429cf85c742a6"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/utils/items/RecipeExtKt.class",
+            "sha256": "6ee7f3207dc1f45b319fbd8c714ab73130696e05004d786e59a3b809a56c8c52"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/utils/items/SlimefunItemExtKt.class",
+            "sha256": "dbcee47e79f6dfc6aa92ddbb3d4732be4060af6fd31c5aa293c77de44d301edc"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/utils/items/builder/SlimefunItemBuilder.class",
+            "sha256": "7234f854d79d5522b664a43ef3614aaa742ecd790dc8f23ed927f12a216505f3"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/utils/items/builder/SlimefunItemBuilderKt$buildSlimefunItem$1$1.class",
+            "sha256": "e1df9dc13f6b254daad82bd828228b9e16609e32fd404ecd1bf773df91d68b56"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/utils/items/builder/SlimefunItemBuilderKt$buildSlimefunItem$1.class",
+            "sha256": "bc4b9b211db13b11edc76c23aefac0d2b19ef5e4964cd2c3ab7adab9eda76bbf"
+        },
+        {
+            "path": "net/guizhanss/fastmachines/utils/items/builder/SlimefunItemBuilderKt.class",
+            "sha256": "b51895b661b521370df23eb60256f3073f50ec9be263504ecc1c00406cd82788"
+        }
+    ],
+    "compile_jars": [
+        {
+            "file": "HikariCP-5.1.0.jar",
+            "sha256": "a47a6ee62379694ee52c30036f0931b72f9aee2a801d590341ed82bd839e2134"
+        },
+        {
+            "file": "InfinityExpansion-bebf0bd0f9.jar",
+            "sha256": "7de5d2f2b9e4cf78acfd74bb0cc37b35f7e85333c455b0aaa4dabeb20a81569c"
+        },
+        {
+            "file": "MorePersistentDataTypes-2.4.0.jar",
+            "sha256": "2aa763933223dcb965abfc42be007fb78a07c9c20f9862f03e62b2c6bef2c452"
+        },
+        {
+            "file": "SlimeFrame-8af2379a01.jar",
+            "sha256": "2359e7f1b2102095fa2a5bee73a897a0aa78eec858db9b717864034479284b07"
+        },
+        {
+            "file": "SlimefunCompLib-b7a2bd8.jar",
+            "sha256": "260f46a8fae37992867c39526f7f0759ceb1f70cd39fc8e80382f398da0a5f06"
+        },
+        {
+            "file": "SlimefunTranslation-e03b01a7b7.jar",
+            "sha256": "93601cefcb13f83303ea92acd8ce8b37aefb7e125657e39e7522f4de20658364"
+        },
+        {
+            "file": "adventure-api-5.2.0.jar",
+            "sha256": "7e52fe7190be3e87b3b3f71712cfa12315fcd27109f302a7b440c12f01fae827"
+        },
+        {
+            "file": "adventure-key-5.2.0.jar",
+            "sha256": "0184d173200e2eef8fbc791f622d1d58fd459f8930c616b5a4fe79e83eda6c55"
+        },
+        {
+            "file": "adventure-text-logger-slf4j-5.2.0.jar",
+            "sha256": "ae79b7f3846c5d973b37c7eec03190bd44e182918d1346e7705c5991a1b5dfb3"
+        },
+        {
+            "file": "adventure-text-minimessage-5.2.0.jar",
+            "sha256": "e1871aba1511dbe49cff211c10f85682886014161e5d629318aa69583c31a2c0"
+        },
+        {
+            "file": "adventure-text-serializer-gson-5.2.0.jar",
+            "sha256": "5b2ad1c8a65e7fa0811279b51a45d5fc574b6a6354097b545e4fdb5b68aaed73"
+        },
+        {
+            "file": "adventure-text-serializer-json-5.2.0.jar",
+            "sha256": "adb5410006175b9aa6343bfadd0bd11c4a6955ee2abc1a58abe2a3fa6cbd9ab5"
+        },
+        {
+            "file": "adventure-text-serializer-legacy-5.2.0.jar",
+            "sha256": "1231a0de417de66c59e2f2a3892ecca6b8d48621df6f1d9a2f81b01f57e328b7"
+        },
+        {
+            "file": "adventure-text-serializer-plain-5.2.0.jar",
+            "sha256": "f6424cc038a631b79cc4b74b6b353d5d007c99b38f9be482e0c2448a00eecd21"
+        },
+        {
+            "file": "annotations-13.0.jar",
+            "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+        },
+        {
+            "file": "annotations-26.1.0.jar",
+            "sha256": "ebc7aec252ed0c7d2d04c039d7f00e69f7b86b1f493c741d67b3ef31b986b054"
+        },
+        {
+            "file": "auto-service-annotations-1.1.1.jar",
+            "sha256": "16a76dd00a2650568447f5d6e3a9e2c809d9a42367d56b45215cfb89731f4d24"
+        },
+        {
+            "file": "biz.aQute.bnd.annotation-7.1.0.jar",
+            "sha256": "f69c2de3a695c113d125ac8053c92a680a3ce9d02ea25845095cf2d4626a7663"
+        },
+        {
+            "file": "brigadier-1.3.11.jar",
+            "sha256": "9d09cf4819de83dfcd38bcb212d5f2227131791cef3abbfca3321d6fb2b9a64d"
+        },
+        {
+            "file": "bstats-base-3.2.1.jar",
+            "sha256": "ea9af6291004e1e7b1ae820105c48803f513ffdd0229edfd5f2402ea7e8ff9a0"
+        },
+        {
+            "file": "bstats-bukkit-3.2.1.jar",
+            "sha256": "9506152619165f4aa7df9768d755f3c2c9ff8e95a3ccc5ded34cb49b87b50dd4"
+        },
+        {
+            "file": "bungeecord-chat-1.21-R0.2-deprecated+build.21.jar",
+            "sha256": "ce930b3ee048520a0ab538eb8d1627b301367fc1b300837235387aded6d89ba1"
+        },
+        {
+            "file": "checker-qual-3.49.3.jar",
+            "sha256": "367edbf2fe9f606c1fdb5a8ba6e1c9c27625993e1ff954e3868de70bcc6416b7"
+        },
+        {
+            "file": "checker-qual-4.2.3.jar",
+            "sha256": "f868f731f6e37db3e1c2140d06016477989959a2d13fc5bed9c46760cffd5ba0"
+        },
+        {
+            "file": "commons-codec-1.15.jar",
+            "sha256": "b3e9f6d63a790109bf0d056611fbed1cf69055826defeb9894a71369d246ed63"
+        },
+        {
+            "file": "commons-lang-2.6.jar",
+            "sha256": "50f11b09f877c294d56f24463f47d28f929cf5044f648661c0f0cfbae9a2f49c"
+        },
+        {
+            "file": "commons-lang3-3.12.0.jar",
+            "sha256": "d919d904486c037f8d193412da0c92e22a9fa24230b9d67a57855c5c31c7e94e"
+        },
+        {
+            "file": "commons-logging-1.2.jar",
+            "sha256": "daddea1ea0be0f56978ab3006b8ac92834afeefbd9b7e4e6316fca57df0fa636"
+        },
+        {
+            "file": "dough-api-1.3.1-SNAPSHOT.jar",
+            "sha256": "6b85b0f56aa003c4e6fd3d71702656d37eaa90af1cdd310597174db965dd75f5"
+        },
+        {
+            "file": "error_prone_annotations-2.48.0.jar",
+            "sha256": "b49c5c958316ed67a09c699dda9aa749caf434d51d863dea599ef36a49b9c855"
+        },
+        {
+            "file": "failureaccess-1.0.3.jar",
+            "sha256": "cbfc3906b19b8f55dd7cfd6dfe0aa4532e834250d7f080bd8d211a3e246b59cb"
+        },
+        {
+            "file": "fastutil-8.5.18.jar",
+            "sha256": "9094ae67d01d0ad246f886f11ad557fc2e79c72cbf3feed83e1512a8ae90a74a"
+        },
+        {
+            "file": "gson-2.14.0.jar",
+            "sha256": "2cbd119bf1961c28788310963dc80ba65f58cdeec1dd139c8bdb1240faa2c36f"
+        },
+        {
+            "file": "guava-33.6.0-jre.jar",
+            "sha256": "dc573e1fca4fd5454f4a5fd3d7da2df03002876a4175bafc14a95980dd7713b3"
+        },
+        {
+            "file": "guizhanlib-all-2.5.0.jar",
+            "sha256": "c01f1a95fee2e075fe4040a78ffae87c81d6287a34acbb12eee837c5ef142080"
+        },
+        {
+            "file": "guizhanlib-kt-all-0.2.0.jar",
+            "sha256": "98c18aca891f7971fae970166e5510bd528b90af6e09c173a6f33f34423be61a"
+        },
+        {
+            "file": "httpasyncclient-4.1.5.jar",
+            "sha256": "0c1877489a9d1ba4fa50f6cfcab11d1123618858cb31d56afaab5afdd5064d99"
+        },
+        {
+            "file": "httpclient-4.5.13.jar",
+            "sha256": "6fe9026a566c6a5001608cf3fc32196641f6c1e5e1986d1037ccdbd5f31ef743"
+        },
+        {
+            "file": "httpcore-4.4.13.jar",
+            "sha256": "e06e89d40943245fcfa39ec537cdbfce3762aecde8f9c597780d2b00c2b43424"
+        },
+        {
+            "file": "httpcore-nio-4.4.13.jar",
+            "sha256": "71fcfbe869002c48563cc5979fc734571c8d0d167ccce42970c932f337981f19"
+        },
+        {
+            "file": "httpmime-4.5.13.jar",
+            "sha256": "06e754d99245b98dcc2860dcb43d20e737d650da2bf2077a105f68accbd5c5cc"
+        },
+        {
+            "file": "j2objc-annotations-3.1.jar",
+            "sha256": "84d3a150518485f8140ea99b8a985656749629f6433c92b80c75b36aba3b099b"
+        },
+        {
+            "file": "javax.inject-1.jar",
+            "sha256": "91c77044a50c481636c32d916fd89c9118a72195390452c81065080f957de7ff"
+        },
+        {
+            "file": "joml-1.10.9.jar",
+            "sha256": "feca4db853371704338621c120acc5cc32300d8af635fa42414b6213301e216b"
+        },
+        {
+            "file": "jspecify-1.0.0.jar",
+            "sha256": "1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab"
+        },
+        {
+            "file": "jsr305-3.0.2.jar",
+            "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+        },
+        {
+            "file": "kotlin-reflect-2.3.21.jar",
+            "sha256": "33e37d9dfa86c7a29ab34e975b5f4a1287b458878611051f3485652220c1a2cb"
+        },
+        {
+            "file": "kotlin-stdlib-2.3.21.jar",
+            "sha256": "6f64eac736db9434dd6925b4a518b9d1d17177652320c37916cf9ba3ce7d7d7a"
+        },
+        {
+            "file": "listenablefuture-9999.0-empty-to-avoid-conflict-with-guava.jar",
+            "sha256": "b372a037d4230aa57fbeffdef30fd6123f9c0c2db85d0aced00c91b974f33f99"
+        },
+        {
+            "file": "log4j-api-2.26.0.jar",
+            "sha256": "820de7bbaf430eaf2e3e5ccb92f23e2085797c5ac4d4f7fc6c8b660fbefa1dbc"
+        },
+        {
+            "file": "maven-artifact-3.9.6.jar",
+            "sha256": "ad7a0fb408f8e47585ccc0d0011e0b501d93bfc9888d369bbd4a043d19475073"
+        },
+        {
+            "file": "maven-builder-support-3.9.6.jar",
+            "sha256": "e1f4d2784459ce8a34b9dae1829a1999b569e483e21ee9faa7368691e729296e"
+        },
+        {
+            "file": "maven-model-3.9.6.jar",
+            "sha256": "4f8f07fdb6b8701fa89a23a2edf830808fd65892d90cce40c0e6df7c8f2fcb62"
+        },
+        {
+            "file": "maven-model-builder-3.9.6.jar",
+            "sha256": "5f96dafbc411ee4b1e8426368d0d31d05ab5a4dace69808143142a0017598721"
+        },
+        {
+            "file": "maven-repository-metadata-3.9.6.jar",
+            "sha256": "e047a67b204c434994253e2ab5bdff5fe8cb7ada9316ac3e754c39f900ea847b"
+        },
+        {
+            "file": "maven-resolver-api-1.9.18.jar",
+            "sha256": "ebfb9e1dfeea3c2017905184581e007874b4eaac9d28bfffcfe5133d70ac6339"
+        },
+        {
+            "file": "maven-resolver-impl-1.9.18.jar",
+            "sha256": "6bb9c90d007098004749c867da2eaf5785fc1139907718749c1097bdb2929bf8"
+        },
+        {
+            "file": "maven-resolver-named-locks-1.9.18.jar",
+            "sha256": "098de7bbc5b0b26c3eff74ac30ffba6680fdab9bf4aebab95c3f5e2fe9eaeea8"
+        },
+        {
+            "file": "maven-resolver-provider-3.9.6.jar",
+            "sha256": "73b00b244b7b9e285654a45e765892bf5d369da77d42b5b4b5429122ed198a33"
+        },
+        {
+            "file": "maven-resolver-spi-1.9.18.jar",
+            "sha256": "d364fce9a17b0e0b073c26efa92af95b29c00c42943dced4a1168a7923fd3fe1"
+        },
+        {
+            "file": "maven-resolver-util-1.9.18.jar",
+            "sha256": "2eb0ea667bc489384478231dda7516407d4b5b22a138077229871de9362a7ae2"
+        },
+        {
+            "file": "option-1.1.0.jar",
+            "sha256": "97b69b4b17dfe02217c9131ad342564cbc9aebd04c75eb689639b5f78fd4b11c"
+        },
+        {
+            "file": "org.eclipse.sisu.inject-0.9.0.M2.jar",
+            "sha256": "9b62bcfc352a2ec87da8b01e37c952a54d358bbb1af3f212648aeafe7ab2dbb5"
+        },
+        {
+            "file": "org.osgi.annotation.bundle-2.0.0.jar",
+            "sha256": "b9c9546ec5be3ebc2e85ba4919150ad76d64594805282fc895133a47d264a7ae"
+        },
+        {
+            "file": "org.osgi.annotation.versioning-1.1.2.jar",
+            "sha256": "f51f235e80df8ffbc30ef1b557b6ea38a696632d675404ec117e952978b8b863"
+        },
+        {
+            "file": "org.osgi.resource-1.0.0.jar",
+            "sha256": "81fc50f1f1d38a4af28e131907d4afe213249aab05060484edca0e60c4af9b4a"
+        },
+        {
+            "file": "org.osgi.service.serviceloader-1.0.0.jar",
+            "sha256": "8f876ce2a9aa4e95b1f1952950255103e2487425050a654f3285447ba601c154"
+        },
+        {
+            "file": "paper-api-26.3.build.273-stable.jar",
+            "sha256": "11906d2b9252f426c55c95fde27f8b799dd603104e36eca4b2f2162673d9a227"
+        },
+        {
+            "file": "plexus-interpolation-1.26.jar",
+            "sha256": "b3b5412ce17889103ea564bcdfcf9fb3dfa540344ffeac6b538a73c9d7182662"
+        },
+        {
+            "file": "plexus-utils-3.5.1.jar",
+            "sha256": "86e0255d4c879c61b4833ed7f13124e8bb679df47debb127326e7db7dd49a07b"
+        },
+        {
+            "file": "postgresql-42.7.7.jar",
+            "sha256": "157963d60ae66d607e09466e8c0cdf8087e9cb20d0159899ffca96bca2528460"
+        },
+        {
+            "file": "slf4j-api-1.7.36.jar",
+            "sha256": "d3ef575e3e4979678dc01bf1dcce51021493b4d11fb7f1be8ad982877c16a1c0"
+        },
+        {
+            "file": "slf4j-api-2.0.17.jar",
+            "sha256": "7b751d952061954d5abfed7181c1f645d336091b679891591d63329c622eb832"
+        },
+        {
+            "file": "snakeyaml-2.2.jar",
+            "sha256": "1467931448a0817696ae2805b7b8b20bfb082652bf9c4efaed528930dc49389b"
+        },
+        {
+            "file": "unirest-java-3.14.5.jar",
+            "sha256": "f0cc339221e9e759681bd1435f5918f460beadec4745c27a8719af6da26d45e5"
+        }
+    ],
+    "test_jars": [
+        {
+            "file": "annotations-13.0.jar",
+            "sha256": "ace2a10dc8e2d5fd34925ecac03e4988b2c0f851650c94b8cef49ba1bd111478"
+        },
+        {
+            "file": "junit-jupiter-api-5.10.1.jar",
+            "sha256": "60d5c398c32dc7039b99282514ad6064061d8417cf959a1f6bd2038cc907c913"
+        },
+        {
+            "file": "junit-jupiter-engine-5.10.1.jar",
+            "sha256": "02930dfe495f93fe70b26550ace3a28f7e1b900c84426c2e4626ce020c7282d6"
+        },
+        {
+            "file": "junit-platform-commons-1.10.1.jar",
+            "sha256": "7d9855ee3f3f71f015eb1479559bf923783243c24fbfbd8b29bed8e8099b5672"
+        },
+        {
+            "file": "junit-platform-engine-1.10.1.jar",
+            "sha256": "baa48e470d6dee7369a0a8820c51da89c1463279eda6e13a304d11f45922c760"
+        },
+        {
+            "file": "junit-platform-launcher-1.10.1.jar",
+            "sha256": "ded414c504e88d02270331071969084e1b2fd9bcf8443f35d44da2c6e3301bc2"
+        },
+        {
+            "file": "kotlin-stdlib-2.3.21.jar",
+            "sha256": "6f64eac736db9434dd6925b4a518b9d1d17177652320c37916cf9ba3ce7d7d7a"
+        },
+        {
+            "file": "kotlin-test-2.3.21.jar",
+            "sha256": "038f7d2c7df1039450809c486068f301a29c6e90356c9a4b595e34f4f4a813e7"
+        },
+        {
+            "file": "kotlin-test-junit5-2.3.21.jar",
+            "sha256": "24350f53fe1be3b7fe0e8fcd7e1b777eb0b8fa16af720617fe7e87d0a77c2797"
+        },
+        {
+            "file": "opentest4j-1.3.0.jar",
+            "sha256": "48e2df636cab6563ced64dcdff8abb2355627cb236ef0bf37598682ddf742f1b"
+        }
+    ]
+}
