@@ -353,7 +353,7 @@
       "integrated_source_sha": "9757e25a9e7f63588c7d94813dd02323bf3054d9",
       "license_review": "GPLv3 source and SefiLib reviewed; exact pins, full license text, dependency hashes and attribution in licenses/networksexp",
       "runtime_validation": "pending",
-      "notes": "PR #82: actual pinned Networks source is compiled into the one shared JAR and registered through its own facade. Paper26.3build273 boot/restart passed at b9cabfd19f99a44109cd04e79847975ec07a6260 with 287 enabled owned items, four sentinels, zero duplicate/identity conflicts and unchanged IE2 248 items/88 mob-card recipes. Both module policy flags were false after restart; all three loaded world UUIDs and historical SQLite/config contents were preserved. Policy ID remains networks; source slug remains networksexp. Full saved-item/machine migration, player crafting/Guide, automation, anti-dupe, Purpur and Folia scheduler qualification remain pending. See the durable bootstrap receipt and docs/checkpoints/2026-12-02-networks-runtime.md.",
+      "notes": "PR #82: actual pinned Networks source is compiled into the one shared JAR and registered through its own facade. Paper26.3build273 boot/restart passed at b9cabfd19f99a44109cd04e79847975ec07a6260 with 287 enabled owned items, four sentinels, zero duplicate/identity conflicts and unchanged IE2 248 items/88 mob-card recipes. Both module policy flags were false after restart; all three loaded world UUIDs and historical SQLite/config contents were preserved. Policy ID remains networks; source slug remains networksexp. Full saved-item/machine migration, player crafting/Guide, automation, anti-dupe, Purpur and Folia scheduler qualification remain pending. See the durable bootstrap receipt and docs/checkpoints/2026-12-02-networks-runtime.md. A separate fresh Paper run of the same b9cabfd artifact preserved a real drawer, 97 stored items in three identities, all 27 chest slots and raw SQLite template payloads across restart with both policy flags false; refused/reentrant verified-source deposits were rejected. This narrow API test is recorded separately and does not change full qualification.",
       "experimental_source_sha": "9757e25a9e7f63588c7d94813dd02323bf3054d9",
       "experimental_stage": "integrated-experimental-paper-bootstrap-passed",
       "experimental_compile_evidence": {
@@ -382,7 +382,10 @@
         "native_registration": false,
         "artifact_built": false
       },
-      "native_registration_evidence": "integration/evidence/networks-paper-26.3-bootstrap.json"
+      "native_registration_evidence": "integration/evidence/networks-paper-26.3-bootstrap.json",
+      "partial_runtime_evidence": [
+        "test-probes/networks/evidence/paper-26.3-storage-roundtrip.json"
+      ]
     },
     {
       "slug": "relicsofcthonia",

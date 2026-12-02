@@ -9,6 +9,7 @@ on:
       - 'licenses/**'
       - 'integration/**'
       - 'tests/**'
+      - 'test-probes/**'
       - 'docs/checkpoints/**'
       - 'README.md'
       - 'AGENTS.md'
@@ -35,8 +36,19 @@ jobs:
         run: bash scripts/test.sh
       - name: Reject altered Networks runtime staging inputs
         run: python3 -m unittest discover -s tests -p test_networks_runtime_boundaries.py -v
+      - name: Reject incomplete storage receipts and unsafe build retries
+        run: |
+          python3 -m unittest discover -s tests -p test_native_networks_storage_smoke.py -v
+          python3 -m unittest discover -s tests -p test_gradle_http_retry.py -v
       - name: Assemble pinned Slimefun Legacy core with Unified-only overlay
         run: bash scripts/assemble_unified.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: Gradle-dependency-attempt-logs-EXPERIMENTAL
+          path: build/gradle-attempts
+          if-no-files-found: ignore
+          retention-days: 7
       - uses: actions/upload-artifact@v4
         with:
           name: SlimefunUnified-EXPERIMENTAL-NOT-PRODUCTION

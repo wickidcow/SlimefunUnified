@@ -124,7 +124,10 @@
       "bootstrap_evidence": [
         "integration/evidence/networks-paper-26.3-bootstrap.json"
       ],
-      "qualification_limit": "Actual Paper boot/registration/restart, loaded-world UUIDs and empty SQLite/config preservation only; full gameplay qualification targets remain UNTESTED."
+      "qualification_limit": "Actual Paper registration/bootstrap and a separate API-level populated drawer/world/chest/SQLite normal-restart slice passed, including refused/reentrant source debits. Player placement/break, Guide/crafting/OP, complete automation/anti-dupe, crash recovery, existing-world migration, Purpur and Folia remain unqualified; full target states stay UNTESTED.",
+      "partial_runtime_evidence": [
+        "test-probes/networks/evidence/paper-26.3-storage-roundtrip.json"
+      ]
     }
   ],
   "experimental_candidates": [],

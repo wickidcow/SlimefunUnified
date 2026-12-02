@@ -52,7 +52,8 @@ with path.open("a", encoding="utf-8") as output:
 PY
 cd "$WORK/core"
 GRADLE="${MOBDROPS_GRADLE_BIN:-./gradlew}"
-"$GRADLE" --no-daemon --no-configuration-cache -PpaperApiVersion="${MOBDROPS_PAPER_API_VERSION:-26.3.build.+}" \
+python3 "$ROOT/scripts/gradle_http_retry.py" --log-dir "$ROOT/build/gradle-attempts/mobdrops" -- \
+  "$GRADLE" --no-daemon --no-configuration-cache -PpaperApiVersion="${MOBDROPS_PAPER_API_VERSION:-26.3.build.+}" \
   writeMobDropsCompileReceipt
 test -f build/reports/mobdrops/compile-receipt.json
 echo "MobDrops source compilation and parser/snapshot checks passed; no native registration or plugin artifact."

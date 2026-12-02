@@ -156,6 +156,7 @@ COMMIT_DATE="$(git -C "$WORK" show -s --format=%ct HEAD)"
   cd "$WORK"
   GRADLE="${UNIFIED_GRADLE_BIN:-./gradlew}"
   SOURCE_COMMIT="$PIN" SOURCE_DATE_EPOCH="$COMMIT_DATE" \
+    python3 "$ROOT/scripts/gradle_http_retry.py" --log-dir "$ROOT/build/gradle-attempts" -- \
     "$GRADLE" --no-daemon -PprojectVersion=Unified-0.6.0-experimental -PpaperApiVersion=26.3.build.+ spotlessApply shadowJar
 )
 JAR="$WORK/build/libs/Slimefun-Unified-0.6.0-experimental.jar"
