@@ -180,9 +180,15 @@ class NetworksStorageNativeCiTests(unittest.TestCase):
         self.assertEqual(runner.run_native([sys.executable, "-c", program, str(descendant)], timeout=0.4, grace=0.1), 124)
         pid = int(descendant.read_text())
         status = Path(f"/proc/{pid}/status")
-        if status.exists():
+        try:
+            process_status = status.read_text()
+        except FileNotFoundError:
+            # Reaping may remove /proc between an existence check and a read.
+            # An absent process is the expected fully reaped success case.
+            pass
+        else:
             # Linux may retain an already dead orphan briefly for init to reap.
-            self.assertRegex(status.read_text(), r"State:\s+[ZX]\b")
+            self.assertRegex(process_status, r"State:\s+[ZX]\b")
 
     def test_cli_and_package_import_are_independent_of_current_directory(self):
         for command in ([sys.executable, str(Path(runner.__file__)), "--help"],
