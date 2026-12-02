@@ -7,7 +7,11 @@ on:
       - 'src/**'
       - 'overlay/**'
       - 'licenses/**'
-      - 'integration/native/**'
+      - 'integration/**'
+      - 'tests/**'
+      - 'docs/checkpoints/**'
+      - 'README.md'
+      - 'AGENTS.md'
       - 'LICENSE'
       - '.github/workflows/unified-core-prototype.yml'
   pull_request:

@@ -228,7 +228,7 @@ def main():
         (directory / "server.properties").write_text(
             "server-ip=127.0.0.1\nserver-port=25565\nonline-mode=true\nwhite-list=true\n"
             "enforce-whitelist=true\nmax-players=1\nview-distance=2\nsimulation-distance=2\n"
-            "level-name=world\nlevel-seed=20261202\nlevel-type=minecraft:flat\n"
+            "level-name=world\nlevel-seed=20261202\nlevel-type=minecraft:normal\n"
             "enable-rcon=false\nenable-query=false\npause-when-empty-seconds=-1\n", encoding="utf-8")
         receipt["boot"] = probe(directory, java, args.evidence, "boot", True)
         policy = plugins / "Slimefun/UnifiedModules.yml"
