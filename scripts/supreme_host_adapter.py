@@ -14,11 +14,16 @@ def adapt_entrypoint(code):
 
   private final JavaPlugin host;
   private final SupremeHostFiles files;
+  private final io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler scheduler;
+  public io.github.thebusybiscuit.slimefun4.core.services.scheduling.SlimefunScheduler scheduler() {
+    return scheduler;
+  }
   private static boolean attempted;
 
   public Supreme(JavaPlugin host) {
     this.host = java.util.Objects.requireNonNull(host);
     this.files = new SupremeHostFiles(host);
+    this.scheduler = new io.github.thebusybiscuit.slimefun4.implementation.scheduling.PaperScheduler(host);
   }
 
   @Override public String getName() { return "Supreme"; }
@@ -87,13 +92,17 @@ def adapt_entrypoint(code):
   public synchronized void close() {
     if (instance != this) return;
     try {
-      SupremeLegacyMigrationProviderBridge.unregister(this);
+      scheduler.cancelAll();
     } finally {
-      if (soulboundCompatibility != null) {
-        org.bukkit.event.HandlerList.unregisterAll(soulboundCompatibility);
+      try {
+        SupremeLegacyMigrationProviderBridge.unregister(this);
+      } finally {
+        if (soulboundCompatibility != null) {
+          org.bukkit.event.HandlerList.unregisterAll(soulboundCompatibility);
+        }
+        soulboundCompatibility = null;
+        instance = null;
       }
-      soulboundCompatibility = null;
-      instance = null;
     }
   }""")
     code = replace_once(code, '    return "";\n', '    return "https://github.com/wickidcow/SF_Supreme/issues";\n')
@@ -110,8 +119,52 @@ def adapt_namespace(code):
         r'\1"supreme",', code)
 
 
+
+# These exact source files failed with nine Supreme-to-Plugin conversion errors
+# in run 46993177657. Do not redirect arbitrary plugin calls or keys.
+DROP_SITES = {
+    PACKAGE + "util/SupremeInventoryUtils.java": "dropLocation",
+    PACKAGE + "generic/machine/GenericMachine.java": "location",
+}
+FABRICATORS = {
+    PACKAGE + "machine/multiblock/MultiBlock" + name + "Fabricator.java"
+    for name in ("Magical", "Core", "Gear")
+}
+SOUND_BLOCK = """          Bukkit.getScheduler().runTaskLater(Supreme.inst(),
+              () -> p.getWorld().playSound(dispenser.getLocation(), Sound.BLOCK_LAVA_EXTINGUISH, 1F, 1F), 55L);
+          for (int i = 1; i < 7; i++) {
+            Bukkit.getScheduler().runTaskLater(Supreme.inst(),
+                () -> p.getWorld().playSound(dispenser.getLocation(), Sound.BLOCK_METAL_PLACE, 7F, 1F), i * 5L);
+          }"""
+REGION_SOUND_BLOCK = """          org.bukkit.Location soundLocation = dispenser.getLocation();
+          Supreme.inst().scheduler().runAtLater(soundLocation,
+              () -> soundLocation.getWorld().playSound(soundLocation, Sound.BLOCK_LAVA_EXTINGUISH, 1F, 1F), 55L);
+          for (int i = 1; i < 7; i++) {
+            Supreme.inst().scheduler().runAtLater(soundLocation,
+                () -> soundLocation.getWorld().playSound(soundLocation, Sound.BLOCK_METAL_PLACE, 7F, 1F), i * 5L);
+          }"""
+
+def adapt_scheduler(relative, code):
+    if relative in DROP_SITES:
+        # Keep upstream recovery-drop dispatch semantics until the shutdown
+        # conservation gate is implemented; never cancel all shared host tasks.
+        location = DROP_SITES[relative]
+        return replace_once(code, f"Bukkit.getRegionScheduler().execute(Supreme.inst(), {location},",
+                            f"Bukkit.getRegionScheduler().execute(Supreme.inst().getJavaPlugin(), {location},")
+    if relative in FABRICATORS:
+        return replace_once(code, SOUND_BLOCK, REGION_SOUND_BLOCK)
+    if relative == PACKAGE + "machine/CheckInventory.java":
+        # Preserve Paper timing in the dormant compile candidate. Global
+        # dispatch is NOT safe for its two-region inventory/lamp access.
+        return replace_once(code,
+                            "Bukkit.getScheduler().scheduleSyncDelayedTask(Supreme.inst(), (Runnable) () -> {",
+                            "Supreme.inst().scheduler().runLater(() -> {")
+    return code
+
+
 def adapt_host(relative, code):
     original = code
+    code = adapt_scheduler(relative, code)
     if relative == PACKAGE + "Supreme.java":
         code = adapt_entrypoint(code)
     elif relative == PACKAGE + "libs/guizhanlib/localization/Localization.java":
