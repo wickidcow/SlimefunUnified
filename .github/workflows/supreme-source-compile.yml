@@ -5,6 +5,9 @@ on:
   pull_request:
     paths:
       - 'scripts/prepare_supreme_compile.py'
+      - 'scripts/supreme_host_adapter.py'
+      - 'overlay/supreme/**'
+      - 'tests/test_supreme_host_adapter.py'
       - 'scripts/compile_supreme_probe.sh'
       - 'tests/test_supreme_compile_probe.py'
       - 'upstream/supreme.sha'
@@ -30,6 +33,6 @@ jobs:
           distribution: temurin
           java-version: '25'
       - name: Test fail-closed source staging and exact provider ownership
-        run: python3 -m unittest discover -s tests -p test_supreme_compile_probe.py -v
+        run: python3 -m unittest discover -s tests -p 'test_supreme*.py' -v
       - name: Compile pinned core, IE2 and Supreme source together
         run: bash scripts/compile_supreme_probe.sh

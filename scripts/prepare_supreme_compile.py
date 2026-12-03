@@ -11,6 +11,7 @@ from pathlib import Path
 
 from check_source_collisions import collisions
 from prepare_ie2_compile import checked_tree, replace_once
+from supreme_host_adapter import adapt_host
 
 PACKAGE = "com/github/relativobr/supreme/"
 ASSETS = {
@@ -78,7 +79,7 @@ def adapt_java(relative, code):
     return code
 
 
-def stage(core, addon):
+def stage(core, addon, *, shared_host=False):
     source, java = checked_tree(addon, "src/main/java")
     assets, resources = checked_tree(addon, "src/main/resources")
     if len(java) != SOURCE_COUNT or any(
@@ -103,8 +104,13 @@ def stage(core, addon):
     # Validate every destination and transform before making any writes.
     for f in java:
         relative = f.relative_to(source).as_posix()
-        plan.append((core / "src/main/java" / relative,
-                     adapt_java(relative, f.read_text(encoding="utf-8")).encode("utf-8")))
+        code = adapt_java(relative, f.read_text(encoding="utf-8"))
+        if shared_host:
+            code = adapt_host(relative, code)
+        plan.append((core / "src/main/java" / relative, code.encode("utf-8")))
+    if shared_host:
+        helper = Path(__file__).resolve().parents[1] / "overlay/supreme/SupremeHostFiles.java"
+        plan.append((core / "src/main/java" / PACKAGE / helper.name, helper.read_bytes()))
     seen = {f.relative_to(core).as_posix().casefold()
             for f in core.rglob("*") if f.is_file() or f.is_symlink()}
     for target, _ in plan:
@@ -130,5 +136,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("core", type=Path)
     parser.add_argument("addon", type=Path)
+    parser.add_argument("--shared-host", action="store_true")
     args = parser.parse_args()
-    stage(args.core.resolve(), args.addon.resolve())
+    stage(args.core.resolve(), args.addon.resolve(), shared_host=args.shared_host)
